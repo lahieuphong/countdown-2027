@@ -1,0 +1,679 @@
+{
+  "plates": [
+    {
+      "id": "bien-may",
+      "scenes": [
+        "intro",
+        "zero",
+        "map",
+        "closing"
+      ],
+      "source": "bien-may",
+      "crop": [
+        0.08,
+        0,
+        1,
+        0.285
+      ],
+      "widths": [
+        3072,
+        1920
+      ],
+      "fov": 40,
+      "horizon": 0.456,
+      "eye": 60,
+      "shore": 0.5,
+      "skyTop": 0.3,
+      "skyExtend": 0.5,
+      "cards": [],
+      "focus": [
+        0.5,
+        0.6
+      ],
+      "quality": 74,
+      "denoise": 5
+    },
+    {
+      "id": "mu-cang-chai",
+      "scenes": [
+        "10"
+      ],
+      "source": "mu-cang-chai",
+      "widths": [
+        2048,
+        1280
+      ],
+      "fov": 54,
+      "horizon": -0.28,
+      "eye": 100,
+      "shore": 0.02,
+      "cards": [
+        {
+          "distance": 122
+        }
+      ],
+      "clone": [
+        0.105,
+        0.012
+      ],
+      "focus": [
+        0.45,
+        0.5
+      ]
+    },
+    {
+      "id": "ho-guom",
+      "scenes": [
+        "9"
+      ],
+      "source": "ho-guom",
+      "widths": [
+        2560,
+        1440
+      ],
+      "fov": 45,
+      "horizon": 0.53,
+      "eye": 1.9,
+      "shore": 0.537,
+      "skyTop": 0.3,
+      "skyExtend": 0.4,
+      "cards": [
+        {
+          "contact": 0.568
+        },
+        {
+          "distance": 3
+        }
+      ],
+      "keys": [
+        null,
+        {
+          "measure": "luma",
+          "range": [
+            196,
+            120
+          ]
+        }
+      ],
+      "feather": [
+        0.6,
+        0.6,
+        2
+      ],
+      "focus": [
+        0.47,
+        0.45
+      ],
+      "mirror": true,
+      "denoise": 0
+    },
+    {
+      "id": "ha-long-tim",
+      "scenes": [
+        "8"
+      ],
+      "source": "ha-long-tim",
+      "widths": [
+        2560,
+        1440
+      ],
+      "fov": 26,
+      "horizon": 0.822,
+      "eye": 5,
+      "shore": 0.832,
+      "skyTop": 0.36,
+      "skyExtend": 0.5,
+      "cards": [],
+      "feather": [
+        1,
+        1,
+        3
+      ],
+      "denoise": 3,
+      "focus": [
+        0.5,
+        0.7
+      ]
+    },
+    {
+      "id": "ha-long-cao",
+      "scenes": [
+        "8"
+      ],
+      "source": "ha-long-cao",
+      "widths": [
+        2560,
+        1440
+      ],
+      "fov": 40,
+      "horizon": 0.335,
+      "eye": 60,
+      "shore": 0.372,
+      "skyTop": 0.1,
+      "skyExtend": 0.25,
+      "cards": [
+        {
+          "contact": 0.712
+        }
+      ],
+      "keys": [
+        null,
+        null,
+        {
+          "measure": "blueness",
+          "range": [
+            4,
+            26
+          ]
+        }
+      ],
+      "focus": [
+        0.6,
+        0.6
+      ]
+    },
+    {
+      "id": "song-huong",
+      "scenes": [
+        "7"
+      ],
+      "source": "song-huong",
+      "widths": [
+        2560,
+        1440
+      ],
+      "fov": 45,
+      "horizon": 0.57,
+      "eye": 6,
+      "shore": 0.596,
+      "skyTop": 0.2,
+      "skyExtend": 0.15,
+      "cards": [
+        {
+          "contact": 0.676
+        }
+      ],
+      "focus": [
+        0.62,
+        0.64
+      ],
+      "clone": [
+        0.28,
+        0
+      ]
+    },
+    {
+      "id": "da-nang-chieu",
+      "scenes": [
+        "6"
+      ],
+      "source": "da-nang-chieu",
+      "widths": [
+        2560,
+        1440
+      ],
+      "fov": 40,
+      "horizon": 0.49,
+      "eye": 40,
+      "shore": 0.516,
+      "skyTop": 0.3,
+      "skyExtend": 0.2,
+      "cards": [],
+      "focus": [
+        0.3,
+        0.56
+      ]
+    },
+    {
+      "id": "dau-rong",
+      "scenes": [
+        "6"
+      ],
+      "source": "dau-rong",
+      "widths": [
+        3072,
+        1800
+      ],
+      "crop": [
+        0,
+        0,
+        0.86,
+        0.9
+      ],
+      "pad": [
+        0.85,
+        0.42,
+        0,
+        0.34
+      ],
+      "fov": 60,
+      "horizon": 1.4,
+      "eye": 30,
+      "wall": 60,
+      "cards": [],
+      "denoise": 3,
+      "focus": [
+        0.6,
+        0.5
+      ],
+      "skyTop": 0.12,
+      "skyExtend": 0.7
+    },
+    {
+      "id": "den-long",
+      "scenes": [
+        "5"
+      ],
+      "source": "den-long",
+      "widths": [
+        2560,
+        1440
+      ],
+      "fov": 40,
+      "horizon": 0.5,
+      "eye": 2,
+      "wall": 5,
+      "cards": [
+        {
+          "distance": 3.6
+        }
+      ],
+      "focus": [
+        0.85,
+        0.3
+      ]
+    },
+    {
+      "id": "hoi-an",
+      "scenes": [
+        "5"
+      ],
+      "source": "hoi-an",
+      "widths": [
+        2560,
+        1440
+      ],
+      "fov": 45,
+      "horizon": 0.332,
+      "eye": 5,
+      "shore": 0.372,
+      "skyTop": 0.24,
+      "skyExtend": 0.5,
+      "cards": [],
+      "focus": [
+        0.6,
+        0.5
+      ],
+      "mirror": true
+    },
+    {
+      "id": "an-giang",
+      "scenes": [
+        "4"
+      ],
+      "source": "an-giang",
+      "widths": [
+        2560,
+        1440
+      ],
+      "fov": 35,
+      "horizon": 0.583,
+      "eye": 1.7,
+      "shore": 0.594,
+      "skyTop": 0.3,
+      "skyExtend": 0.3,
+      "wide": true,
+      "cards": [
+        {
+          "contact": 0.612
+        }
+      ],
+      "keys": [
+        {
+          "measure": "luma",
+          "range": [
+            132,
+            84
+          ]
+        }
+      ],
+      "feather": [
+        0.5,
+        1,
+        3
+      ],
+      "focus": [
+        0.55,
+        0.5
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cho-noi",
+      "scenes": [
+        "3"
+      ],
+      "source": "cho-noi",
+      "widths": [
+        2560,
+        1440
+      ],
+      "fov": 45,
+      "horizon": 0.335,
+      "eye": 3.5,
+      "shore": 0.348,
+      "skyTop": 0.24,
+      "skyExtend": 0.2,
+      "cards": [
+        {
+          "contact": 0.5
+        },
+        {
+          "contact": 0.5
+        }
+      ],
+      "feather": [
+        0.8,
+        0.8,
+        2
+      ],
+      "focus": [
+        0.5,
+        0.55
+      ],
+      "clone": [
+        0.37,
+        0
+      ]
+    },
+    {
+      "id": "ca-mau-bien",
+      "scenes": [
+        "2"
+      ],
+      "source": "ca-mau-bien",
+      "widths": [
+        2560,
+        1440
+      ],
+      "fov": 55,
+      "horizon": 0.406,
+      "eye": 22,
+      "shore": 0.416,
+      "skyTop": 0.3,
+      "skyExtend": 0.4,
+      "cards": [],
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "tp-hcm",
+      "scenes": [
+        "1"
+      ],
+      "source": "tp-hcm",
+      "widths": [
+        2560,
+        1440
+      ],
+      "fov": 38,
+      "horizon": 0.64,
+      "eye": 12,
+      "shore": 0.665,
+      "skyTop": 0.14,
+      "skyExtend": 0.6,
+      "cards": [
+        {
+          "contact": 0.665
+        }
+      ],
+      "feather": [
+        0.7,
+        1,
+        2
+      ],
+      "focus": [
+        0.66,
+        0.4
+      ],
+      "mirror": true
+    },
+    {
+      "id": "tp-hcm-song",
+      "scenes": [
+        "burst",
+        "fw-hcm"
+      ],
+      "source": "tp-hcm-song",
+      "widths": [
+        2560,
+        1440
+      ],
+      "fov": 35,
+      "horizon": 0.64,
+      "eye": 14,
+      "shore": 0.7,
+      "skyTop": 0.04,
+      "skyExtend": 1.1,
+      "cards": [
+        {
+          "contact": 0.7
+        },
+        {
+          "contact": 0.855
+        }
+      ],
+      "keys": [
+        {
+          "measure": "skyline",
+          "tolerance": 26
+        }
+      ],
+      "feather": [
+        0.4,
+        0.8,
+        2
+      ],
+      "focus": [
+        0.45,
+        0.5
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cau-can-tho",
+      "scenes": [
+        "fw-ct"
+      ],
+      "source": "cau-can-tho",
+      "widths": [
+        2560,
+        1440
+      ],
+      "fov": 52,
+      "horizon": 0.487,
+      "eye": 3,
+      "shore": 0.499,
+      "skyTop": 0.12,
+      "skyExtend": 0.25,
+      "cards": [
+        {
+          "contact": 0.499
+        }
+      ],
+      "keys": [
+        {
+          "measure": "blue",
+          "range": [
+            158,
+            108
+          ]
+        }
+      ],
+      "feather": [
+        0.4,
+        1,
+        2
+      ],
+      "focus": [
+        0.45,
+        0.4
+      ]
+    },
+    {
+      "id": "dong-thap",
+      "scenes": [
+        "fw-dt"
+      ],
+      "source": "dong-thap",
+      "widths": [
+        2560,
+        1440
+      ],
+      "fov": 50,
+      "horizon": 0.262,
+      "eye": 2.2,
+      "shore": 0.281,
+      "skyTop": 0.17,
+      "skyExtend": 0.6,
+      "cards": [
+        {
+          "contact": 0.281
+        }
+      ],
+      "keys": [
+        {
+          "measure": "blue",
+          "range": [
+            190,
+            135
+          ]
+        }
+      ],
+      "focus": [
+        0.6,
+        0.45
+      ]
+    },
+    {
+      "id": "da-lat-dem",
+      "scenes": [
+        "fw-dl"
+      ],
+      "source": "da-lat-dem",
+      "widths": [
+        2560,
+        1440
+      ],
+      "fov": 42,
+      "horizon": 0.715,
+      "eye": 4,
+      "shore": 0.744,
+      "skyTop": 0.5,
+      "skyExtend": 0.1,
+      "cards": [
+        {
+          "contact": 0.744
+        }
+      ],
+      "feather": [
+        2.5,
+        1,
+        2
+      ],
+      "denoise": 3,
+      "focus": [
+        0.5,
+        0.7
+      ],
+      "mirror": true
+    },
+    {
+      "id": "rong-cau",
+      "scenes": [
+        "fw-dn"
+      ],
+      "source": "rong-cau",
+      "widths": [
+        2560,
+        1440
+      ],
+      "fov": 40,
+      "horizon": 0.596,
+      "eye": 4,
+      "shore": 0.606,
+      "skyTop": 0.2,
+      "skyExtend": 0.4,
+      "cards": [
+        {
+          "contact": 0.606
+        },
+        {
+          "contact": 0.606
+        }
+      ],
+      "keys": [
+        {
+          "measure": "luma",
+          "range": [
+            48,
+            92
+          ]
+        }
+      ],
+      "feather": [
+        0.4,
+        0.7,
+        2
+      ],
+      "focus": [
+        0.45,
+        0.45
+      ],
+      "mirror": true
+    },
+    {
+      "id": "ho-guom-dem",
+      "scenes": [
+        "fw-hn"
+      ],
+      "source": "ho-guom-dem",
+      "widths": [
+        2560,
+        1440
+      ],
+      "fov": 30,
+      "horizon": 0.448,
+      "eye": 2.5,
+      "shore": 0.468,
+      "skyTop": 0.08,
+      "skyExtend": 1.2,
+      "cards": [
+        {
+          "contact": 0.468
+        },
+        {
+          "contact": 0.5
+        }
+      ],
+      "keys": [
+        {
+          "measure": "skyline",
+          "tolerance": 16
+        }
+      ],
+      "feather": [
+        0.4,
+        0.7,
+        2
+      ],
+      "focus": [
+        0.75,
+        0.35
+      ],
+      "mirror": true
+    }
+  ]
+}

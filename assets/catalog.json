@@ -1,0 +1,302 @@
+{
+  "items": [
+    {
+      "id": "trong-hoa-van",
+      "title": "File:Trống đồng Đông Sơn.svg",
+      "name": "Hoa văn mặt trống đồng Đông Sơn",
+      "license": "Public domain",
+      "scenes": [
+        "intro",
+        "9",
+        "zero",
+        "burst",
+        "fw-hcm",
+        "map",
+        "closing"
+      ],
+      "changes": "Chuyển nét vẽ thành phù điêu, tách đàn chim Lạc, chiếu sáng lại"
+    },
+    {
+      "id": "trong-hien-vat",
+      "title": "File:Dong Son bronze drum.JPG",
+      "name": "Trống đồng Đông Sơn",
+      "license": "Public domain",
+      "scenes": [
+        "intro",
+        "zero",
+        "burst",
+        "map",
+        "closing"
+      ],
+      "changes": "Lấy màu gỉ đồng phủ lên phù điêu"
+    },
+    {
+      "id": "bien-may",
+      "title": "File:Buddha statue golden sunset sea of clouds Fansipan Sa Pa Vietnam.jpg",
+      "name": "Biển mây quanh đỉnh Fansipan",
+      "license": "CC BY-SA 4.0",
+      "scenes": [
+        "intro",
+        "zero",
+        "map",
+        "closing"
+      ],
+      "changes": "Cắt khung, cân màu, thêm chuyển động máy; phần kết hạ về ánh đêm"
+    },
+    {
+      "id": "mu-cang-chai",
+      "title": "File:Rice terraces of Lim Mong valley seen from a paraglider, Mu Cang Chai.jpg",
+      "name": "Ruộng bậc thang thung lũng Lìm Mông, Mù Cang Chải",
+      "license": "CC BY-SA 4.0",
+      "scenes": [
+        "10"
+      ],
+      "changes": "Cắt lớp dù lượn, cân màu, thêm sương"
+    },
+    {
+      "id": "canh-dao-1",
+      "title": "File:2020-03-17 15 57 37 A peach flower along a walking path in the Franklin Farm section of Oak Hill, Fairfax County, Virginia.jpg",
+      "name": "Hoa đào",
+      "license": "CC BY-SA 4.0",
+      "scenes": [
+        "intro",
+        "10",
+        "closing"
+      ],
+      "changes": "Tách từng cánh hoa làm hạt bay"
+    },
+    {
+      "id": "hoa-dao-canh",
+      "title": "File:2020-03-17 15 46 41 Peach flowers along Old Dairy Road in the Franklin Farm section of Oak Hill, Fairfax County, Virginia.jpg",
+      "name": "Cành đào nở",
+      "license": "CC BY-SA 4.0",
+      "scenes": [
+        "closing"
+      ],
+      "changes": "Tách cành khỏi nền, xoay hướng, cân màu"
+    },
+    {
+      "id": "ho-guom",
+      "title": "File:HA NOI HOAN KIEN LAKE VIETNAM FEB 2012 (7024690117).jpg",
+      "name": "Tháp Rùa, hồ Hoàn Kiếm",
+      "license": "CC BY-SA 2.0",
+      "scenes": [
+        "9"
+      ],
+      "changes": "Cắt lớp tháp và cành liễu, cân màu hoàng hôn, thêm sương và chuyển động nước"
+    },
+    {
+      "id": "ha-long-tim",
+      "title": "File:HA LONG BAY VIETNAM FEB 2012 (7048989721).jpg",
+      "name": "Thuyền buồm trên vịnh Hạ Long",
+      "license": "CC BY-SA 2.0",
+      "scenes": [
+        "8"
+      ],
+      "changes": "Cắt khung, cân màu chiều tà, thêm chuyển động nước"
+    },
+    {
+      "id": "ha-long-cao",
+      "title": "File:Asia Cruise Junk in Halong bay.JPG",
+      "name": "Vịnh Hạ Long nhìn từ trên cao",
+      "license": "Public domain",
+      "scenes": [
+        "8"
+      ],
+      "changes": "Cắt lớp thuyền, cân màu, thêm chuyển động nước"
+    },
+    {
+      "id": "song-huong",
+      "title": "File:Hue Sunset (12051741936).jpg",
+      "name": "Hoàng hôn trên sông Hương, Huế",
+      "license": "CC BY 2.0",
+      "scenes": [
+        "7"
+      ],
+      "changes": "Cắt lớp thuyền rồng, cân màu, thêm chuyển động nước"
+    },
+    {
+      "id": "hoa-dang-2",
+      "title": "File:Hoi An lights (39647488765).jpg",
+      "name": "Đèn hoa đăng ở Hội An",
+      "license": "CC BY-SA 2.0",
+      "scenes": [
+        "7"
+      ],
+      "changes": "Tách bốn chiếc đèn khỏi nền, dùng cho đèn thả sông"
+    },
+    {
+      "id": "dau-rong",
+      "title": "File:Head of the Dragon bridge shining yellow at night in 2015.jpg",
+      "name": "Đầu rồng cầu Rồng, Đà Nẵng",
+      "license": "CC BY-SA 4.0",
+      "scenes": [
+        "6"
+      ],
+      "changes": "Nới nền tối quanh đầu rồng, thêm ánh lửa"
+    },
+    {
+      "id": "da-nang-chieu",
+      "title": "File:Da Nang, Vietnam.jpg",
+      "name": "Cầu Rồng và sông Hàn, Đà Nẵng",
+      "license": "CC0",
+      "scenes": [
+        "6"
+      ],
+      "changes": "Hạ sáng về đêm, thêm chuyển động nước"
+    },
+    {
+      "id": "hoi-an",
+      "title": "File:Hoi An, Vietnam.jpg",
+      "name": "Sông Hoài về đêm, Hội An",
+      "license": "CC BY 2.0",
+      "author": "Ray in Manila",
+      "scenes": [
+        "5"
+      ],
+      "changes": "Cắt khung, cân màu, thêm chuyển động nước"
+    },
+    {
+      "id": "den-long",
+      "title": "File:Hoi An Laternen und Lampions (39543426861).jpg",
+      "name": "Tiệm đèn lồng ở Hội An",
+      "license": "CC BY 2.0",
+      "scenes": [
+        "5"
+      ],
+      "changes": "Cắt khung, hạ tối phần tiệm phía sau đèn, gồm người thợ và biển hiệu"
+    },
+    {
+      "id": "an-giang",
+      "title": "File:Palmyra palms in An Giang, Vietnam 2014 (37703474982).jpg",
+      "name": "Hàng thốt nốt ở An Giang",
+      "license": "Public domain",
+      "scenes": [
+        "4"
+      ],
+      "changes": "Chuyển ánh chiều thành ánh đêm, cắt lớp cây, thêm sao và chuyển động nước"
+    },
+    {
+      "id": "cho-noi",
+      "title": "File:Cai Rang Floating Market 7.jpg",
+      "name": "Chợ nổi Cái Răng, Cần Thơ",
+      "license": "CC BY-SA 4.0",
+      "scenes": [
+        "3"
+      ],
+      "changes": "Chuyển ánh ngày thành ánh đêm, cắt lớp ghe, thêm đèn trên ghe và chuyển động nước"
+    },
+    {
+      "id": "ca-mau-bien",
+      "title": "File:Muicamau.jpg",
+      "name": "Biển và rừng đước ở mũi Cà Mau",
+      "license": "CC BY-SA 4.0",
+      "scenes": [
+        "2"
+      ],
+      "changes": "Chuyển ánh ngày thành ánh đêm, thêm trăng, đèn trời và chuyển động nước"
+    },
+    {
+      "id": "ca-mau",
+      "title": "File:MũiCàMau.jpg",
+      "name": "Biểu tượng cánh buồm mũi Cà Mau",
+      "license": "CC BY-SA 3.0",
+      "scenes": [
+        "2"
+      ],
+      "changes": "Tách biểu tượng và ghép vào ảnh biển cùng địa danh"
+    },
+    {
+      "id": "tp-hcm",
+      "title": "File:Ho Chi Minh City - Saigon1324.jpg",
+      "name": "Landmark 81 nhìn từ sông Sài Gòn",
+      "license": "CC0",
+      "scenes": [
+        "1"
+      ],
+      "changes": "Cắt lớp tòa nhà, thêm quầng sáng và chuyển động nước"
+    },
+    {
+      "id": "tp-hcm-song",
+      "title": "File:Saigon at Blue Hour.jpg",
+      "name": "TP. Hồ Chí Minh giờ xanh bên sông Sài Gòn",
+      "license": "CC BY 2.0",
+      "scenes": [
+        "burst",
+        "fw-hcm"
+      ],
+      "changes": "Hạ trời về đêm, cắt lớp nhà cửa, thêm ánh pháo và chuyển động nước"
+    },
+    {
+      "id": "cau-can-tho",
+      "title": "File:Can Tho Bridge 4.jpg",
+      "name": "Cầu Cần Thơ trên sông Hậu",
+      "license": "CC BY-SA 4.0",
+      "scenes": [
+        "fw-ct"
+      ],
+      "changes": "Chuyển ánh ngày thành ánh đêm, thêm đèn mặt cầu, ánh pháo và bóng nước"
+    },
+    {
+      "id": "dong-thap",
+      "title": "File:Sen ở Đồng Tháp.jpg",
+      "name": "Đầm sen ở Đồng Tháp",
+      "license": "CC BY-SA 3.0",
+      "scenes": [
+        "fw-dt"
+      ],
+      "changes": "Chuyển ánh ngày thành ánh đêm, thêm sương và ánh pháo"
+    },
+    {
+      "id": "da-lat-dem",
+      "title": "File:29-12-2011 Xuan Huong, Doi Cu 2.JPG",
+      "name": "Hồ Xuân Hương và Đồi Cù về đêm, Đà Lạt",
+      "license": "CC BY-SA 3.0",
+      "scenes": [
+        "fw-dl"
+      ],
+      "changes": "Cắt khung, khử nhiễu, thêm sương, ánh pháo và bóng nước"
+    },
+    {
+      "id": "rong-cau",
+      "title": "File:Da Nang Dragon Bridge (II).jpg",
+      "name": "Cầu Rồng về đêm, Đà Nẵng",
+      "license": "CC BY 4.0",
+      "author": "Supanut Arunoprayote",
+      "scenes": [
+        "fw-dn"
+      ],
+      "changes": "Cắt lớp cầu, thêm lửa, ánh pháo và bóng nước"
+    },
+    {
+      "id": "ho-guom-dem",
+      "title": "File:Hoan Kiem Lake at night.jpg",
+      "name": "Tháp Rùa và cầu Thê Húc về đêm, Hà Nội",
+      "license": "CC BY 2.0",
+      "scenes": [
+        "fw-hn"
+      ],
+      "changes": "Cắt lớp tháp và hàng cây, thêm ánh pháo và bóng nước"
+    },
+    {
+      "id": "mai-2",
+      "title": "File:Ochna integerrima 02.JPG",
+      "name": "Hoa mai vàng",
+      "license": "CC BY-SA 3.0",
+      "scenes": [
+        "closing"
+      ],
+      "changes": "Tách cành khỏi nền, cân màu"
+    },
+    {
+      "id": "trang",
+      "title": "File:2019-01-20 21-58MEZ Vollmond LRGB.jpg",
+      "name": "Trăng tròn",
+      "license": "CC BY 3.0",
+      "scenes": [
+        "2"
+      ],
+      "changes": "Tách đĩa trăng, chỉnh độ sáng"
+    }
+  ]
+}

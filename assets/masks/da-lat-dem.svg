@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <!-- Sườn đồi và hàng thông ven hồ -->
+  <path fill="#f00" d="M0 655L40 648L90 660L180 684L240 682L300 645L340 632L420 642L500 650L560 640L600 636L640 602L660 604L700 630L780 636L830 672L900 668L940 660L1000 668L1000 740L0 744Z"/>
+  <!-- Mặt hồ -->
+  <path fill="#00f" d="M0 744L500 742L1000 728L1000 1000L0 1000Z"/>
+</svg>

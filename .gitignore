@@ -1,0 +1,30 @@
+# Phụ thuộc và kết quả build
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Tư liệu thô tải từ Commons, tạo lại bằng `pnpm assets:fetch`
+.cache/
+
+# Bộ mẫu tham chiếu do người dùng cung cấp: chỉ so sánh cục bộ, không phát hành
+_starter/
+reference/
+Countdown-2027-Starter.zip
+Countdown-2027-Claude-*.txt
+*.mp4
+
+# Kiểm thử
+test-results/
+playwright-report/
+.qa/
+
+# Máy cá nhân
+.env
+.env.*
+*.local
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/

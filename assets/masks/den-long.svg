@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <!-- Đèn lồng đỏ treo gần máy nhất -->
+  <ellipse cx="887" cy="183" rx="63" ry="80" fill="#f00"/>
+  <path fill="#f00" d="M872 112L872 103L902 103L902 112L902 256L890 262L872 258Z"/>
+</svg>

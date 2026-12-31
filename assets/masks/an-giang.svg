@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <!-- Hàng thốt nốt, lọc bỏ trời -->
+  <path fill="#f00" d="M0 300L1000 300L1000 612L640 616L560 612L520 622L400 606L300 622L0 618Z"/>
+  <!-- Mặt nước ruộng -->
+  <path fill="#00f" d="M0 706L400 710L520 694L640 655L700 694L1000 822L1000 1000L0 1000Z"/>
+</svg>

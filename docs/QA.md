@@ -1,0 +1,102 @@
+# Kết quả kiểm tra
+
+Kiểm tra ngày 31/12/2026, trên bản build từ đúng mã nguồn này.
+
+| Mức | Đạt tới đâu |
+| --- | --- |
+| Đã chạy được | Đủ 21 cảnh và cả hai cách xem, trên Chrome và WebKit. Máy không có card đồ họa chạy bản Canvas 2D. |
+| Đã xem và kiểm thử | Từng cảnh đã được xem bằng mắt ở năm cỡ màn hình trên Chrome và hai cỡ trên WebKit, tất cả trên một máy tính Windows. |
+| Đủ tư liệu để phát hành | 20 cảnh. Cảnh “Dải sáng Việt Nam” còn chờ bản đồ được duyệt, hiện dùng trống đồng thay thế. |
+| Chưa thử | iPhone, điện thoại Android, máy Mac và máy trình chiếu. Ảnh cỡ điện thoại bên dưới chụp từ trình duyệt máy tính thu khung. |
+
+## Lệnh đã chạy
+
+| Lệnh | Kết quả |
+| --- | --- |
+| `pnpm lint` | Không có lỗi |
+| `pnpm typecheck` | Không có lỗi |
+| `pnpm test` | 114/114 bài đạt |
+| `pnpm build` | Xong: 104 tệp, 15,36 MB |
+| `pnpm check:dist` | Sạch: không có video mẫu, khung tham chiếu, tư liệu thô, khóa bí mật hay địa chỉ tải ngoài |
+| `pnpm test:e2e` | 74/74 bài đạt: 37 trên Chrome 159, 37 trên WebKit của Playwright 1.65.1 |
+
+Các bài chạy trên trình duyệt gồm:
+
+- **Xem ngay:** dừng, tua, thoát, xem lại ba lượt liền, đổi cỡ màn hình giữa chừng, ẩn rồi mở lại tab, giảm chuyển động.
+- **Trình chiếu, với đồng hồ giả:** T−85, T−84, T−1, T, T+1, T+50, vào muộn, khựng hình đúng lúc qua giao thừa, máy đặt ba múi giờ khác nhau, giữ màn hình sáng.
+- **Sự cố:** ảnh hỏng, mạng chậm, rớt mạng khi đang tải, mất card đồ họa giữa phim, máy không có WebGL2.
+
+Trừ hai bài cố ý làm hỏng tệp, bài nào cũng tính là hỏng nếu trang báo lỗi hoặc thiếu tệp.
+
+## Hiệu năng đo được
+
+Máy đo: Core i9-12900K, RAM 128 GB, Windows 11, màn hình 60 Hz, Chrome 159. Phim chạy theo thời gian thật từ bản build.
+
+| Trường hợp | Đoạn đo | Hình/giây trung bình | Khoảng cách giữa hai hình: 99% dưới / lâu nhất | Card vẽ một hình: trung vị / 95% dưới |
+| --- | --- | --- | --- | --- |
+| RTX 3090, 1920×1080 | 0–134 s | 60,0 | 17,0 / 49,9 ms | 3,9 / 7,1 ms |
+| Intel UHD 770, 1920×1080 | 0–134 s | 57,7 | 33,5 / 66,6 ms | 9,3 / 22,2 ms |
+| RTX 3090, giả lập CPU chậm 4 lần, 1366×768 | 60–125 s | 59,4 | 17,0 / 66,7 ms | 3,0 / 11,9 ms |
+| Không dùng card đồ họa (bản Canvas 2D), 1366×768 | 60–125 s | 60,0 | 16,8 / 16,8 ms | – |
+| Giả lập cỡ điện thoại: 430×932, mật độ điểm 3, Intel UHD 770, CPU chậm 4 lần | 60–125 s | 57,0 | 33,4 / 66,7 ms | 9,8 / 24,4 ms |
+
+- **RTX 3090:** cú 49,9 ms rơi vào lúc vừa bấm nút, khi hình còn đen. Từ đó tới hết phim không khung hình nào lâu quá 18,2 ms.
+- **Intel UHD 770:** 8 giây đầu đạt 52 hình/giây. Trong lúc đó phim tự bỏ khử răng cưa rồi hạ bề ngang khung vẽ từ 1920 xuống 1600 điểm, sau đó giữ 56–60 hình/giây tới hết. Pha bừng sáng ở giây 84 đủ 60.
+- **Hai dòng giả lập:** chạy trên máy tính, không thay được điện thoại thật. Số “lâu nhất” không tính giây đầu, là lúc phim nhảy tới giây 60 để bắt đầu đo.
+
+### Dung lượng tải
+
+Đo ở 1920×1080, qua `pnpm preview` (máy chủ này không nén gzip):
+
+| Lúc | Đã tải | Số tệp |
+| --- | --- | --- |
+| Bấm được “Xem ngay”, sau 1,2 giây (RTX 3090) hoặc 1,9 giây (Intel) | 1,0 MB | 17 |
+| Thêm 1,5 giây, đã nạp sẵn cảnh giao thừa và lời chúc | 3,0 MB | 28 |
+| Hết phim | 10,4 MB | 62 |
+
+Máy chủ có bật gzip thì phần mã giảm từ 0,81 MB xuống còn khoảng 246 KB.
+
+## 21 cảnh
+
+Cảnh nào cũng đã chạy được và đã xem. Cột cuối ghi điểm khác so với khung gần nhất trong bộ mẫu.
+
+| Cảnh | Giây | Hình thật | Tư liệu | Khác bộ mẫu |
+| --- | --- | --- | --- | --- |
+| Mặt trống thức giấc | 0–8 | Ảnh biển mây, trống dựng từ hoa văn có nguồn | Đủ | Mẫu là địa hình bậc thang mang vân trống, phim là mặt trống trên biển mây |
+| 10 • Mù Cang Chải | 8–16 | Ảnh | Đủ | Nhìn từ cao hơn, có dù lượn thay cho cây đào |
+| 9 • Hà Nội | 16–24 | Ảnh | Đủ | Ít mặt nước, nhiều sương hơn |
+| 8 • Hạ Long | 24–32 | Ảnh | Đủ | Nhìn chéo thay vì thẳng từ trên xuống |
+| 7 • Huế | 32–40 | Ảnh | Đủ | Thuyền rồng trên sông Hương thay cho Ngọ Môn |
+| 6 • Đà Nẵng | 40–47 | Ảnh, lửa vẽ bằng mã | Đủ | Cận đầu rồng ở bên phải, số ở bên trái |
+| 5 • Hội An | 47–55 | Ảnh | Đủ | Nhiều người và thuyền hơn |
+| 4 • An Giang | 55–63 | Ảnh | Đủ | Không có nhà sàn |
+| 3 • Cần Thơ | 63–70,25 | Ảnh | Đủ | Góc nhìn thấp hơn, ghe đậu hai bên |
+| 2 • Mũi Cà Mau | 70,25–79 | Ảnh, ghép thêm biểu tượng con thuyền và mặt trăng | Đủ | Nhìn từ phía rừng đước |
+| 1 • TP. Hồ Chí Minh | 79–82 | Ảnh | Đủ | Bố cục như mẫu |
+| 0 • Vòng trống | 82–84 | Ảnh biển mây, trống | Đủ | Vành trống lớn hơn, phía sau có biển mây |
+| Hoa pháo đầu năm | 84–87 | Ảnh, trống | Đủ | Thêm chùm pháo hình hoa mai năm cánh |
+| Pháo TP. Hồ Chí Minh | 87–92 | Ảnh | Đủ | Nhìn từ mặt sông thay vì từ trên cao |
+| Pháo Cần Thơ | 92–97 | Ảnh | Đủ | Trời sáng hơn, không có ghe |
+| Pháo Đồng Tháp | 97–102 | Ảnh | Đủ | Sen phủ kín mặt nước, không có thuyền |
+| Pháo Đà Lạt | 102–107 | Ảnh | Đủ | Nhìn ngang bờ hồ thay cho toàn cảnh thành phố |
+| Pháo Đà Nẵng | 107–112 | Ảnh, lửa vẽ bằng mã | Đủ | Cận nhịp cầu, lửa phun từ mép trái |
+| Pháo Hà Nội | 112–117,5 | Ảnh | Đủ | Tháp Rùa lớn và gần hơn |
+| Dải sáng Việt Nam | 117,5–124,5 | Không có, trống đồng thay cho bản đồ | **Còn thiếu bản đồ được duyệt** | Khác hẳn mẫu |
+| Chúc Mừng Năm Mới 2027 | 124,5–134 | Ảnh biển mây, hoa mai, hoa đào, trống | Đủ | Không có bản đồ trước mặt trống |
+
+Nguồn và giấy phép từng ảnh: [CREDITS.md](../CREDITS.md). Việc còn thiếu và cách hoàn tất: [ASSETS.md](ASSETS.md#còn-thiếu).
+
+## Ảnh chụp
+
+Tất cả chụp từ bản build, mỗi cảnh một khung:
+
+- Chrome: [1920×1080](qa/chrome-1920x1080.webp), [2560×1080](qa/chrome-2560x1080.webp), [430×932](qa/chrome-430x932.webp), [932×430](qa/chrome-932x430.webp). Cỡ 1366×768 cùng tỉ lệ với 1920×1080, đã xem nhưng không lưu riêng.
+- WebKit: [1280×720](qa/webkit-1280x720.webp), [430×932](qa/webkit-430x932.webp).
+- [Chuyển động](qa/chuyen-dong.webp) từ 6 sang 5, 3 sang 2, 1 sang 0 và thiệp cuối.
+- [Giao diện](qa/giao-dien.webp): màn mở, màn chờ và lúc đã hết phim.
+
+## Giới hạn đã biết
+
+- Mọi cảnh dựng từ ảnh tĩnh tách lớp, không phải cảnh quay. Người, thuyền và xe trong ảnh không tự di chuyển.
+- Khung vẽ tối đa là 2560×1440 điểm. Màn hình 4K hiện hình phóng lên từ mức này.
+- Trên máy đo, kết nối `localhost` có lúc đứng 10 hoặc 20 giây ở mọi trình duyệt, chưa rõ nguyên nhân. Bài kiểm thử vì vậy đọc thẳng `dist/` từ đĩa. Khi trình chiếu, hãy mở trang trước vài phút.

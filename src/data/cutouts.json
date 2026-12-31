@@ -1,0 +1,32 @@
+{
+  "hoa-dang": {
+    "src": "cat-hoa-dang.webp",
+    "aspect": 1.2704,
+    "columns": 2,
+    "rows": 2
+  },
+  "tuong-dai-ca-mau": {
+    "src": "cat-tuong-dai-ca-mau.webp",
+    "aspect": 0.8696,
+    "columns": 1,
+    "rows": 1
+  },
+  "canh-dao-cay": {
+    "src": "cat-canh-dao-cay.webp",
+    "aspect": 1.0669,
+    "columns": 1,
+    "rows": 1
+  },
+  "canh-mai": {
+    "src": "cat-canh-mai.webp",
+    "aspect": 1.4212,
+    "columns": 1,
+    "rows": 1
+  },
+  "trang": {
+    "src": "cat-trang.webp",
+    "aspect": 1.0099,
+    "columns": 1,
+    "rows": 1
+  }
+}

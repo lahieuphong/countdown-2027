@@ -1,0 +1,1070 @@
+[
+ {
+  "id": "bien-may",
+  "scenes": [
+   "intro",
+   "zero",
+   "map",
+   "closing"
+  ],
+  "files": [
+   {
+    "width": 3072,
+    "src": "bien-may-3072.webp"
+   },
+   {
+    "width": 1920,
+    "src": "bien-may-1920.webp"
+   }
+  ],
+  "poster": "bien-may.jpg",
+  "mask": null,
+  "preview": {
+   "width": 24,
+   "height": 10,
+   "data": "8LKa87ae7LCY8baf+r6o+r+q+8Cq/cCr/cCs/cKu/cKu/cGt/cGt/MCs+7+r+r+q+b6p972o9ryn9bqm9Lql8rik8bek77Wj+Luj+r2n+buk+72o/cGt/sOv/sOy/sSz/8az/8az/8ay/8ey/8ey/8Ww/8Sw/cKs/L+o+76m+b2k97ui9rme9Led8rWc8bWf+r6N/8KT/8WX/8eZ/sea/sic/8uf/suj/sum/cml/Mii/MWZ/b+U/cKV/cSc/sWl/MKU+ruP97WP9rSL9LSJ87WK8rWG77SA+qV65Zpr5ptt76Bw/a+B/7GC+q17/K1+/6+C+6R7+p11/J96/qqF/7qP/7uM/76Q/8OT/8KW/baM+6uD+KZ7+Kh8+Kd99aZ2v3tys3dtvnxxy4Byz4R10IR00INz1IV104V3zIJ21IR40oZ90YR63YyA5o9+7JF87ZB77ZF99ZN854l334V054dz4IFv2n9sYVppZFtsaV1vbl5ufGlzhW14i256lHJ7mnR+p3mAqnuAlG94mW92qXR3wYB72Y6BuXp6u3x7vHp4tHR1tXZ2tHZ0sHVzp3JwfGlzbWNyd2l2poGDnHqCoHyFq4KKsYeKnn6FjHR+iXR+h3F8i255jG55k3F6w4J+oGpwe1xucFpuc1prhGh2gmd1jGt3hml3lHqBrISHpX+FmHmCh3J9fGt5iW5+pHuEuIiNqYGLpoGMnH+LtouSxJKVyJaYuY2UzIqOzIOGunyDxYeHnHR9g2VyalhqVU1kcWt7aWV3aGJ0h254oX1+m3t+nXh9oXl7vIGBzIaDz4yGyoeEw4eGvYmMnX2KinCBjnKEo32JjnWGiXSFh3ODiHGCoXyDr4SFoomTpYiSsJCXzJeW0pWRrIGEk3N4qXl5s319r4CBpoCAqoGDuoaEsIKBn3l9l3d9jnB4gmp2fmt2gGt1fWt1d2Z0g2x2emlx"
+  },
+  "lens": {
+   "aspect": 2.3814,
+   "height": 0.7279,
+   "horizon": 0.456,
+   "eye": 60
+  },
+  "wall": 1873.28,
+  "mirror": false,
+  "skyTop": 0.3,
+  "skyExtend": 0.5,
+  "clone": [
+   0,
+   0
+  ],
+  "wide": false,
+  "cards": [],
+  "focus": [
+   0.5,
+   0.6
+  ]
+ },
+ {
+  "id": "mu-cang-chai",
+  "scenes": [
+   "10"
+  ],
+  "files": [
+   {
+    "width": 2048,
+    "src": "mu-cang-chai-2048.webp"
+   },
+   {
+    "width": 1280,
+    "src": "mu-cang-chai-1280.webp"
+   }
+  ],
+  "poster": "mu-cang-chai.jpg",
+  "mask": "mu-cang-chai-mask.webp",
+  "preview": {
+   "width": 24,
+   "height": 14,
+   "data": "EB4tCRYyDRw2EyY9HDtDIkRJVXhRd5hOdpxRf5xbiaNXnKpUi6FZbpBac5JQX4ZHZodDhYcsTU0pLEUfQE0cGSIgAxUbBRcWEiovECMxEic4GTU6GDNCHD9MMVxTVYdOUYpRaZ5To7RRnrJLia1Fd6FOOHNbT3dTs7s/e4k2e4cha4QdSGMYRE8eHSchECAVOFEnKEQsK0s9LlBEJT1CLlpMMV1SM2pWNWxdKWJbS35UWo9QRo9QQoVPOXVOcpdMqKxKsLsxo68mlpogUFkpOkMlNToiOEkRWm0bJ0wsRG4sUXQzWXY/VHg9O2tCQHlKNGhUK1xZT4hGdqdCZZtGcKY1aaMzgKg2nKw/k6o+oq8th4UpPFoqQl0lL0MdNj8haH0UUHgfSXgrYoweUX0tWYYuVoMzSHg8R3o4U4kzXZcyc6M0eqg6caQzdaUrnqIwoI82VXgwQnAuPGsrRXAhUXYlRWQbW14XY3YZZ4IYaYgbaY4aapAib4oiYoMiXYQjUIImXIwjd5UqV4gzdZwqfKQpfa4b2KFP+XU9oJQdMV04Tl4tSGomSGkpZ3YWbV4Qa3UcdYgXb4sWg5Ebf5MZf5cZdZQaXY8YQXciTnkjYoMiYocrfZkbcpkcZacUz3gv9k4gkZovUHI3hoU2mIgec3wbjpAYmXAgS1QYfoUXhpEYjZgWgJYUbosXWX0WW38UWnkcaIgYY3wgVG0ojJYXiaUVnboazlsVq1MRW5UoUIATe48d0pc1xpYcf4MZiYAXbHIPf4MUk5gVm6AWl58Yh5gXdYkXUW4VT3QUbIgTdo0VZoYYaI0Wh5kbra0bnJcZaIsUYYsSbYsfa4oSrKItoo45g3YkdGsbaGwZZGYRhX8Ui4Yal48enp0ZgJMVaIMSYngUbngWW3UVlJYYl6Ubc40XWnkSYHQbU3Uag5ULiZkYdYgdcIUVdXchcXIdUlUZSz0iDBELOTwVU1kbUlsbX2cUV20QZXkSa4ERYngRfIQVmpQYgpIVgZkUdZMRiJoRh5sNlJQVmpcLq6AcoZohgIUPjn8eXlUZSzwRMywUXkcaXFsUWl0VP0kUeWgTgnkVfIEWY34RdY0PkaETkZ8QiZUOiZEXl5cfn6QLp5URvpkLpZkTm5EZdXsLZWgMZVcYJyUJOzYLYkwYY04XcGIapn8brI0Xe3IaaXAadncVqpEQp48UsZMWtagUq6EXbXwVcnwWd3QelIwRgn4MkXYQdWcRUFMIUE0LPDMMLiYSMCcRSz0MVkgRdmQZdWkcWk4aVlkVg3sWzKIfx5kb0KIflYYca24YdnUbbGwXalogfm0hc2kLaF8HZlkKc1YOU0IK"
+  },
+  "lens": {
+   "aspect": 1.7778,
+   "height": 1.0191,
+   "horizon": -0.28,
+   "eye": 100
+  },
+  "wall": 327.1,
+  "mirror": false,
+  "skyTop": 0,
+  "skyExtend": 0,
+  "clone": [
+   0.105,
+   0.012
+  ],
+  "wide": false,
+  "cards": [
+   {
+    "channel": 0,
+    "distance": 122,
+    "bounds": [
+     0.6354,
+     0.3306,
+     0.7141,
+     0.688
+    ]
+   }
+  ],
+  "focus": [
+   0.45,
+   0.5
+  ]
+ },
+ {
+  "id": "ho-guom",
+  "scenes": [
+   "9"
+  ],
+  "files": [
+   {
+    "width": 2560,
+    "src": "ho-guom-2560.webp"
+   },
+   {
+    "width": 1440,
+    "src": "ho-guom-1440.webp"
+   }
+  ],
+  "poster": "ho-guom.jpg",
+  "mask": "ho-guom-mask.webp",
+  "preview": {
+   "width": 24,
+   "height": 18,
+   "data": "7uW18Oi78+vB9O3G8+7I8+7J9O/J9O/H8+7E8+3C9Oy/8uy88uq48Om08Oix8Oew7uWs9eywsamFfHRi5dumwriR0ciZ9Out7OKy8Oi68+u/8+3E9O7I9O7J9O/J9O/H8+7E9O7B9O2/8uy88uq48Om08Oix8umw6uKq6d+prqWDiH9r3NOftKuGu7OK+O6w9+y38Oi48Oi88uvB8+zE8+7H9O7J9O/H8+7E8+3C8+y+8uy88uq48Om07+iw8Oeu7eSs8umu2tCfqZ+B4dijt66Iz8aX9eyurKR+6N2t7+i48Om88uvA8uzF8+3H8+7H8+7F8u3C8+y/8eu78em48Omz7+ix8Oev7uWt9eywx76TurGL+/KzmJF11s6c8+qtAQwYqaOD9+256+O18Oi78eq/8evC8uzE8uzD8uzB8eu/7+m68eq58Om07+ex7+ev7eSs7eSs6eCo5tym8+qvsKiEw7uP9OmsAAQXmo9x/Oyy7+Wy8ei38Oq88ey/8uzA9e3B8+zA9Oy/+vPB7+i37ua07uey7uav9Ouy9Oyx9u2w9u2w+O+wu7GI2c6a8+alAAUWOzg0oYtlwLCE39Oi5NOh7tqoy8OTpKB54Neo1MyiiIBr9+629e208Oeu8Oar0sWUv62BuayAvK+CyLiGvad6x7KCsJpxAQITAAQXGRsjKygrU01AoohhmoBdsJJns5xwv6t9dmlTFxIbmo5ssp91lYVlno1oY1dFbFdDZlRDSEE4T0c9cmFKalZGUkM3AAARAwcXERMfHR0mExslPEE4ZWBIVlVCamJLjXpbUkQ4KiAjQz80Vk4+TkU7Ukg6SEQ5SkQ5KiwtHSMoGB8nHyMoNS0uLCMmCAcUDg8bFxghHyEmEhwmMTcze21LSlA3MT0tMDwvLi4mJCMeLzApQEM0OTouPD8ySkc8NDUyHCMoHSMnHSInODMwODEvKygpAwMQBwsWExYeHSAkERsjLzcvZF5ANUArPUErXFU5MjIlGR0YICUdLDIlLDAmPDotRUI3PjwzISgoGyImGB8kIiYnMCsqJSEjAQAOAAQPBw4WEBYcIiYkbGFCc2VGj3VRoodcrZNjW046HxobbmJFmIRZfGxOgW5OR0M0UEY2RT0yKiwpLjArSkI1TUA0OzAoAAENBQsRSEMwb2RFopBiza901LV5taNqhYFUyrh6hHhRCwwQu6dv58yD2L542L13qpNgmIBUl4JWlIBUoolapopbo4dajHRNAAAMal5B1bR03b584saD3saE4MqI2ceF0cCA482IuKZtaF1B1rx61rt31bl11bhz27t02bly2Ldx2bZw17NwyadpzalqyqZmAAAGeWlJ4r970bR21bh52b192b9+28KB3cSC2sF/2sB93MB81Lh20bRyz7Fvzq5ty6tqy6ppyadox6ZnxaNmx6Jlwp9kvZpgJCYdoIdY17Nz0rFz1bZ31rl517t72Lx717x717t61bh30bNzzrBwy61tyKlqxaVnw6NlwaFkv55jvp1ivZtiuplgt5Zfs5NbwJ5jy6dqzKlt0K5w0rFy1LR11bV21bZ21LZ207V10bFyzK5vx6prw6RnvaBkup1iuJtgt5letJZds5VdspNcr5Fbro5aqYlWu5hgwZ1jx6NnyqZqy6lsz61v0K9w0LBxz69wzq1vyqttxqZqwaFnupxjtphgsZRdrpFarY9Yqo1YqYtXqIlXpodWpIZVn4FR"
+  },
+  "lens": {
+   "aspect": 1.3313,
+   "height": 0.8284,
+   "horizon": 0.53,
+   "eye": 1.9
+  },
+  "wall": 327.64,
+  "mirror": true,
+  "skyTop": 0.3,
+  "skyExtend": 0.4,
+  "clone": [
+   0,
+   0
+  ],
+  "wide": false,
+  "cards": [
+   {
+    "channel": 0,
+    "distance": 60.36,
+    "bounds": [
+     0.274,
+     0.3377,
+     0.6599,
+     0.5825
+    ]
+   },
+   {
+    "channel": 1,
+    "distance": 3,
+    "bounds": [
+     0.7005,
+     0,
+     0.9443,
+     0.3606
+    ]
+   }
+  ],
+  "focus": [
+   0.47,
+   0.45
+  ]
+ },
+ {
+  "id": "ha-long-tim",
+  "scenes": [
+   "8"
+  ],
+  "files": [
+   {
+    "width": 2560,
+    "src": "ha-long-tim-2560.webp"
+   },
+   {
+    "width": 1440,
+    "src": "ha-long-tim-1440.webp"
+   }
+  ],
+  "poster": "ha-long-tim.jpg",
+  "mask": "ha-long-tim-mask.webp",
+  "preview": {
+   "width": 24,
+   "height": 11,
+   "data": "dHSZdXeed3ukd32od36qd3+pd3+oeH+oeH+neH+neH+neH+od3+pd36pd32qd3ypdnqndXaidHGbcmuScmSKblt+aFJxYElmgXiUgnybhIGihISmhYerhYithomthYmuhYquhYmuhYmthYishYarhYWqhIOohICkg36jg3yegXeXg3WUe2mFf2iFfWN+eV12kHyPkoOXk4mflYyklpColpGrlpKtlpOul5Ovl5SvlpKtlpKslpCqlo+qlY6olIumlImkkoWemYifcWJyGBQUSTtDkXGEiWl6pYqTp4+aqpeiqZmlppilppmnp5uoqJyqqJ2rp52sp5yrppyrp5yrp5uqp5qpp5impJWiqJWipo6aMicnDQgEEAwIf2NonnmAoYeFq5GPp4+PsZudv6yvwK2xwK6yvKuwva2xv6+0wrK3wbK3vq6zvq2yu6itvairwKervaGkd2JiIxYPLR4XCwkDWUZBs4uIKSEWNysfSTYnZk9ClH10hG1imYN6taGarJiSnYyEdmZciHZupJGKoYuDuqSfiHFog2xiXUxBHBYMJBsRLR4TIBYOFhILfGFXGhkOHxwPPjEeUD4oTzwnSDQfOSsYQDMgOC4cNSsZLyQQMCUTOysaOisZPzMjLiMTIBoLHxoMIx4RHBoNFBcMGhYNDw4HHRkQFh8PTxQKcBoRTUEnUUQpRTciOi8cLywXLy4YNjEcV0EoOTIcMy0ZMCsYJiQTJyQUIyITIiERHR0OGhoMQhAIHhIJDhMKExIJFRkLQggFQxINSj8hS0AiQTMdNC0YJCYSKSkVOi4ZdU0uRzYeJyARKyISHR4PHx8OHR0NHx0NJB0OHRoOVggGOg0GBxIIBwoEPjsiMSAVSDYkhXFKj3lTeGVDbV4+ZVo7YlQ1Z1I0aFAvWUotHRQNBQAALyYZWUwwS0EoQzkhODEZKSMTFw4JHRgMJSMRNS0admhCiF0/kGhHnotjp5FrnYdho4xnm4ZilYJdk4FcjXlRiXZRbVpAZVM6h3FQkXtWh3NPdmVBS0cnJi0TMxEIJBsMQT8gimxC"
+  },
+  "lens": {
+   "aspect": 2.1387,
+   "height": 0.4617,
+   "horizon": 0.822,
+   "eye": 5
+  },
+  "wall": 1082.87,
+  "mirror": false,
+  "skyTop": 0.36,
+  "skyExtend": 0.5,
+  "clone": [
+   0,
+   0
+  ],
+  "wide": false,
+  "cards": [],
+  "focus": [
+   0.5,
+   0.7
+  ]
+ },
+ {
+  "id": "ha-long-cao",
+  "scenes": [
+   "8"
+  ],
+  "files": [
+   {
+    "width": 2560,
+    "src": "ha-long-cao-2560.webp"
+   },
+   {
+    "width": 1440,
+    "src": "ha-long-cao-1440.webp"
+   }
+  ],
+  "poster": "ha-long-cao.jpg",
+  "mask": "ha-long-cao-mask.webp",
+  "preview": {
+   "width": 24,
+   "height": 16,
+   "data": "z/n+0Pv91P7/1f//1v//1v//1///1///1///1///1///1///1///1///1///1///1v//1f/+1P/+0//+0v//sNXhw+34xvD60/r82P//0/391v7+1///1///1///1///2P7/2P//2P7/1/391/7+1/7+1/7/1///1///1v//1f7+1f/+0/7+2P7/0vz/zvn/aI6Avebj4P//1/391f391/7+1v391v391/7+1/7/2f7/3///3f//2v//2P//1v7+1v//1///1//+1f/+2P//x/H1y/f6z/j+RmM/UHVXmsK21vv73v//3P7+4v//3v//2f7+3P//z/P1qM/XveTqzfX31P392///1v7+1Pz9zvf60/7/yfX6gaPCo8vc2P//M08aOFw0R21Gbpd5iLCjg6mnncTFm7/Ht93j0/7/kbjHhp+3dJmrbZSiham4p9DdkbfMeKC1dJyvfKK2YY6iYoqcbZKpd6S5MEgWN1QpRWhBQGZDOmFBQmlLSG1fXX58b5OWcJ2pWX97X4Byd5WaaZGfa5Cjb4eMaIKGVoCQe52xXYeaUX+UWoaWWoWTUX6bKzsUK0IVNFM0RGdHRmZHSmdNSm1OW3pobYd7YX5qZH52WHd0a4WGeqOxaZWcb4F8cIB5fJadg8HpfsDtdLfkZajQcbLchcP0JTYMIDwJVHI8VXRxRXBwTXuDWo+gbaO8ZoGEYXdscoiLa5qrcpembHx2YHJne46QhpaYgpGSf7jegMT2fL7ucLPhebvrg8H0JzQQJzwRNEwQPWxVSZa0UaHHYK7WbbnkXKLESo2lXqK/crnce7veVZOrRYSXV3R6VHuCWY+jfbzlgsLvervobK7ZcrThd7fnL0YVHzIOHC4OMEgQUXtRXqfPYa3daLLharTeYq3TZrHZY63UYLDZcqvEX6vPlI98dI6TWanUbrPea7HdZ67ZYajUYqnVY6nXP2IZRWIjPVAeLkQSLUAQVn9rYZ2eY6CoYKrQXajQWqfMWKXIVanTfIF+alFRcExIWkFCV5GxVqXOVqHMVqDLVJ3FVp/JV5/LJz4QNVMYRlshNkkbEx0LJi8QVWsoXHUrWZGATaDAT6HET6HHS5u9NlVdIyonIzIwLktNUZe7WajSVZ++U56+UaDNT5jDT5fBHzMPKEMPV3wjTmkpLD4bJzUWMkEcJzUUGzIQFTctKVpOPICITJ3FNHiLKnaIM3aAMnaFM3CCJE5aJUo1RnZZKVNeN3WMSZXIGSIOITwRHz0MMUoYNE8iN1kgNU0cJTkUAAoAAAABBRUACBwRKGhiOoOQN32WOXiNJlJYAAcAAAMBChUJIi0TBgkAMlhEQYOJFB8KESIHDyYIEhwMESEQCRgHChsICRoFAQcBAAIAChsOJUA0Ah0GCiUXDS8kDCEYAAMIAQUCAAIBBREIBxELCBEGMVIdJk4NDRsIEiEGCB0EBhIFCBEIAAIABAgDAgcCAAIAAAgABQcEFx4UAAICAwICBA8FZXxpbm1iHyceGyUdAAAACxQKESoKBRkFCRkG"
+  },
+  "lens": {
+   "aspect": 1.4997,
+   "height": 0.7279,
+   "horizon": 0.335,
+   "eye": 60
+  },
+  "wall": 2227.68,
+  "mirror": false,
+  "skyTop": 0.1,
+  "skyExtend": 0.25,
+  "clone": [
+   0,
+   0
+  ],
+  "wide": false,
+  "cards": [
+   {
+    "channel": 0,
+    "distance": 218.63,
+    "bounds": [
+     0.5411,
+     0.55,
+     0.725,
+     0.7227
+    ]
+   }
+  ],
+  "focus": [
+   0.6,
+   0.6
+  ]
+ },
+ {
+  "id": "song-huong",
+  "scenes": [
+   "7"
+  ],
+  "files": [
+   {
+    "width": 2560,
+    "src": "song-huong-2560.webp"
+   },
+   {
+    "width": 1440,
+    "src": "song-huong-1440.webp"
+   }
+  ],
+  "poster": "song-huong.jpg",
+  "mask": "song-huong-mask.webp",
+  "preview": {
+   "width": 24,
+   "height": 18,
+   "data": "DgwRDgwRDgwSDw0TEQ8WERAYFRIbFhMcGhYgHxsmJiIuJyUxJyYyPj9QZGh+Yml9bXeNbneOUk9jTEBOQTtJLS08IiMwHx8sFhEXGhMaIRcfIBceHhYcGxUbGRQcFRMcGBUfKSMuLyo1LSk1LCo3OztLWVhtbXSIcXaIX2F1aF1tiW52X1BdLCw8ISAtIh8rGhQbHxceKx4lOCYsMiQqPSkuWTc0XzgzRC4vJSArJCEtJSAsJiIuJiUzKiw7PjZGTTtHSzxJYlpnUVBfKSk2IR8sIB4qHx0oIBceHxcfIxojKh8oPSouYzo1gkc6olU6pVk8l1pAk19JZVNXQj1JREBLVlRgZml3YGFvOzhFKCYzIB8tKSc0NTJAMy07Lyk1Lh4lQCcpTi0sSC8xcUU8j1RFjV1UyI9y2KWG2K6Uy6yfrJuco5yeo6WsucPLwcvRucnSs77HeXqGamx5goGMe3yJeHeDbWh0QisuYDo1d0M4bUI7g0s+jVVBnnNerpWJuri6zdTX0tbW1ce/y6OPw5+Ny7mx0s7Jy723rKCinJyjcHB/cG98c3aBcnmCXGNuRy8wYEQ+i2VTjWNObklCZkhDZUlESDAyYEVHlnZyxKOYyry0vK6p2tjP3t/XxcG9tKikhmxtaFdgVUlVYlFZVElVSD1JQTdDOycoNiMqPykwZkhDgWNUjHBjinRsb1hWgkVAp1VHrmFSqmhao3VsoY+LvrGnuKqgnYyGnYV8h2tnf2FggGtpgm1po5B/uqeQvHg+nGtBmWxEu5BcvqFvya17zrSFrJd6nn1mtnpdx4Re1JFpn2hch11amnhtoIR20bOQ3byOzKV91K6A5sSM58eN89OT88mIlFwnp3EvqXg3q308YU0rVUcqNi0fGRMQGBYSIRsYLiEZYkEpOR8eVTYoQSkfQiogTDclaE4sZkwsVUEmWkMjRTMZRDEYZ0UkBgUICQYKCQUIEAgLBgIIAgEECgUIEQwMEgwNFhARFhIUCAcLBgYHHxwbIB4eHRwdEhEVBAQLBAULAAAGAAAFAAEHAAAFAgMIIhUYJxobMiAgQSkmRCwoTDEqUDQtUDQvVjo3Z0lGcVJOaU5JOCkpMioqPjc3LiorJSEhNSwsQTc5MywvMysuLyosMSorPTEtHhMWJhgaMB4gQCclQSkmSTApUTUsTjMtVTk2ZEZAbExHbk5ITzk3PDEwOTMyKiYoGxgbKCIjPzMzOC0tNy0tOC0tOS4sPjEsGxETIhUXKxsdOCMiOSQjPCglQiwnRS4qSzQxVzw4YEQ/YkVAW0E/YE5Ma19cZlxcXVJSTkA/QzU0PTAuPjEuPzIuSDgxUDsxFw8RHBIUIhYYLx4eMB4eNSIhOSYkOScmPywrSDIwUTo4VDs4SzY0Sjs7VUpJVUxLUUZESDs5Ny0tLyYnMCcnMCgnMSgmNysnEAsNEw0PGhETHxQWJBgYKBsbKx4eLR8gMSMjOyoqPy0tPy4uPy4uQDQ0Qzs7QDk6Pzc4OC8tLCQnJB8iIRwfJB4gKSEhKCAgDQkKEAoMEw0PFxARGBESGxIUIBYYJRobJRscKR8gMCMkMCQkLiMjLSYnMy0uNC8xMCsuKiQnIRwfHBgcGxcaGRYZFxMWGRUWCQcICgcJDAgKDwsMEw0OEw0OGBESHBQVIBcYJx0eIRkaHBYXHBYYIx0fKiUoKCUoJCElHRodGRYZFBEVExATExATFRIUEhAS"
+  },
+  "lens": {
+   "aspect": 1.3333,
+   "height": 0.8284,
+   "horizon": 0.57,
+   "eye": 6
+  },
+  "wall": 278.56,
+  "mirror": false,
+  "skyTop": 0.2,
+  "skyExtend": 0.15,
+  "clone": [
+   0.28,
+   0
+  ],
+  "wide": false,
+  "cards": [
+   {
+    "channel": 0,
+    "distance": 68.33,
+    "bounds": [
+     0.4943,
+     0.6056,
+     0.7651,
+     0.6826
+    ]
+   }
+  ],
+  "focus": [
+   0.62,
+   0.64
+  ]
+ },
+ {
+  "id": "da-nang-chieu",
+  "scenes": [
+   "6"
+  ],
+  "files": [
+   {
+    "width": 2560,
+    "src": "da-nang-chieu-2560.webp"
+   },
+   {
+    "width": 1440,
+    "src": "da-nang-chieu-1440.webp"
+   }
+  ],
+  "poster": "da-nang-chieu.jpg",
+  "mask": "da-nang-chieu-mask.webp",
+  "preview": {
+   "width": 24,
+   "height": 16,
+   "data": "GzJhGzFeGi5ZGSpTGCdLGSNEGR88Gxw0IBovIxkrJhkmLhgiQRwgQRsePBodPhwdYigfeTAhfDMkcjUqaTYvZzs0Xjw5XT88IDhnIDhnITZlIjRfITFYHi1RHylKIiZDKiQ6LSExMiMwPCUvTiksSCgpRykoWi4pfzkphz0pfD0ucz8xcUM2cUc7hE89iVRBJTVhJjllJzpnKzpkKzphKjheKzdZLjRUMzNMOjFCRDM+TzY9WTg6VDc3ZT04g0c5mE04kE06hE4+gVFAglJCpl0/xWo7wm9BJTJZKTVcKzZcLzRWNDhYMzlYNjdSOTlUPz1URkNXTURTWkVMZUtNbVBNh1lPmGFQrGlOsWxKrWpJlWJLkGFLqWxLvnVKtHdOIDBVKDNYKzZZMDZYNThWNTdUNTJKNzBEPTNDRjxKSD1KTUBHW0hLblNPiGFVjmNSn2BJtXFPvYJbtIVjsoZitYdgxIhXzYlLITBVJTNXKjdZLzlZMztZNTxZOTtUQD1SQz5RRD5NQDpGPTQ+PzE4QjE0TzYzaDkycDQrllM43Zta37Fq2qVe2J9V2JhL1JJDIC9SJDFUKDRVLDZWLzhWMjlXNzxYOz9XPD1UOztPPTpLQDpHQjdBTTg8a0Y+i1Q8p2M9wnxB15lL4J9G048+qHAzZkEYklgiKDJMLzZPOD1WOj5TOT1SOz1RPj5PPD5PPDxNQD5NUElRTkZOT0hQWE9YRzs/Rzo7T0BAWkhEY0dGY0pFYElERTU2HxkcKR0fJy9ALTNFNjtMNDhGLjNCMDNBMzM/RDs8TkI+SEFFUEQ/PjMtRT9BT1RiNC81QDU3Oi4vPzIwXElCQjg0RDk1OzArOCshQi8lIy5EJC5DKC9BKzFAJy4/LDJCQz1AUUQ6QDo6LCosLSkrQTcyNTdERktcQTxDTUBEUUBAVkRCa1VNV0xHVkpEUUM9STcvXUQ3GSEvJCg1W0Uwb1M0Qj9BOzc+PDg9ICAmGhshISMoLy00NTM6NDQ+OTpGOjg/QDk+RDk8Sz4+UkVDS0NBSkE/SD06STo1TDs0KS03PTo+QDo6Pzg6MS80Hx8lHR8mHBwdJiYpKiw0Kyw0LCwzLi42MDE5MzM6OTU7Pjc7Qjk8RDw+QTw+Qj0+Qzs6RDg2RDg0Ojk+MjM3JCcxGx8oFxkeGBoZHiEjIyUpJCYrIyUrJSctJyctKSguKSkwKysyMC40NjA1OTM3ODM4NjM4NjM3ODM2OzM0OTIyIyUrGh8hHSEqHh0dICAdICIjIyMnHh8fHyEjHyElICElISImJCMnJSQoJSUqJycsLysuMy0wMy0wMS0yMS4zMi4zMy4xMSwvJCczKCw3KCw2JCgzJykzKCozJCYtISImGBoXHB0fHR4hHh4hICAiISEjISEkIyImJiUoKygqLCksLSsvLiswLisvLSouKyktKy47Ky47JSk1Jyo2KSs4Jyk1JCcyIiQtFhkYFxkWHBweGxweHB0fHh4gHh4gHx8hISEjJSMmJiQoKCYqKScrKCcrKCcrJyYr"
+  },
+  "lens": {
+   "aspect": 1.4997,
+   "height": 0.7279,
+   "horizon": 0.49,
+   "eye": 40
+  },
+  "wall": 2113.44,
+  "mirror": false,
+  "skyTop": 0.3,
+  "skyExtend": 0.2,
+  "clone": [
+   0,
+   0
+  ],
+  "wide": false,
+  "cards": [],
+  "focus": [
+   0.3,
+   0.56
+  ]
+ },
+ {
+  "id": "dau-rong",
+  "scenes": [
+   "6"
+  ],
+  "files": [
+   {
+    "width": 3072,
+    "src": "dau-rong-3072.webp"
+   },
+   {
+    "width": 1800,
+    "src": "dau-rong-1800.webp"
+   }
+  ],
+  "poster": "dau-rong.jpg",
+  "mask": null,
+  "preview": {
+   "width": 24,
+   "height": 13,
+   "data": "BAgLBAgLBAgLBAgLBAgLBAgLBAgLBAgLBAgLBAgLBAgLBAcIBggKCQoKDg0LExANFhMNGBUOFxQPFRQQEBIRDBARCQ0QBg0PBAgLBAgLBAgLBAgLBAgLBAgLBAgLBAgLBAgLBQoNBQoNBQgKBwoMDAwMEhAOFxMQHBcQHxoRHRoSGhkUFBYUDxMVDBEUCBATBAgLBAgLBAgLBAgLBAgLBAgLBAgLBAgLBAgLBgoPCQ8VCA4RDRAUExQVHBkVJh8YLCUaKyccKyceJiUhICMhGCAiExwhDhgfAwcMAwcMAwcMAwcMAwcMAwcMAwcMAwcMAwcMBQkQBg8XBxATDhQXFxkYIh4aKyMbOCwbVkEhSjohRzgiKykjGyIjFR4jDxwiAwYLAwYLAwYLAwYLAwYLAwYLAwYLAwYLAwYLBQgPBw0VCA8PDRMPKiQVSDQWXUIaiGAjqm8brXIcjF8aSTYZSjYaOi8bDxkXBQYIBQYIBQYIBQYIBQYIBQYIBQYIBQYIBQYIBwgLCgwQCw4HEBMGNSoQWTsTjWEd1pox8rkb668WsHQNl2YQhFsVSTgSExcMBQYJBQYJBQYJBQYJBQYJBQYJBQYJBQYJBQYJBwgNCgwSCQ0HGRkIQDEQVzwUflUTwYIV+cEg7bESr3ELlGMMk2kSPTAPFhcLBQYJBQYJBQYJBQYJBQYJBQYJBQYJBQYJBQYJBwgMCgwSCQ0GEhQGOS0NVz8RcE0UjWEasXUcsXUakGQcj2galm0Ri2oUQzYNAwYMAwYMAwYMAwYMAwYMAwYMAwYMAwYMAwYMBQgRBgwZBw4RCxAQHRsSPjETX0gWfVsbeVgkdlcnbFIjalAWkm4Uf2ATXEcRAgYOAgYOAgYOAgYOAgYOAgYOAgYOAgYOAgYOAwcTBAwcBQ4XChAVEhYWHSAZMzEeU0cgXFc/Wl1PWEwlOzUbOjAXRDcTTUITAggOAggOAggOAggOAggOAggOAggOAggOAggOAgoSAxAbARAVAxIUCxkXFyIcKCsiMzYmXWJNdH5pRkYuLi8fJCgdJScXLioUAQgOAQgOAQgOAQgOAQgOAQgOAQgOAQgOAQgOAQsTAg4XAA0QAQ8PBxISEBkVHyIaKSsdSk03YGNLNjclJCUYGR0VGB0TJCEPAQgOAQgOAQgOAQgOAQgOAQgOAQgOAQgOAQgOAQgPAQgPAAcJAQkJBAsLChANExURGRoSLS8jOz0wIiIXFhcPEBIODxIMFhQJ"
+  },
+  "lens": {
+   "aspect": 1.7859,
+   "height": 1.1547,
+   "horizon": 1.4,
+   "eye": 30
+  },
+  "wall": 60,
+  "mirror": false,
+  "skyTop": 0.12,
+  "skyExtend": 0.7,
+  "clone": [
+   0,
+   0
+  ],
+  "wide": false,
+  "cards": [],
+  "focus": [
+   0.6,
+   0.5
+  ]
+ },
+ {
+  "id": "den-long",
+  "scenes": [
+   "5"
+  ],
+  "files": [
+   {
+    "width": 2560,
+    "src": "den-long-2560.webp"
+   },
+   {
+    "width": 1440,
+    "src": "den-long-1440.webp"
+   }
+  ],
+  "poster": "den-long.jpg",
+  "mask": "den-long-mask.webp",
+  "preview": {
+   "width": 24,
+   "height": 16,
+   "data": "FgwMHA4OGAsMJBIOHg8MIxENLRkTNh8VHw0JGQkIFQcHHxAMFgoJFwkKIQ8LIQ4KDAIFIQ0NHAsNGAgLDQcKBQYJCwYKFgoKFwsMHQ4OIhEPJBQQQykZVy4UiGQ64r2Rc080eEswckoyPCQRSjodOCkWVTQbiF88h1hAShISJQYMJggNLgkPRQgTHAYLGAoKHQ0OHQ4ODwYKKRgQXkEpQx0IqYNf+ebMtXVP4KV24a56xJtE5cqGoI5ToHNO5Kpv1Z1mUyoSIQkNPAoOxg0n6ys+lwUcFwcKHw8OIhAOCQUJLxwQQyEOQzgoWldIm4Fmn5FkuKd26biW3bSJkmM+mmItyWdMv3dRrG9FbEkqMRsTVSIawBMn0hIqaQYVHwgLIxEPKRURCQQJIBIOMhQLWjofc0Ubaz8ReYdTcGREuY50yLmfeF01wHJG8GtLmjks3X5az3JNhTsnikkxYScaNwEKJQgMIggMHg4OIhEOCAUJGAsKRkEhPzcdnWQP/8Uuk0QNx0Bg5mt/XjwuyJ115tStnG1a0mZRkkk3u0A49C05hyAech8clSAmPwkPHAgLGwwMHg4OCgUJGAsLYns/lHVDtD0X1Wgt1DU0zDdVnkxfMyEbbllLep6oVIeUYU5JbD4orD0x0EZFfjo2fjwssEkvQhIRHAoNGgwNIBAPCgYKFwsLHhQJdC8jszI0gwYT6j5PkjVCLjEpHBoYSi0fjoJ2mJd/Xko4zXwtpWIomYh80tbEcHVlKhsMIhAQJxISGgwOIBAPBAEHRCkbpW5BUS8ejSwk/3REjjsyMyYrUjswNCwiXjsgnnhevIRD+6w405Y3kmhDnnFUoYVpdjcsQw0QLBMRJhIRHA8QHg8PAAAFUjUk5qtxaTM4fitNpFUitJUcgG06aioraDk5fE8ldFExe2I1lXNDkkUmbC4jhFVBbUUnsDwl2UA2SBUSJxQTGA0PFAoMEQkKJhcTSy8gRCEcayg/nRsUwJodkGIpf0JFiF9oaU5CRCwXSUo7Tk1VkSkupkk9Y1lFZLZ8e4FUlDQnMRUSJxUUDgcLHQ8QVS4aMBwVCQgXIhMOZh4d1A4tUxopU0RFiW1yYmRkSE5QSE5LUVtaZlU/UT45unljsHFRkX1cRjwkKA8MIhIRHBAREAkNIBMVLBkWHA0OTiYdNBkWOBMTdyYsYTo6NCsjKRkVLCMgMDMwOTk2Qj85OUBBKy46QhoXjEw9hEk6RB4RNyAZIxUUFg0QCwYLCgYLBQMKJhURTycbLBYWKCElJCEkYUtOWU5MMDIuJScpKiEgIRgYGRERKxodNxkjIgwOQBgPQysaOCEbQCYhIBcaCgYKDAYLCgYKCQUJCQcPDQwUCgYMGBwiGh8iIyAeQkM9U1hRWmNcZ2xjaG5nWmVeX2BYQh4hHAULQSgYQzEbCwYOEAkSExEbEQ0QFgoPGQsQHA4QHRIUGRETGRETIRwaMygjOy4mOC0mNy0kPjUsQToxPz00OEA9RFBPJBwfDQAHIhIRHxIVCggPDQoSEQ4VHRcb"
+  },
+  "lens": {
+   "aspect": 1.4997,
+   "height": 0.7279,
+   "horizon": 0.5,
+   "eye": 2
+  },
+  "wall": 5,
+  "mirror": false,
+  "skyTop": 0,
+  "skyExtend": 0,
+  "clone": [
+   0,
+   0
+  ],
+  "wide": false,
+  "cards": [
+   {
+    "channel": 0,
+    "distance": 3.6,
+    "bounds": [
+     0.8203,
+     0.0969,
+     0.9531,
+     0.268
+    ]
+   }
+  ],
+  "focus": [
+   0.85,
+   0.3
+  ]
+ },
+ {
+  "id": "hoi-an",
+  "scenes": [
+   "5"
+  ],
+  "files": [
+   {
+    "width": 2560,
+    "src": "hoi-an-2560.webp"
+   },
+   {
+    "width": 1440,
+    "src": "hoi-an-1440.webp"
+   }
+  ],
+  "poster": "hoi-an.jpg",
+  "mask": "hoi-an-mask.webp",
+  "preview": {
+   "width": 24,
+   "height": 17,
+   "data": "CggOCgwTDQ0RDQ0QDAwQDAwPDAsPCgsQCgsOCwsOCwsNCgsMCgoOCwoOCgsOCgsNCgoNCQoMCQoLCQoLCgoMCgoMCgoMCgsNh3dWLSQTEA8SDg4SDA0RDA0QDAwQDQ0QDAwPDAwPDAwPDQ0QDQ0QDAwPCwwPCwwNCwwNCgsNCgoMCwsMCwsMDAwNDAwODAwN9+ONlXYoSi4MRzESExEOEBARFBMRDA4PDA0PDw8SEBARDxAQEBAPEBAQDw8QDg4PDQ0PDQ0PDQ4NDQ4NDQ4NDQ4ODg8ODw8Oj20diGIRVDwcRDEWMiQNKiANNSYTLiUXMy0kHh0XFRUSFBQUEhIVEhIUERISEBESERERDxAQDxAPDhAPCw0NCw0MDxAPExQScFk4nXUydU4LKR8NLCQKOy4WPjAVU0IWdF4rOC8RKygJNTIKKiYPGhoXExQXDhATDg8RDxASDg8QERIPHx0UJSEWGBgRFxkPimEuzp1biVgrNiEJNSYHdVIqd2g8e2k3nIZTbVUmWUodVVAXYVohST8ZODYnNzc+MDMyJSckKSsmT0o6a1tBTj4hJyQPPz4YjF8kl2MvrV4rfUMmX0IliVgneFkyfm1ToIJiiGpLc1g6c1s4fGVLdV9EWUpBc2t0fHJkX0o5T0RCVExJUExAMS0bRz8hXFoqUD85TjUzZkAmUTYlRTYpbFE1XkgtNCodSz4oXUsyRC0bQTEkUj0lWUo1WUoxX1NFTDstNTAqSFFIGhsZOTgmOTMfQjsYV1wkWkYsUkEpQi0dKiEZLiQVMCYZQjciS0EzVks3Qi8gZT5ARDkrUkY0Ni0rNDghZ0pMVUMnRj87PS8jGBYNGBoRHBkSNjYhTU4cSDkZdlolRSYSLB8VMSARRUE/fm9qRj0sQDQqWEA1Zj5KNCwkLiceGxQfEhAUIBMmTUYfQjMkY1QxRDocLCsXMigTf2BebWdKh2kwooExTTUjLyUVal0ySD8lSEE3OC8fJSkgLC0mTCM7KSAbKyMcKBscDQ0LCwwSLiwSJBwPQDscMTEXW1cwYUUfv4RTaFE+pXwsnHYwQjMgOTMYWVUxNDIUMTAZODInFRIKJB8xSyYwVEE9OzAtLSA1JSNPFBIYGxsODw4NODsUISMOKSgPKB0PRDIcPzAblWwjeVchHyEZGR8RLi4KKSYVKCMiJSAYIx0SNzIwQzIgbGZDHC9COT5BO0FfMCAnLysqCgoJHyENFBcLPzoRIBwNFQ8KHRkPZkwfNysVHRgQFhUPNzQNIh4WLSYoGRYRIh8bJhwVMSQVTEAXFzAkSm9ec4dtMSQWNSsdDAwIEhMKCwsJGRkKFRMNFA8LEQ8LJiMLMiYUJBwRFhQPFhUKFhQRJyIhIB8cHBwaFRAJLCAQLjMNGzEhQVtCX19GOzYdIx4RCw0JDg8ICgoIGRkLExAKGA8JDw4MOzMdNikTFxQPEA8ODg4KEhEQHxwaGRcUGxURExEPGRUSIB8UISooHSYiIiQZJCEVFhUPCgwKDQ8JDA4JEBAJDAsKEQ4LDAsLFhoeKyIXJRwQDw4NERAJGRgRIh4ZGRYUDQ0NCwoJEQ8NCwwNCxASHCggOEs+Dw4JCwsJCQoICgsHCwwICgoJCQkJCwoKCgoL"
+  },
+  "lens": {
+   "aspect": 1.3845,
+   "height": 0.8284,
+   "horizon": 0.332,
+   "eye": 5
+  },
+  "wall": 150.89,
+  "mirror": true,
+  "skyTop": 0.24,
+  "skyExtend": 0.5,
+  "clone": [
+   0,
+   0
+  ],
+  "wide": false,
+  "cards": [],
+  "focus": [
+   0.6,
+   0.5
+  ]
+ },
+ {
+  "id": "an-giang",
+  "scenes": [
+   "4"
+  ],
+  "files": [
+   {
+    "width": 2560,
+    "src": "an-giang-2560.webp"
+   },
+   {
+    "width": 1440,
+    "src": "an-giang-1440.webp"
+   }
+  ],
+  "poster": "an-giang.jpg",
+  "mask": "an-giang-mask.webp",
+  "preview": {
+   "width": 24,
+   "height": 12,
+   "data": "6rVa7rlc8rxc9L1d98Fh+cVo+8py/dKC/tuW/uKs/ue6/+7L/evI/erH/enE/Oe/+eG19dur9dqo9tmm9tag9dSc89GW8s6P5bJZ7rdZ9Lxa+sFf+8Vl+8dp/Mpw/dB6/taJ/9+e+t2k686S/uzJ/uzJ/ue7+96o99ab99aa9tSX+NSV+NSX9tOV99KT+NCR5Ldm6rpk8b1j98Fj+cNl/Mhr/cxx/s93/tOB/9uR7sh93rRi/Nye+96m+tma88h97b9v+cp9/tKL/NSR99CP+9ST/taZ/NWZ6sJ358B25b5y5b5w675q8cFq8MJr88Nq7r9o7L5n8L9o675p57hj7btj775m77ti7rdf+sVy9MZ747x347595MCD5cOI3ryC8cmC9cuC+c+EiHlHa2U00bJul4dRw6hlpY5XlIBJyqde37Jj+cRv98Jt/89106xbuJdS8cRz8MR45r541LR2/NOVp5JarZZh/9eT7cmEoJBWfHJFinpR5cuQnY9mY2I9xrF+sp9wgnpUw6lv9tCJ+M+IyqppqJBQ8MqArppdmohQuqJij4FLzraBy7F9y7iHuKVqpJZdOz8gWVUvy65u68eAqpReXFUy0bN2v6ZwpJFh27p37MZ74b52tJxezLF07cqF2Lt+mIpabGhAvqp4072O38eZxbGHcHEoc3IojIQ6WlofUFIXd3MrYmAkcnIsVV0XUlwYSFEVZWYkcHEmg3sxc3AhioQufoEeiI8bi5Qcj5odnqYmrbIpqK8jqrAnnpNBhn0yPUUJXGAbhoA3jolBZWkjTlkPdnwqdHcpjII70rVqy7Fq1rhuuZ5Ts5ZH1LdftqNGeHMeVmEFZHIGYHYBX3gEd5AJ/s173LFkiG8zcFwqkHU87MBuemQzcFonrItNq4lJZlMsxplN/cJk/8ZmyZtGpX8w77pfqYhGf2czn4RJemgubWMoWlkZQUcL47dk7b9ny6RVUkQacVki06VNeGAozaBJe2IqlnY0to1Az6BJ3qlM4KhJ8LNLt4o0lnIu67NV67hh3LBisZBQ9Ml/p4tLd2Yr6Ldb7LhY8rlU7rRP9bpP/L9T+bxP+75P97lL+rxO3qhF1qNE9b1Y8bpa77ZV2qVJ06BI9bpX+8Nk+MRr+MZv9MR09cd727Zx"
+  },
+  "lens": {
+   "aspect": 2.0513,
+   "height": 0.6306,
+   "horizon": 0.583,
+   "eye": 1.7
+  },
+  "wall": 245.08,
+  "mirror": true,
+  "skyTop": 0.3,
+  "skyExtend": 0.3,
+  "clone": [
+   0,
+   0
+  ],
+  "wide": true,
+  "cards": [
+   {
+    "channel": 0,
+    "distance": 92.96,
+    "bounds": [
+     0,
+     0.3269,
+     1,
+     0.6282
+    ]
+   }
+  ],
+  "focus": [
+   0.55,
+   0.5
+  ]
+ },
+ {
+  "id": "cho-noi",
+  "scenes": [
+   "3"
+  ],
+  "files": [
+   {
+    "width": 2560,
+    "src": "cho-noi-2560.webp"
+   },
+   {
+    "width": 1440,
+    "src": "cho-noi-1440.webp"
+   }
+  ],
+  "poster": "cho-noi.jpg",
+  "mask": "cho-noi-mask.webp",
+  "preview": {
+   "width": 24,
+   "height": 18,
+   "data": "6vD86vH86vL84er22OLw0dzrx9Plw9Dhwc7fv83ewtDgzdnpztrpyNTjwc3evMnaucbXuMTUusbWucTVusPVs73PrrnJqrXHx9HizNfm0tvn1+Dq2uPu2uTv2OLu0t7rzNjmxNHgwc7extHgytTjyNPhwM7cvMrYvMrXvMjWusbUusXUucPTsLzMprPCprDBxtHg0dvo2OHt2OLv1+Lu4enx2uTu1+HszNjkxtPgx9PgxdDextHeydTgxNDdxNDcydPewszZu8XTu8TStL/Oq7fGpbLArbXF3ujy7vX95e715e326vL48PT37PH07PDy5OnuzdbfyNHZyNDZvcfSvcfSwsvUwcrSvcbPxMvTxcrTvcPNucHLs7zHtbzHub3JytHWmqCkvsXI29/h6+3t6+7v8/Xz6uzpyc3O6ero6+zp4OLhxMrQyM7U293c397az9HS0NPU09TTxsrO19jW4uDZ6OPZ6uLYR09ZGCAnKTE1RE5UcXZ/hoqOcnh8c3p8T1lgdHt8kZaWjZOVipCTg4iLfoGEio6RjZSXipCUfYSLd4CJdXqAd3l7aGdpZ2dtPUJOPEBKKCwzKCw0KTI+ISkzNDlBTVFYNjk+JCkvLjI5TFJYOj9FPUJJQEVLMTU8NDk+IygsMDdBJy00JTA6Q05ZNTtGKS4zOEFMQ0ZNPUBLPEBNR09gTFNeRUdJLjEzQ0RIiYuQjI+UnqGmhoiNi4+UlZicfH+DmZugbG5zLDI9MDhFMEBLLz5MLTA3TE5THyYvLy8zTVRlTFJiT1NcNzs/QEJGWFhbgYKFo6aqnJ+ilpqek5abkZSYlJWZlZeampygfHx+KistIyo0Pz06Hx4fBwkNFRgdLTA2NDg7JysuGh0eHB0cJycmfn6CqKetmpqekpSXj5CTiYuOg4WIgYKFhoaJh4eJiYmNa2prQz87NC8pLSomHh8eFBUXDREXFxkcJSgoGxwaKCclR0VCamloi4qNlpaYjo6RioqMhYWHhISFfn+Ae3x+fX1+fX1+gIGCeXl7ZGVmV1VURT01My0mKCQgKickJyUhMC0nTktGYmBdcnFxe3t7iIiIioqKhIOEgICAfH19e3t7dXV1dHR0c3Nzb29vcXFycnJya2pqZ2VmW1dUQzw1OzQsVU9LQj03TklDbGlneHZ2d3Z2fHt8gYCBfXx8eXl5d3d2c3NxcnFwbm5tbGxraWloaWloamloaWdnZmRkZGJhYmBfW1hWUE1IYV1cU05KYFtYcG5td3Z3dXN0dXR0dHNycXBvb25tbWxramlmZmZkZ2dkaGdkZmVjYWBeXVtaXltZXFlXXVpYW1hVXVpXXFlYZmFgZWFfa2dlcGxsbGlpbGppa2lobWtqbWxqaGdmaWhmZmVjY2JfYmJeZWVhX15aWFdTW1pXXFpYXFhVWlZUWlZUV1NQV1NQYFxaaWVmXFhWYl5cZGBeYV1cYl9dYV5bYl9cY2FeYV9cX1xaXlxZXVtXX11ZVVJNVFJNWFVSVFFNUU1JVVBNVVBNT0hEUEtIVE9MXltbYV9eX11aYl9dXFhVWFRQWlZSXFhUW1dTWlhTWlhTWFZRWFVQVE9KUk9JVlROUExHTkpGVVJOVlJOUExITUlFTEhFT0pHX1xaWVZTVVFOVFBLUUxIWFRRXFhVV1NPWlZSWlZSVlNPV1RQVlROUU5JUk5JTEY/R0I8UExHT0pES0ZBTUhDTkhETEY/TkhD"
+  },
+  "lens": {
+   "aspect": 1.3333,
+   "height": 0.8284,
+   "horizon": 0.335,
+   "eye": 3.5
+  },
+  "wall": 324.99,
+  "mirror": false,
+  "skyTop": 0.24,
+  "skyExtend": 0.2,
+  "clone": [
+   0.37,
+   0
+  ],
+  "wide": false,
+  "cards": [
+   {
+    "channel": 0,
+    "distance": 25.61,
+    "bounds": [
+     0,
+     0.3451,
+     0.3651,
+     0.6014
+    ]
+   },
+   {
+    "channel": 1,
+    "distance": 25.61,
+    "bounds": [
+     0.7245,
+     0.3361,
+     1,
+     0.5646
+    ]
+   }
+  ],
+  "focus": [
+   0.5,
+   0.55
+  ]
+ },
+ {
+  "id": "ca-mau-bien",
+  "scenes": [
+   "2"
+  ],
+  "files": [
+   {
+    "width": 2560,
+    "src": "ca-mau-bien-2560.webp"
+   },
+   {
+    "width": 1440,
+    "src": "ca-mau-bien-1440.webp"
+   }
+  ],
+  "poster": "ca-mau-bien.jpg",
+  "mask": "ca-mau-bien-mask.webp",
+  "preview": {
+   "width": 24,
+   "height": 18,
+   "data": "dLX2eLX0dbPzc7TzdLXze7n0j8D3psj6hrr0hrv1gbj0hrrzebbxk8Hz0OP83er91+b9pMn7kLz5kb75j7/5wNz8wtn6qsr0gb35hLz5gr34gLz4f732gL32gr32jL/3jMD5jMH5jMD4hLz2iL33ibz2g7r2kMD5k8H7k8D7oMf8pM39rNL9s9T9lL76kL74i8P7jcP7jsX8jcT8jMP7jMP6icL5isD5jMH7kcT7l8X7ksT7lsb8msb8ksL7kML8msj9msj8nMn9msj9m8j9m8X8nsT8mcb7lsn9lcn9l8n9mcn9mcj9mMf9mMj9mMf9msj9l8f8m8j9msj9m8n9ncr9m8n9ocv9pM79oc39ocz8qM/8rNL8rdD8q838pcz8rNP9q9P9qdH9qc/9qc79p879p879qtD+stP+qtD9o879q8/9qtD9qdH9s9b9vNn9v9v9vdv9wN39y+L9xOH9vNz9utn9t9b8yOH9zOH9y+L9yeD9yN/9xt79wtz9v9v9vdv9vdv9v9v9wdz8vtv8wdz9xuD9yuP9zOT9y+T9zOT9zOT9y+T9zOT9y+P9yuL8zuT/0uT/0uT/1eX/1+b/1uX/1ub/1eX/1+b/1+f/2ej/2ej/1+f/1Ob/1Of/1ej/0uj/1ej/1+n/2ev/3Oz/2+z/1+v/1+v/ydTpytLqzNLozNHozNHozdLoztLpzdDoyc3nxcrnxszoxs3owcrnvcnmw8vmyc/ny9HozNDnx83mwsvlv8nkusbjs8LhssDiq7ngqLffpbbgobXin7Xjn7blnLXmnbTnnLTmorXlp7fkqrfisbziub7dxMXbzM3hzcrfzMrfx8fdwcTbvsDXvb/YwcDZvb3UnLXqnLTpmLDjla7gl6/hlK3fmK/hk6jUlajPo63MsLTJrrHFqKm8ubrMzsTRv6iwtrK5sq+2tbK9ubbFwr/OxMHPycbT0M3aQlJQR1ZTP01KNkRBOkhDM0E+OUdELTowJjIpJjMrIi4lIS0kJTMnPUpEUlhRhHl9wsPWurvKtbK9tLG8sq25t7C4n5uampeXJDEZIi8YIS8YJTMZJTQaJTQbJTMbJTQeIzEeHiscHiwdHCsdGygdGyoaHzAbNUQ1foWJx8jdzMnWxsHCt7CstrCxwbe+urK5ICwhIS0hIzAhJTIhJjQiLTojLDojKzkjLDsiKTchKjkhKjgiHysgHywgIS4hIi4dKDcaYWhTxbu+08zT19DP08nGyL62ysO+ExwdGyUcJjIfLDkhLz0iKTQgJTAeKTUfKjceJjIeM0AjMUAjNkQlMkAkOUYmLjsjKjciJTIaZmlHppmNtqqq0cnH1MrDysG7HigbGiEZLTgeLzweKTQdKTMbLjkbLzsdMj0dLDgcMj4fMT0jMjsmQEspOUUkM0EhNkMiQU8lNEMYbXBTw7Ohq56Y3M7D5dbHHykYISkaIiscLzseLDYbMTodLTcaHSQWGSAYIyobMzogOUEiPUQoSFAqOkQgQUwiQUsiQ08iOEQgOEUbiYxao5SFaGpNv7WSHSQbLjQhLTMfLzYfLzcdLzgeHycZGR4VGiAWICUaJiscOTwjQEUmUlYvSk4oMTkeMTgdO0YhOUIgQ04hWl8yZmc9QUYjbHA8JSscPT8nJSgbIigaJCobICYYKzUcHCIXISgaLzcgKzEgJysbMTYhQkQsP0EpJCodMjggPEEhRksmSE4mQUkfVlslaWw2X2Yx"
+  },
+  "lens": {
+   "aspect": 1.3333,
+   "height": 1.0411,
+   "horizon": 0.406,
+   "eye": 22
+  },
+  "wall": 2113.08,
+  "mirror": false,
+  "skyTop": 0.3,
+  "skyExtend": 0.4,
+  "clone": [
+   0,
+   0
+  ],
+  "wide": false,
+  "cards": [],
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ {
+  "id": "tp-hcm",
+  "scenes": [
+   "1"
+  ],
+  "files": [
+   {
+    "width": 2560,
+    "src": "tp-hcm-2560.webp"
+   },
+   {
+    "width": 1440,
+    "src": "tp-hcm-1440.webp"
+   }
+  ],
+  "poster": "tp-hcm.jpg",
+  "mask": "tp-hcm-mask.webp",
+  "preview": {
+   "width": 24,
+   "height": 16,
+   "data": "IRofGRUcBQYMBQYOAQIKAgQLAgUNAgQPAgQQAgQQAgQQAgQQAgQQAgQQAgQQAgQRAwQPAwMPAwMNAwMLAwIKAwIIAwEHAgEGMycsIBcYMCkoDw0PGBYZDA0XAQMPAwURAwYSAwYSAwYSAwYSAwYTAwYTAwUTAwUSAwUSAwQRAwQQAwQOAwMNAwMLAwIJAwIHOSovIhgaJBsaHxoULSQfCwoWAgURBgkTBQgUBgkVBQkVBQkVBQkWBQkXBAgWEAogCggaAwcTAwUSAwURAwQQAwQOAwMMAwIJRjQ6HBMUIRgYHRgUMSkmEA4QGRYXIB8nAwgVBwwYCAwZBwwaBwwbCA0cBAoXLxk5GRAnAwgVBgkWBQcVBAYTBAYSAwQQAwMLQC8zGBISIBgXHBcSMSgjIx4XGxgVIRsfDw8UHBwkDREdCxAdCxEfDREfCg8cLx8wIBYnBwwaCQwaBgkXBAcUAQQRAwYSAwUPSTU5HhYVGxQUHxoVKiEcHxoWIh8cLSUhFxUSIiAnEBQgERUhEBUjEhckDRIgQC86LiUxCg8dDxMfGRwmHCApISUtCg0YBAYSQC0xJhwaKR8dGxgSOC4oHRgUHBoXJR8bFhMRIyEpEhcjFRklGBwnGBwoExclRztANjE3EhYiGBwnLTA2Q0dIWFxZODg5BQgUQC4wIhoYJRwZGxcPMCYgIBsWIh4aKCEbFhQUJiQqFRonGx8qJyYsKykrLSwxTEpLODMzOjUzMzc9JysyKiwuGiAnHx8iDA0WRDIzHxgXLSIdJB8XKiIeGBQQJiAbKCEcGRYXLioqHR8lGiArJicsLioqPDg2YFtQQDs4Pz06ODs/KS01LTE0HCQuFRYbExIXKh8gGxYTHRYTHBgUKiYjHxoSHxwYKSYgHhsYQT09PT5FMzZHJyctPjk7UVRSXm1qVl5gSVxaYnFzSFlfMz9GIi49HyMnJSIkBgYIExQWFxcVFxQQFBIPDw0MHRkZIR4dDQwNEREREA8RDw4QBQUIDQwRLDI1TVldU2FiNVdZipubf5KQUV9fOkZMGx4jNTA3CAcHCAgKBAQGAgICAQECAQECAgIDDQoJDgoGFRIMDxQfExksCggKGRYYMSsqjIV4dXVvN0RDjZWffoeMTVNSOD9BISIlLSc1AQIBAgIBDQkEDQoHCAcGAAAAGxQIJR0QHRcLNSoYBgsaGh81FhMTJiEjPjg2fG5kUklHMC0mcnKDXmJtQUI9TlFJLColFREbPS0LGBEHPysNHRUKMSQMEQ0IOSgMMCAOGhMINykSAAEMDQ4aDAoOEg4VHhofaUxORjM2GRgUVFBlTEpUQ0M5d3dhNzQnCAYNPSwHHxUIOycHFw4EPSkGFw4GMR8IJhgGFg8GMCELAAEJCAgRBAMHDAoPFhUYTiw0NB8lEA8QLyw7Ly0xPTszdnRfNDAlBAMHNiMEGg8FKhkDFAsCLRsDEAgDJBMDGA0DDwgDGw8DAQEEAwMJAQEDBwcJEhAOOyctIhceBwUKJSMsISAjKSgjTEs8HRsXAwIE"
+  },
+  "lens": {
+   "aspect": 1.4997,
+   "height": 0.6887,
+   "horizon": 0.64,
+   "eye": 12
+  },
+  "wall": 697.01,
+  "mirror": true,
+  "skyTop": 0.14,
+  "skyExtend": 0.6,
+  "clone": [
+   0,
+   0
+  ],
+  "wide": false,
+  "cards": [
+   {
+    "channel": 0,
+    "distance": 697.01,
+    "bounds": [
+     0,
+     0.0086,
+     1,
+     0.7047
+    ]
+   }
+  ],
+  "focus": [
+   0.66,
+   0.4
+  ]
+ },
+ {
+  "id": "tp-hcm-song",
+  "scenes": [
+   "burst",
+   "fw-hcm"
+  ],
+  "files": [
+   {
+    "width": 2560,
+    "src": "tp-hcm-song-2560.webp"
+   },
+   {
+    "width": 1440,
+    "src": "tp-hcm-song-1440.webp"
+   }
+  ],
+  "poster": "tp-hcm-song.jpg",
+  "mask": "tp-hcm-song-mask.webp",
+  "preview": {
+   "width": 24,
+   "height": 14,
+   "data": "KERsKkZvLEhyLkp2L016ME58MVB+MlF/NFJ/NFOCNFSDNlSENlaEOFaEOFaEN1WEN1WENlWEN1SDNVKBNFGAM09+ME17Lkp3JEFoJkJqKURuK0ZxLElzLUt2Lkx5ME14NE10MU58MlB9M1F+NFJ/NlJ+NVF+NFF+M1B+Mk99ME58L017LUt5K0h3Kkd0J0RwJEFpJkFpKENsKERtKUVvK0dxKUZxMUxyQ1ZxKkhzLkt2L0x3L0x3L0x3Lkt3LUt2LEp2K0l1KUh0KEd0KEZzJ0VyJ0RxJkNuJUFoJUFoJ0NqJ0RsKkZuLEdvJ0RtN1ByZXB8J0VuLElxK0lzKkp1KUl1K0p1K0lzKkhzKkdyKUdyKUdyKUZyKEZxJ0RvJkNtJUFoJkFnJ0JpJ0NqJUNtKUZuI0JsOE9wg4J9KEZuKEdyNEttNkpnQ1RqNk1uMEx0MUxzMEtzLklyK0hwKkdwKUZvKERtJkNrJkFmJkFmJ0JnKkNoQE5jNkhjMUhqTFdqdGxiNEhmQVNuUFJaPEJOUU9NTUpKOkplNE11M0twMElvL0dtLkdtLEVsKkRrKUNoKUFkK0FhKkFjL0RjYFhRR0RGTEhJWVFOVU1MT0dJYFdSVk9KOTtDNjtCNjpDPz9IOUllMUdrMUZoL0VoL0VnLURnLENmKkFkNkZfOz1ELTxUQEtgTEhJNDM5PDg7Pz1ATkdIUEdHZVtYQT9FOjo/PD9DMDdBPDg9PkVZOUhoNUVjM0VjMENjMENjLEFiKkBgS0xWTUtNOz9KT09USkhLNjQ9MTY8Ljk+Q0VAQkZBbWRUXlhNQkNCQUFBOj1COjg9S0ZPSUZRREVVTUtWSEhWS0tZSEtbPUddHhweMDAxGRwbGx0eHiElNzY5Ojw9PD47P0E5LzgycmRHiXpVVFFCPTw3Pj49NjY9NjY+Jiw3MDRBOztGPD9LNjpIKisvHCAfChEZExokFB4pGyUyJis2Ky86NjlEQ0JHSklLKjFAU09RWFJQLzZDKjJCJjBCJjJIJTNMJTVPHzFMHjBKIDNPITJMEyM2ESAxHi5FLDdNJDRNKTdQODxLLDNEKjRJOj5KRkdNKzJGT0xUWFJUMDdGMTdHLjdIJTJJOzxGUUhHHzBLIjJLITFLITJMITRQITRRHS1EJjFFHy5FJTFGMjZEKjFALTJCQEBFT0tKLTFBT0tRVE9RLzVCMDVCLjRDJzBFNzdDTkJDHy9KIjBKIDBKIDBJHi9IHC1GGSg9ICxAHSxBIi9ELDJBJS4/JzBBNTlDPj9FKjBAQUBLRkNMLjI/LjRAKzFBJy9CKTJHLzVJIjFKIzFKITBJIC9IHi1HHCxF"
+  },
+  "lens": {
+   "aspect": 1.7778,
+   "height": 0.6306,
+   "horizon": 0.64,
+   "eye": 14
+  },
+  "wall": 370.02,
+  "mirror": true,
+  "skyTop": 0.04,
+  "skyExtend": 1.1,
+  "clone": [
+   0,
+   0
+  ],
+  "wide": false,
+  "cards": [
+   {
+    "channel": 0,
+    "distance": 370.02,
+    "bounds": [
+     0,
+     0.0546,
+     1,
+     0.75
+    ]
+   },
+   {
+    "channel": 1,
+    "distance": 103.26,
+    "bounds": [
+     0.6745,
+     0.7694,
+     0.749,
+     0.863
+    ]
+   }
+  ],
+  "focus": [
+   0.45,
+   0.5
+  ]
+ },
+ {
+  "id": "cau-can-tho",
+  "scenes": [
+   "fw-ct"
+  ],
+  "files": [
+   {
+    "width": 2560,
+    "src": "cau-can-tho-2560.webp"
+   },
+   {
+    "width": 1440,
+    "src": "cau-can-tho-1440.webp"
+   }
+  ],
+  "poster": "cau-can-tho.jpg",
+  "mask": "cau-can-tho-mask.webp",
+  "preview": {
+   "width": 24,
+   "height": 18,
+   "data": "2uX41OH2ydfzuMjrrsHmrsHkqrzeusjks8Pfzdjs093uvsvjtsXeqrrZn6/QpbTTrLvYt8Tfq7vaqbnarLnWrLjSucTavcXa2+X4zNnysMPnn7bgl67aydXr093tsMHcxtPm2OLuzNbltMHVpLXRo7TSrLvWssLaq73ZpLXVq7rUrbvVpbTTprXRrLnSpLLN3+b5ydjzssbrmbLejKTRw9DnxdHjvsveydXmydXjpbfRjKPHkqXHmq3MiJ/HmazNkKbLkKXOlajOkafSlajQl6nMlKfMip/K3+b42eX3xtfxscfppLziqcDklKO/mqe7ssXfl6/RfJvJiqXOf5vIZ4rAeJXEi6LIrbzVyNHgqLjVj6LKm6rLnq3MqLXSn6zJ4un22OTz3Of10eD0xdTqw9LpprPHm6S1vMzjt8vkm7jdiqvWkLDak6/Uu8nawc7etMHVobTQl6vMjqTMmq3Qu8fcy9Xlxc3g7fP83un15O324Ojy3eXv6PD5ub3DqrC43uj0z97t0+P0zt/x0eDxzdvqucfXuMbWqL3ZmbTanbbco7fXtMLZzNbix8/dtr/T2N7pzdXhxtDcx9Dcz9fj1d/spqyzo6uyxdLfw87ZzdjjzdvmwtLiu8zfqLfKqrbFz9zsytXiztjjxM7ct8LSucTVusXYq7fPnaazlJ6rlJ6sm6e2lqOzpbTEfISMeoOLobG/nKy6l6e3mqu7na2+qbnKnqq6kJypscLXs8PXusjat8bXssHWrb/YrL3Yq7rWipKbhIyUgoqTiJKef4qVhZKebXN4dXp9i5eefYqSfYuUfouVe4iTc4CJZG10Z3J8b3yKdoSTgZGji52wkqG2iJeocnuDg5Gkp6Gmn5yfl5OYkY2RjouQkI2PjIeHioWEjImJioeHh4WHgH+Cf31/f31/fHl7fnp7enZ2d3N0dXN1dXR3eXR3e3Z5dG9ucm5vqqWqop+jmZaZmJWZlpKVlZGTjYiHjYiGkY6OkI6OkI+RjYyPiIaIh4SFh4OEhH9/h4KDhoKEhYKFg3+Eg3+EhH+BhH+Agnx/npaXmZKTlI6Oko2Oj4mJjoiHioOBiIB8i4SBioWCiYSChoJ/gHp3fnh0fXVxenJue3RvfHRyenJwe3V1e3R0fHVzfHV0enN0m5KSlo+PkYuKj4eGjIWDi4OAhnx1g3lyhX13hHx1gHZvgHhyf3Zwe3JqfHNte3Nte3Nsf3Zzf3l3fnd2f3l4f3l3f3h0fHV1lYuJj4WBiH12gXZuhHhxf3NrfHBme25ke25id2ledmhcc2VXcWNVcmNWcmVadGlgdWpgdWpidWhecWRbc2dhdWpjd21odGplhHZugHNne21hfXBmfW5jdmZXd2hbd2hac2JScGBSdGRWcGBQbl9Sb2BSb19Pbl9RcGFScGBTb2FVb2NacmVccmRbb2JabGFZfW5jc2VVdWZbe21iemlZcF9PcmFSdWVUcmJRcGFRcWJSb15PcGBRb19Pb19PbV5Pa1tLa1tKbF1Pb2BTbV1PbVxQbF9Va2BYemtddGdYd2ldemtecmJSdGRWbV1NcGJRcWNRcmRTdGNRbl1Mb15NbFxJa1pHbFxKbV5Na1xMZ1dHZ1ZGbFxNalpLaFlNaVtRdmZZemtfdmdbeGldcWJUcGBOcGFQb2BRb19Nbl1KcF5Kb11LcGBObVxKalpJaVlIalhGaVhHZ1hLZldMZlZGZlZIY1RHYlNF"
+  },
+  "lens": {
+   "aspect": 1.3333,
+   "height": 0.9755,
+   "horizon": 0.487,
+   "eye": 3
+  },
+  "wall": 256.29,
+  "mirror": false,
+  "skyTop": 0.12,
+  "skyExtend": 0.25,
+  "clone": [
+   0,
+   0
+  ],
+  "wide": false,
+  "cards": [
+   {
+    "channel": 0,
+    "distance": 256.29,
+    "bounds": [
+     0,
+     0.1521,
+     1,
+     0.5069
+    ]
+   }
+  ],
+  "focus": [
+   0.45,
+   0.4
+  ]
+ },
+ {
+  "id": "dong-thap",
+  "scenes": [
+   "fw-dt"
+  ],
+  "files": [
+   {
+    "width": 2560,
+    "src": "dong-thap-2560.webp"
+   },
+   {
+    "width": 1440,
+    "src": "dong-thap-1440.webp"
+   }
+  ],
+  "poster": "dong-thap.jpg",
+  "mask": "dong-thap-mask.webp",
+  "preview": {
+   "width": 24,
+   "height": 18,
+   "data": "zuT2z+X40+f51en62uv74u/85fL85vP+6/f+8Pn+8fn+6fL66O746vP57Pf68fn+9fz/9/3//f7/9fz+6/f57Pf56PH33+jy4+322en35fP74vD73+384O/75PL75fP96/f97Pb86fP67Pb79fz+7vj87Pb98vr++f3/8vz+9Pz+8Pr76vf46fT35u314urz3eny3enz6PL26vT35/H34+335fH35/P46fP47fb56PP35vH36fT45/L26fT36/b46fT46PT36/f36fT36PL26PH15O304+zy2uj12en52+n52uj35O/86PL+6/T/6/X/5fD84e376PH+6vP/6vP/7fX/7fb/6vP+6vH+6vL86vL86O/55u735e343Onz2+jwgJaLg5eKc5SFdJV8ttDCrse7pbuvlbKhgZ2JgZx/kK+Mp8Khl7OJoL6UqsSavM6xuda/uNDCuc/ExNrVx9nau9TSxtrbxdnZW4ZLR3g5bo9bao1XVpBMXZZVZppgZ55bXJ1VaKdlerB9ZJlcfppnfqxpd7FrcqVnh6l0cKBfeaRocaFvdpluiKF3aIhSY5BTQYhCRpxKV4pXbKBtVqxWTpNQRYNOOn1FWo5fnLeLda93PX9FToRLW59HVaRbOY5MZIpcm7aRZZ1bO39JPHhESXFDNnxHMnAuLFUzKlohOnIyMmUxOIYnVZhSXahOOHA0XnVVibR/SYNTUZ5RUqJLPYw9PZhaNIg/T4pIrrieZYtZLms+SXcyLmEvPXxYQn1BP4hDO3lGOXxNJlciP5xAW7FdQpg0VapZlqyBvciludfAisuDPqBBSp1eTp9ZRYpNQ3hMMnVAQoNRPHpKSnY9NGU/KGc4JV0oPJpITLVYR5RTKUMtPmdNPn1HOGc6QI9VM4A5GVQGXaZnabWIMm5DZK5nV8RLg8yEw7+ltbemZ4NuQIVZSJt4PZFoM39bHEUmRKhTQaRFVLdpUaJpNWxPNmxWPnpOLoo6MY9BSaZiR6VeRqdjNYJKR5FcU6loX7JvWYFBXXFPNUo9JUgyK1NAI008PnFNJGk1PII+RZJVV7V8TphwNWNMN4VNO6FXQZRJTI4/U6t+XbqOQqFjSKpoUbRpQ5dNFyoXDh4FAx4EDy8ZJlA3DjIRFTcTLWw5M4dXIzc1LU45QGtULVRNI0VLJ11INpVNUKBePXY/CzkqUJNpdtGXX710Rrc4Q7gpNIEgLlwrH1svEUEiGkMpI0U2KlVEKn1NL4ZVKmNGLk1IM0JNDRotGj4kDSYiGTRGKEhnIDs2HCUhWbVFZtBiTrlJP7AyP602RbsrVblTVaRhNok/JHY9FzooDyckFUErHmI2S59/MnZfGDBJIT5HNXcwFkIjECkuDRYwDxALIyscZ8leas92YsVmTLc5SrFJTbJaSKE6MIcbN4E0Jl1HJ2VCJW1BH2I3GEsqMVZCK143JmQ9OYNPM3FDJVw3JVgpFTYdCxIHBQIFMVZHbcx4fNyMc9GGXLlySq9JNp8fOJEmLlUvDSgjH244Kn5MHWY4E08oERIlIT0jP3grO2sqESAaFSItFiUyFRs5FishECYcDxsrHTkhPoA1SpVRJlE3GUYbNm8pMkYgERoXFTgmKnlLKX5NJnQ7FlIlGzofFywOLlImN2dENm9RSHhRUm5RNWo+I2MnG1chFk8eBx8OBgMAGDAbHUw2IVM6GDsjCBwPDCUZDiYZG1UxJ3tKKnlIHV0x"
+  },
+  "lens": {
+   "aspect": 1.3333,
+   "height": 0.9326,
+   "horizon": 0.262,
+   "eye": 2.2
+  },
+  "wall": 124.16,
+  "mirror": false,
+  "skyTop": 0.17,
+  "skyExtend": 0.6,
+  "clone": [
+   0,
+   0
+  ],
+  "wide": false,
+  "cards": [
+   {
+    "channel": 0,
+    "distance": 124.16,
+    "bounds": [
+     0,
+     0.2167,
+     1,
+     0.2847
+    ]
+   }
+  ],
+  "focus": [
+   0.6,
+   0.45
+  ]
+ },
+ {
+  "id": "da-lat-dem",
+  "scenes": [
+   "fw-dl"
+  ],
+  "files": [
+   {
+    "width": 2560,
+    "src": "da-lat-dem-2560.webp"
+   },
+   {
+    "width": 1440,
+    "src": "da-lat-dem-1440.webp"
+   }
+  ],
+  "poster": "da-lat-dem.jpg",
+  "mask": "da-lat-dem-mask.webp",
+  "preview": {
+   "width": 24,
+   "height": 18,
+   "data": "AQEBAQEBAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAQEBAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAgICAgICAgICAgICAgICAgICAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAgICAgICAgICAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBAQEBAQEAgICAwMDAwMDAwMDAwMDAwMDAwMDAwMDBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAwMDBAQEBAQEAwMDBAQEBAQEAwMDAwMDAwMDAwMEBAQEBAQEBQUFBAQEBAQEBQUFBQUFBQUFBQUFBQUFBQUFBAQEBAQEBAQEBAQEBAQEBAQEBAQDBAQEBAQEAwMDBAQEBAQEBAQEBQUFBQUFBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBQUFBQUFBQUFBAQEBAQEBAQEBAQEBAQEAwMDBAQEBAQEBAQEBgYGBwcHBwcHCAgICAgICAgICAgICAgICAgICAgICAgICAgHBwcHBgYGBQUFBQUEBAQEBAQEBAQEBAQEBQQEBQUFBgUGBwcGBwgHCQkJCgoJCgoKCgsKCgoKCgoKCgoKCgsLCwsLCwsLCwsLDAwMCgoKCAgIBwcGBQUFBQUFBgUFBQQEBQUFBgYGCAgHBwgJCgsLDAwMDA0OCgsMCgkHDg0MDAwNCQoLCgoICAgHCQkKCQkHAQEAAgIDBgYFBQYFCAgGBQYHAQMEBQYFDQ0KCQoJDAwLHRUNDg0KDw4NHRcVKyklKzQ/Fh8kIyIbLCwcKC1AND1RUlM3e3pogoKFZFRPNDAxNy8lGBYTFxMLLyARDwwJgEsiblA3XUs7l3pWWU47TUAtmIh6op2WhZGad4yKpZuDi35ZbltNem5hk5Vrt62No5uPhHx4a1xIj3tRVUs8RjAQh1onOSUScEMZSjQiTDgklWk4NyocMCccjW9SfGtnT1ZkS1RekXljgWY/MiYjPDIwSDkkoINfU0M7LCcnKyIbimIqOSgTFxEKb0YdHBQLa0IXFxAIIBkQhVcpBgsJAgoNcFFBW1hsMVR+GzlSXUg6U0IpJyUpNC8yJR8Xj4J5SUZLMjE5FxokbEgaGhYPBwkJYjoWEQ0JfksaHRUNOCgXh1wtCgwKEBYXhWVRXlxsPFyBJ0FWalNAUUMqSD03QDYuLiUXjoN2SkNBOzU6IiEkd1McKiERFhMKbEEVJhoMVDARCwwKPSkUcEcgCgsJFhcUeFlNVVNnNUtlJTVCbE82TjwjPzUrPTElLiQUgXRmST83OTArLiceeE0VOCgOIxsKckQQOCUKQicPDQ4KQSgSUDEUDg4KHhoTXUEzQj1GLzpGJy4uWz8jOysVPjEhOi4eMygVcWRSRzssNywhMicXWjkOMiQLLiEJXTYMNiQK"
+  },
+  "lens": {
+   "aspect": 1.3333,
+   "height": 0.7677,
+   "horizon": 0.715,
+   "eye": 4
+  },
+  "wall": 179.66,
+  "mirror": true,
+  "skyTop": 0.5,
+  "skyExtend": 0.1,
+  "clone": [
+   0,
+   0
+  ],
+  "wide": false,
+  "cards": [
+   {
+    "channel": 0,
+    "distance": 179.66,
+    "bounds": [
+     0,
+     0.5951,
+     1,
+     0.75
+    ]
+   }
+  ],
+  "focus": [
+   0.5,
+   0.7
+  ]
+ },
+ {
+  "id": "rong-cau",
+  "scenes": [
+   "fw-dn"
+  ],
+  "files": [
+   {
+    "width": 2560,
+    "src": "rong-cau-2560.webp"
+   },
+   {
+    "width": 1440,
+    "src": "rong-cau-1440.webp"
+   }
+  ],
+  "poster": "rong-cau.jpg",
+  "mask": "rong-cau-mask.webp",
+  "preview": {
+   "width": 24,
+   "height": 14,
+   "data": "FxQcFxQcGBQcGRQcGhYdHBcdHBcdHRceHhgdHhgcHhgcHhgcHhgcHhkbHhkbHhkaHRgaHBcaGxYaGhUZGBMYFhIXFREWExAVGhYfGhYfGxYfHRgfHxkgHxohIRshIx0hJB4gJB0gIx0gIhwfIh0eIh0eIx0eIx0eIx0eIhweIRsdHxodHBcbGhUbFxMZFRIYHhokHhkjHxokIRskIh0lJh8lJyAlJB4mIhwkIxwkKCEkKyMjJyEiKCIiKSQjKiUjLCYjKiQjJyEiJB8hIRwhHhkfGxcdGBUbIR0qIh0oIh0pJR4pKSEoJB8uKSIsSjcoZk0qXEcrOCwqKCEoMCgnLiknMiwpODEqNS0qMSgpMSooKyQnJiEmIx4lHxsjHBggJiIuJiEuKSMvLCYzLiw9a1MvuH4a3Jwb05of16In0qI9dFkxLigtNzEtPTUuRDowd2M3fmg9PjMxNi4uLyctKSMsJCAqIBsmJiI4KCI4JyA3OS44qHEi1YwVvYosel86XE1DTz00i24+1J4zfGEwMy0yQTo2emU3vpo6waBOcVo8NCw2Ni81MSo2LCc2JiIxSTk2RDc2UkhLnXg53KEcl3E1U0dRXlJhXlJLUUZFWlNZjXJazpsqb2E8ZV5Ex585gGpKeGFHqYhAdWlGUEVCMi0/OTdUMCxFPkBjPjZhRC0xTTk+RkBdQDRjTDRCT0dlVD9VX0U0X0tEWUpVblVSZ1RZW0dxcFZifV9gn3NZjWZalnlpf2Zral1vf36RRk1xGB7NIwmYOA51KSKBUyaCORdjS0SbXmOwW0VvWz1SKzRsWU+USz2RIAtYLguKWTWHmXFTqnZZhFJodU2ATDqCbVxnfX2MQWKUGxe6HgBrRyhmUDiNgBqwWDWedmePjXvJblxze1E0jXx5uI6PomFYSDFQXFZguZNh5b8//do3rYAtmJpFWEM6KyEjQUNZHCNBByP7HQSEJxUuRCxvhTDUk0OBr2xOtp3Fm3+An1sd5s2k88WN3IQ2cFZRi4dt6b9O8c8x/+g2vZAesKs7Wj07OSssVFhsJChKIgCnGwhLJRwdTTA8pmN+yXZA2Hgd1qaXwJFjxnUD5cOE57J3yHYtXUlFhX1g6sBD89Ml/uIyuI4jv7Q6YkFESjg4aG2HLzFfHgZeEwooKhwWUS8km11K1oMw4ngA4Z9k1ZlE14UA57xm46RMsWQSSToxcWpJzqI37MkY+tMXn3Uco5YuTzI0OCsqVVZwKyhREwotDwoUJBcQPyIVd0guvXAky2QAz4M8z4go2IYC3adExoItfUUPKiEbV0wuupUr3rYS6LcOelUVbGEhMSAbHxcWMzBBHxo0"
+  },
+  "lens": {
+   "aspect": 1.7778,
+   "height": 0.7279,
+   "horizon": 0.596,
+   "eye": 4
+  },
+  "wall": 549.5,
+  "mirror": true,
+  "skyTop": 0.2,
+  "skyExtend": 0.4,
+  "clone": [
+   0,
+   0
+  ],
+  "wide": false,
+  "cards": [
+   {
+    "channel": 0,
+    "distance": 549.5,
+    "bounds": [
+     0.0974,
+     0.2352,
+     1,
+     0.6241
+    ]
+   },
+   {
+    "channel": 1,
+    "distance": 549.5,
+    "bounds": [
+     0,
+     0.463,
+     0.9052,
+     0.662
+    ]
+   }
+  ],
+  "focus": [
+   0.45,
+   0.45
+  ]
+ },
+ {
+  "id": "ho-guom-dem",
+  "scenes": [
+   "fw-hn"
+  ],
+  "files": [
+   {
+    "width": 2560,
+    "src": "ho-guom-dem-2560.webp"
+   },
+   {
+    "width": 1440,
+    "src": "ho-guom-dem-1440.webp"
+   }
+  ],
+  "poster": "ho-guom-dem.jpg",
+  "mask": "ho-guom-dem-mask.webp",
+  "preview": {
+   "width": 24,
+   "height": 14,
+   "data": "MDM+MTM/MTRAMzZCNTdENTdENTZBNzY/NzY8NzU7NzU6NzU6NzY6NjQ3NjU3ODU2ODU2ODM3ODI2NjI4OjQ0OTMxODMxNjIwMjVANDZCNDhEMzlKLzdQMzhNNzlIODdBOjg/Ojc8Ojg8Ozg7Ojc5PTk7OjY1NTExOTUzRkBAUFZrWEg6RjYuQTc2Qjo2QTo3NDhEMDVBMTZESlFkcoWnWG+VQkJSSUVJQjtBQjw+QTs9Pzo6ODQ1OTk9SUQ7SkM7SkM8T0xHcVtL1o4Lj2MpPjUxMSseKykhP0FKWFdcRUdOWFdXcXN4Z22AP0NSOz5DRkJFTEBBQD1DTklBUUw/MDAuSkc9Rj40QDwtLSobcEILrWcFkFMMMi4OICgPGSELJSMlS0lDPTIsWEo/XT4nYEgrOjY6IigrJCYkJSUkIiIiNjAhPzUdISAKJzQUIykMJB4ELyMDml0Hml8Kk10JSUMbN0MuQk43JiULKCYMRjIRcTgTqF8YqoMhelMSZzweQzUoT0EwX1VDaE49Vy4SS0EgaHpMSVQmRUETWksgnlILaTAQSiESOTEcU188eY10TUgiPTgdRjcgbEwxjWxdYVpKWUoed0srbkA4bUQ9dEo/d01CYjskOzAYKiQVKCQRIBsIIBkJNSEELBoDKRgEGREEFxcHGx8THR4kIyMqGhofRE5Vg5jFXHioHyItISEmHx0lHxwiHR4nLismLywgICQpMS0aIh4ZHRwZOykevnQGw2UCkz0DLiATFxoZGhkWHSAjIiQoHx8hRE1XdoSyVWqYIio0JCEhIR8jIR4hISElLikjMSseKCkqNDAgKCUfJSMeQC8ju1sMvlIAdjEDMiASHB4bNDguKissNjU0KCcnZmtmsbnchZzJMzxINSslMicqNSsuNDA3TkQ5UEIlNTUyR0EnNC8gKSYbUEVJ0IRB02cAlT0CQyUNLTEogo13LS0sQj86LCoqdndlz9jvqsDlQUdORTUqPy0vRjU5QjtBZFZHbVcpQEA9XVUwPjciLSkcXUxK45xT6YEAr0gCTCcINzsvnquRJigrNTQ0IyQpYGVXtM7tjLTkNjtFPDIrLiktMSstLywwQjsyUEIlOj1BV1AvOjMiLCgaWkk+3pBI33AApEMCPSMMMDUqi5d+HyInIiUqHB8mP0VDZYitRG6dJygvKykqJCUoJCQmIiMkJyUjKiciMzY6OjUmKychKCQZSEExrm9XylgAfDYFIxkQOj0yY2pYGh0iGx4jGx4kHiEoHic3HCEsHx8jICElHyAjICAiICAhISEfHx8fJSYnJCIdIR8dIR8XNzIpd0tInD4AVCgJHRoWIiIdIyMd"
+  },
+  "lens": {
+   "aspect": 1.7778,
+   "height": 0.5359,
+   "horizon": 0.448,
+   "eye": 2.5
+  },
+  "wall": 233.25,
+  "mirror": true,
+  "skyTop": 0.08,
+  "skyExtend": 1.2,
+  "clone": [
+   0,
+   0
+  ],
+  "wide": false,
+  "cards": [
+   {
+    "channel": 0,
+    "distance": 233.25,
+    "bounds": [
+     0,
+     0.1074,
+     1,
+     0.4759
+    ]
+   },
+   {
+    "channel": 1,
+    "distance": 89.71,
+    "bounds": [
+     0.5344,
+     0.1065,
+     1,
+     0.5056
+    ]
+   }
+  ],
+  "focus": [
+   0.75,
+   0.35
+  ]
+ }
+]

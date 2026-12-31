@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <!-- Thân rồng và đèn, lọc theo độ sáng -->
+  <path fill="#f00" d="M90 480L100 240L320 215L1000 220L1000 625L870 600L560 520L100 500Z"/>
+  <!-- Mặt cầu, lan can và trụ -->
+  <path fill="#0f0" d="M0 470L250 482L560 506L700 515L820 535L890 574L902 592L872 600L870 622L766 624L765 566L648 562L647 632L536 628L535 572L330 584L190 600L120 650L0 656Z"/>
+  <!-- Sông Hàn -->
+  <path fill="#00f" d="M0 657L118 652L190 602L340 592L535 604L536 630L648 634L766 626L872 624L1000 618L1000 1000L0 1000Z"/>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <!-- Sông Hàn hai bên cầu -->
+  <path fill="#00f" d="M560 516L1000 522L1000 1000L420 1000L390 900L330 790L320 720L420 632L520 552Z"/>
+  <path fill="#00f" d="M0 516L370 513L420 520L290 588L180 632L150 626L80 655L0 622Z"/>
+</svg>

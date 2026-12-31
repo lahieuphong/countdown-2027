@@ -1,0 +1,263 @@
+{
+  "durationSec": 134,
+  "midnightAtSec": 84,
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "Mặt trống thức giấc",
+      "startSec": 0,
+      "endSec": 8,
+      "label": "none"
+    },
+    {
+      "id": "10",
+      "title": "Mù Cang Chải",
+      "startSec": 8,
+      "endSec": 16,
+      "digit": 10,
+      "holdSec": [
+        12.5,
+        14.7
+      ],
+      "anchor": [
+        0.5,
+        0.34,
+        0.47
+      ],
+      "label": "bl"
+    },
+    {
+      "id": "9",
+      "title": "Hà Nội",
+      "startSec": 16,
+      "endSec": 24,
+      "digit": 9,
+      "holdSec": [
+        20.5,
+        22.35
+      ],
+      "anchor": [
+        0.5,
+        0.34,
+        0.47
+      ],
+      "label": "bl"
+    },
+    {
+      "id": "8",
+      "title": "Hạ Long",
+      "startSec": 24,
+      "endSec": 32,
+      "digit": 8,
+      "holdSec": [
+        28.5,
+        30.2
+      ],
+      "anchor": [
+        0.5,
+        0.48,
+        0.6
+      ],
+      "label": "tl"
+    },
+    {
+      "id": "7",
+      "title": "Huế",
+      "startSec": 32,
+      "endSec": 40,
+      "digit": 7,
+      "holdSec": [
+        36.5,
+        38.5
+      ],
+      "anchor": [
+        0.5,
+        0.41,
+        0.64
+      ],
+      "label": "bl"
+    },
+    {
+      "id": "6",
+      "title": "Đà Nẵng",
+      "startSec": 40,
+      "endSec": 47,
+      "digit": 6,
+      "holdSec": [
+        45.35,
+        46.25
+      ],
+      "anchor": [
+        0.66,
+        0.4,
+        0.56
+      ],
+      "label": "bl"
+    },
+    {
+      "id": "5",
+      "title": "Hội An",
+      "startSec": 47,
+      "endSec": 55,
+      "digit": 5,
+      "holdSec": [
+        52.7,
+        54.1
+      ],
+      "anchor": [
+        0.635,
+        0.34,
+        0.5
+      ],
+      "label": "bl"
+    },
+    {
+      "id": "4",
+      "title": "An Giang",
+      "startSec": 55,
+      "endSec": 63,
+      "digit": 4,
+      "holdSec": [
+        59.8,
+        61.65
+      ],
+      "anchor": [
+        0.6,
+        0.365,
+        0.48
+      ],
+      "label": "bl"
+    },
+    {
+      "id": "3",
+      "title": "Cần Thơ",
+      "startSec": 63,
+      "endSec": 70.25,
+      "digit": 3,
+      "holdSec": [
+        67.6,
+        69.6
+      ],
+      "anchor": [
+        0.5,
+        0.48,
+        0.55
+      ],
+      "label": "bl"
+    },
+    {
+      "id": "2",
+      "title": "Mũi Cà Mau",
+      "startSec": 70.25,
+      "endSec": 79,
+      "digit": 2,
+      "holdSec": [
+        76.5,
+        78.45
+      ],
+      "anchor": [
+        0.645,
+        0.33,
+        0.5
+      ],
+      "label": "bl"
+    },
+    {
+      "id": "1",
+      "title": "TP. Hồ Chí Minh",
+      "startSec": 79,
+      "endSec": 82,
+      "digit": 1,
+      "holdSec": [
+        80.5,
+        81.35
+      ],
+      "anchor": [
+        0.5,
+        0.275,
+        0.355
+      ],
+      "label": "tl"
+    },
+    {
+      "id": "zero",
+      "title": "Vòng trống",
+      "startSec": 82,
+      "endSec": 84,
+      "digit": 0,
+      "holdSec": [
+        83,
+        83.85
+      ],
+      "anchor": [
+        0.5,
+        0.5,
+        0.6
+      ],
+      "label": "none"
+    },
+    {
+      "id": "burst",
+      "title": "Hoa pháo đầu năm",
+      "startSec": 84,
+      "endSec": 87,
+      "label": "none"
+    },
+    {
+      "id": "fw-hcm",
+      "title": "TP. Hồ Chí Minh",
+      "startSec": 87,
+      "endSec": 92,
+      "label": "none"
+    },
+    {
+      "id": "fw-ct",
+      "title": "Cần Thơ",
+      "startSec": 92,
+      "endSec": 97,
+      "label": "bl"
+    },
+    {
+      "id": "fw-dt",
+      "title": "Đồng Tháp",
+      "startSec": 97,
+      "endSec": 102,
+      "label": "bl"
+    },
+    {
+      "id": "fw-dl",
+      "title": "Đà Lạt",
+      "startSec": 102,
+      "endSec": 107,
+      "label": "bl"
+    },
+    {
+      "id": "fw-dn",
+      "title": "Đà Nẵng",
+      "startSec": 107,
+      "endSec": 112,
+      "label": "bl"
+    },
+    {
+      "id": "fw-hn",
+      "title": "Hà Nội",
+      "startSec": 112,
+      "endSec": 117.5,
+      "label": "bl"
+    },
+    {
+      "id": "map",
+      "title": "Dải sáng Việt Nam",
+      "startSec": 117.5,
+      "endSec": 124.5,
+      "label": "none"
+    },
+    {
+      "id": "closing",
+      "title": "Chúc Mừng Năm Mới 2027",
+      "startSec": 124.5,
+      "endSec": 134,
+      "label": "none"
+    }
+  ]
+}

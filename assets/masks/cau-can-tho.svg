@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <!-- Trụ tháp, dây văng, mặt cầu và bờ cây, lọc bỏ mây trời -->
+  <path fill="#f00" d="M0 140L1000 140L1000 503L700 501L500 496L300 490L0 485Z"/>
+  <!-- Sông Hậu -->
+  <path fill="#00f" d="M0 487L300 492L500 498L1000 505L1000 1000L0 1000Z"/>
+</svg>
