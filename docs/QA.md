@@ -28,6 +28,15 @@ Các bài chạy trên trình duyệt gồm:
 
 Trừ hai bài cố ý làm hỏng tệp, bài nào cũng tính là hỏng nếu trang báo lỗi hoặc thiếu tệp.
 
+Các lệnh trên chạy bằng Node 24.19. Một bản nhân sạch của kho cũng cài, build và đạt đủ test đơn vị trên Node 22.18, phiên bản thấp nhất được hỗ trợ.
+
+## Phát thử bản build
+
+Mở bản build qua `pnpm preview` và để phim chạy theo thời gian thật, trên Chrome với RTX 3090:
+
+- **Xem ngay:** ba lượt liền, mỗi lượt đủ 21 cảnh trong 134 giây. Console không có dòng nào, không thiếu tệp, trang không gọi máy chủ ngoài. Bộ nhớ JavaScript sau từng lượt là 12,4, 12,5 và 12,7 MB.
+- **Trình chiếu:** đồng hồ của trang được chỉnh như còn 92 giây tới giao thừa, rồi để chạy trọn qua 0 giờ. Phim tự bắt đầu ở T−84. Khung hình đầu tiên sau 0 giờ ra ở +3 ms, đúng giây 84 của phim. Khoảng cách lớn nhất giữa hai khung hình là 18 ms.
+
 ## Hiệu năng đo được
 
 Máy đo: Core i9-12900K, RAM 128 GB, Windows 11, màn hình 60 Hz, Chrome 159. Phim chạy theo thời gian thật từ bản build.
