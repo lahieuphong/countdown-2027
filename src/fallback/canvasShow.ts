@@ -1,3 +1,5 @@
+import '@fontsource/lora/vietnamese-500.css';
+import '@fontsource/lora/latin-500.css';
 import type { Show } from '../app/show';
 import { SHOW } from '../config';
 import plates from '../data/plates.json';
@@ -85,12 +87,18 @@ export class CanvasShow implements Show {
   private readonly scatter = new Random(2027).seeds(GRAINS);
   private readonly bursts = planBursts();
   private drum: HTMLCanvasElement | null = null;
+  /** Phông của lời chúc đã tải xong, hoặc tải hỏng và đành dùng phông có sẵn trong máy. */
+  private lettered = false;
   private view: View = createView(16, 9);
 
   constructor(private readonly canvas: HTMLCanvasElement) {
     const pen = canvas.getContext('2d', { alpha: false });
     if (!pen) throw new Error('Trình duyệt không hỗ trợ Canvas');
     this.pen = pen;
+    const settle = (): void => {
+      this.lettered = true;
+    };
+    document.fonts.load('500 1px Lora', SHOW.greeting).then(settle, settle);
   }
 
   resize(cssWidth: number, cssHeight: number, pixelRatio: number, calm: boolean): void {
@@ -102,9 +110,13 @@ export class CanvasShow implements Show {
 
   prepare(t: number): boolean {
     const index = sceneIndexAt(t);
-    const drum = this.picture(DRUM_PATTERN);
-    const [shown] = SCENES.slice(index, index + 3).map((scene) => this.poster(scene));
-    return drum.complete && (shown?.complete ?? true);
+    for (const scene of SCENES.slice(index, index + 3)) this.poster(scene);
+    return this.loadAt(t);
+  }
+
+  loadAt(t: number): boolean {
+    const shown = this.poster(SCENES[sceneIndexAt(t)] as SceneSpec);
+    return this.lettered && this.picture(DRUM_PATTERN).complete && (shown?.complete ?? true);
   }
 
   adapt(): void {}

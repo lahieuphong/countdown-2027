@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { expect, expectPicture, film, filmSecond, measure, pauseAt, plainTest, test } from './film';
+import { expect, expectPicture, film, filmSecond, measure, pauseAt, plainTest, test, withoutWebGL } from './film';
 
 /** Giữ mọi ảnh lại như khi mạng chậm, cho tới khi gọi hàm trả về. Gọi trước khi mở trang. */
 async function holdPictures(page: Page): Promise<() => void> {
@@ -34,15 +34,7 @@ test('mạng chậm vẫn bấm xem được ngay, trống mờ không lẫn và
 });
 
 test('máy không có WebGL2 vẫn xem được bản dự phòng', async ({ page }) => {
-  await page.addInitScript(() => {
-    const canvas = HTMLCanvasElement.prototype;
-    const original = Object.getOwnPropertyDescriptor(canvas, 'getContext')?.value as (...args: unknown[]) => RenderingContext | null;
-    Object.defineProperty(canvas, 'getContext', {
-      value(this: HTMLCanvasElement, kind: string, ...rest: unknown[]) {
-        return kind.startsWith('webgl') ? null : original.call(this, kind, ...rest);
-      },
-    });
-  });
+  await withoutWebGL(page);
   await page.goto('');
   await expectPicture(page, 12);
   await page.getByRole('button', { name: 'Xem ngay' }).click();

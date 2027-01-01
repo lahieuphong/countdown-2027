@@ -9,6 +9,7 @@ test('trước 23:58:36 đếm thời gian chờ thật và cho xem thử', asyn
   await expect(film(page)).toHaveAttribute('data-phase', 'waiting');
   await expect(page.locator('#clock')).toHaveText('00:01:25');
   await expect(page.getByRole('button', { name: 'Xem thử' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Xem bản lịch' })).toBeHidden();
 });
 
 /** Quyền giữ màn hình sáng giả, đếm số quyền đang giữ và cho phép trình duyệt thu lại. */

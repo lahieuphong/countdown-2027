@@ -51,7 +51,7 @@ ${credits.map(row).join('\n')}
 
 ## Phông chữ
 
-- [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro) và [Lora](https://github.com/cyrealtype/Lora-Cyrillic), giấy phép [SIL Open Font License 1.1](https://openfontlicense.org), đóng gói qua Fontsource.
+- [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro), [Lora](https://github.com/cyrealtype/Lora-Cyrillic) và [Phudu](https://github.com/duongtrtype/DTPhudu), giấy phép [SIL Open Font License 1.1](https://openfontlicense.org), đóng gói qua Fontsource.
 
 ## Phần do dự án tự lập trình
 

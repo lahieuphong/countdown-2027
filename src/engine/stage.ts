@@ -176,13 +176,19 @@ export class Stage implements Show {
   /** Nạp trước cảnh hiện tại và các cảnh kế tiếp, giải phóng cảnh đã qua. Gọi được ở mọi khung hình. */
   prepare(t: number): boolean {
     if (this.lost) return false;
+    const ready = this.loadAt(t);
     const index = this.shotAt(t);
-    const change = this.transitionAt(t, index);
-    const ready = this.load(...(change ? [change.from, change.to] : [index]));
     const settled = t - (this.shots[index] as ShotSpec).startSec > SETTLE_SEC;
     if (settled && index !== this.prepared) this.prepareAround(index);
     else if (settled) this.warmUp();
     return ready;
+  }
+
+  loadAt(t: number): boolean {
+    if (this.lost) return false;
+    const index = this.shotAt(t);
+    const change = this.transitionAt(t, index);
+    return this.load(...(change ? [change.from, change.to] : [index]));
   }
 
   /** Nạp ảnh của các cảnh này. Trả về true khi không còn gì phải chờ. */

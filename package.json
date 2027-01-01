@@ -2,7 +2,7 @@
   "name": "countdown-2027",
   "private": true,
   "version": "1.0.0",
-  "description": "Việt Nam • Chúc Mừng Năm Mới 2027 — phim đếm ngược toàn màn hình dựng bằng WebGL2.",
+  "description": "Việt Nam • Chúc Mừng Năm Mới 2027 — phim đếm ngược toàn màn hình và cuốn lịch cuộn, dựng bằng WebGL2.",
   "type": "module",
   "packageManager": "pnpm@12.31.0",
   "engines": {
@@ -24,6 +24,7 @@
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^6.0.1",
     "@fontsource/lora": "^6.0.1",
+    "@fontsource/phudu": "^6.0.2",
     "three": "0.188.0"
   },
   "devDependencies": {

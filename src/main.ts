@@ -15,6 +15,8 @@ import { TARGET_MS } from './config';
 
 const params = new URLSearchParams(window.location.search);
 const mode: Mode = params.get('mode') === 'live' ? 'live' : 'replay';
+// Trong buổi trình chiếu thì màn hình chỉ có một việc là chờ giao thừa.
+element('calendar').hidden = mode === 'live';
 
 /** Đồng hồ giả, chỉ có trong bản dev: `?mode=live&offset=-90` giả như còn 90 giây nữa tới giao thừa. */
 function wallClock(): () => number {

@@ -104,6 +104,19 @@ export async function steadyPace(page: Page): Promise<void> {
   });
 }
 
+/** Giả như máy không có WebGL. Gọi trước khi mở trang. */
+export async function withoutWebGL(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const canvas = HTMLCanvasElement.prototype;
+    const original = Object.getOwnPropertyDescriptor(canvas, 'getContext')?.value as (...args: unknown[]) => RenderingContext | null;
+    Object.defineProperty(canvas, 'getContext', {
+      value(this: HTMLCanvasElement, kind: string, ...rest: unknown[]) {
+        return kind.startsWith('webgl') ? null : original.call(this, kind, ...rest);
+      },
+    });
+  });
+}
+
 /** Ảnh chụp khung phim, không kèm lớp điều khiển. */
 async function frame(page: Page): Promise<Buffer> {
   return page.locator('#screen').screenshot({ style: '.controls, .opening, .film__place { visibility: hidden !important; }' });

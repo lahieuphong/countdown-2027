@@ -1,6 +1,6 @@
-import { SHOW } from '../config';
-import data from '../data/timeline.json';
-import { clamp } from './easing';
+import { SHOW } from '../config.ts';
+import data from '../data/timeline.json' with { type: 'json' };
+import { clamp } from './easing.ts';
 
 export type LabelPlacement = 'none' | 'bl' | 'tl';
 

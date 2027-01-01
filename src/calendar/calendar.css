@@ -1,0 +1,745 @@
+/* Bản lịch: cuốn lịch bloc treo trên tường vôi, cuộn tới đâu xé tới đó. */
+:root {
+  --paper: #fbfaf5;
+  --text: #2b3442;
+  --quiet: #667080;
+  --blue: #173b6c;
+  --green: #1c7a4d;
+  --red: #c11f2d;
+  --cover: #b5212d;
+  --board: #84141e;
+  --gilt: #f3cf7a;
+  --cream: #ffeccb;
+  --wall: #8fb5a6;
+  --focus: #10498f;
+  --dialog-ground: var(--paper);
+  --dialog-text: var(--text);
+  --dialog-accent: var(--cover);
+
+  /* Quãng cuộn để một tờ cong lên, và quãng nó bay khỏi màn hình. */
+  --rest: 36svh;
+  --go: calc(100lvh + var(--over));
+
+  /* Cuốn lịch gồm nẹp bìa ở trên, tờ lịch, và viền bìa thò ra quanh tờ. */
+  --hang: clamp(0.4rem, 2.4svh, 1.6rem);
+  --band: clamp(2.5rem, 7.6svh, 4.6rem);
+  --frame: clamp(0.45rem, 1.7svh, 1rem);
+  --top: calc(var(--hang) + var(--band));
+  --leaf-min: 17rem;
+  --leaf-h: max(var(--leaf-min), 100svh - var(--top) - var(--frame) - 1.5 * var(--hang));
+  --leaf-w: min(100vw - 2 * max(0.95rem, 7.4vw), max(1.62 * var(--leaf-h), 46rem));
+  /* Cửa sổ quá nhỏ thì tờ lịch dài hơn màn hình chừng này, và phải cuộn thêm chừng ấy mới hết tờ. */
+  --over: max(0px, var(--top) + var(--leaf-h) + var(--frame) - 100svh);
+}
+
+/* Hẹp hơn mức này thì tờ lịch rộng chưa tới 30rem, ảnh và chữ phải xếp dọc nên tờ cần cao hơn. */
+@media (width < 35.3rem) {
+  :root {
+    --leaf-min: 26rem;
+  }
+}
+
+html {
+  background: var(--wall);
+  scrollbar-color: var(--cover) var(--wall);
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* Chữ in trên lịch. */
+h1,
+h2,
+.brand,
+.date,
+.rail {
+  font: 800 1rem/1.1 'Phudu', sans-serif;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Các tờ chồng lên nhau ---------- */
+
+.reel {
+  /* Phần lịch đã xé, từ 0 tới 1. */
+  --torn: 0;
+  display: grid;
+  /* Tờ giấy xoay thì góc thò ra ngoài. Cắt ở body thì trình duyệt điện thoại vẫn nới trang ra. */
+  overflow-x: clip;
+}
+
+/*
+ * Mọi tờ bắt đầu từ cùng một chỗ, tờ sau dài hơn tờ trước đúng một lượt xé. Phần dài ra giữ tờ giấy dính
+ * trên màn hình cho tới lượt của nó, nên xé lịch chỉ là cuộn trang bình thường.
+ */
+.panel {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: calc(100 - var(--n));
+  height: calc((var(--n) + 1) * var(--rest) + var(--n) * var(--go) + 100lvh);
+  pointer-events: none;
+}
+
+/* Nơi liên kết và cú vuốt dừng lại. Mốc không có bề rộng thì trình duyệt bỏ qua khi vuốt. */
+.panel__mark {
+  position: absolute;
+  top: calc(var(--n) * (var(--rest) + var(--go)));
+  width: 100%;
+  height: 1px;
+}
+
+.sheet {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  perspective: 190svh;
+}
+
+/* Tường và trời cuốn lên như tấm màn, mép dưới đổ bóng xuống cảnh sau. */
+.panel:is(.panel--board, .panel--sky) .sheet {
+  box-shadow: 0 1.5rem 4rem rgb(2 6 12 / 0.7);
+}
+
+/* Tờ còn ở xa thì khỏi vẽ, nhưng trình đọc màn hình vẫn đọc được. */
+.panel[data-far] .sheet {
+  clip-path: inset(50%);
+}
+
+.leaf,
+.back,
+.caption {
+  pointer-events: auto;
+}
+
+/* ---------- Tường và bìa lưng ---------- */
+
+.wall {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(112deg, rgb(255 255 255 / 0.3), transparent 46%),
+    radial-gradient(90% 60% at 82% 88%, rgb(28 62 58 / 0.26), transparent),
+    var(--wall);
+}
+
+/* Càng gần giao thừa trời càng tối. */
+.wall::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(90% 90% at 50% 40%, #1f3a48, #122430);
+  opacity: var(--torn);
+  transition: opacity 1.2s;
+}
+
+.back,
+.new-year {
+  color: var(--gilt);
+  background: linear-gradient(rgb(255 255 255 / 0.1), transparent 5rem), var(--board);
+  border-radius: 0.3rem;
+  box-shadow: 0 0.1rem 0.2rem rgb(16 32 30 / 0.4), 0 1.6rem 3rem -0.6rem rgb(16 32 30 / 0.5);
+}
+
+.back {
+  --focus: var(--gilt);
+  position: absolute;
+  top: var(--hang);
+  left: calc(50% - var(--leaf-w) / 2 - var(--frame));
+  width: calc(var(--leaf-w) + 2 * var(--frame));
+  height: calc(var(--band) + var(--leaf-h) + var(--frame));
+  padding: 0 calc(var(--frame) + 0.4rem);
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  font-size: clamp(0.85rem, 1.9svh, 1.05rem);
+  line-height: var(--band);
+  white-space: nowrap;
+}
+
+.brand {
+  letter-spacing: 0.03em;
+}
+
+.back .brand {
+  font-size: min(0.54 * var(--band), 6.4vw);
+  line-height: inherit;
+}
+
+.stack,
+.leaf {
+  position: absolute;
+  top: var(--top);
+  left: calc(50% - var(--leaf-w) / 2);
+  width: var(--leaf-w);
+  height: var(--leaf-h);
+}
+
+/* Những tờ còn lại thò mép ở dưới, xé tới đâu mỏng tới đó. Hết tờ thì mất hẳn để không lộ sau tấm bìa. */
+.stack {
+  background: repeating-linear-gradient(var(--paper) 0 2px, #cfccc0 2px 3px);
+  translate: 0 calc((1 - var(--torn)) * 0.6rem);
+  opacity: calc((1 - var(--torn)) * 100);
+  transition: translate 0.6s;
+}
+
+/* ---------- Tờ lịch ---------- */
+
+.leaf {
+  container: leaf / size;
+  transform-origin: 50% 0;
+}
+
+/* Răng cưa ở mép xé. */
+.leaf::before {
+  content: '';
+  position: absolute;
+  inset: -0.25rem 0 auto;
+  height: 0.25rem;
+  background: conic-gradient(from 135deg at 50% 0, var(--paper) 90deg, transparent 0) 0 0 / 0.5rem;
+}
+
+/* Khoảng tối trên mặt giấy và bóng đổ, hiện dần khi tờ giấy cong lên. */
+.leaf::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 20%, rgb(20 30 40 / 0.2) 62%, rgb(255 255 255 / 0.22) 88%, rgb(20 30 40 / 0.06));
+  box-shadow: 0 1.6rem 3rem rgb(8 18 22 / 0.5);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.leaf--weekday {
+  --ink: var(--blue);
+}
+
+.leaf--saturday {
+  --ink: var(--green);
+}
+
+.leaf--holiday,
+.new-year {
+  --ink: var(--red);
+}
+
+.leaf--board {
+  --paper: var(--cover);
+  --text: var(--cream);
+  --ink: var(--gilt);
+}
+
+/* Mọi cỡ chữ trên tờ lịch tính theo --u, tức khoảng một phần trăm cạnh quyết định bố cục. */
+.leaf__paper {
+  --u: 1cqh;
+  height: 100%;
+  display: grid;
+  grid-template: 100% / 1fr max(36%, 16.5rem);
+  color: var(--text);
+  background: var(--paper);
+  box-shadow: 0 1px color-mix(in srgb, var(--paper) 82%, #000), 0 0.6rem 1.2rem -0.4rem rgb(8 18 22 / 0.4);
+}
+
+.picture {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(70% 70% at 50% 42%, rgb(255 255 255 / 0.28), transparent), var(--tone);
+}
+
+.leaf .picture {
+  height: auto;
+  margin: 2cqh 0 2cqh 2cqh;
+}
+
+.picture canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.5s;
+}
+
+.picture canvas[width='0'] {
+  opacity: 0;
+}
+
+.day,
+.words {
+  min-width: 0;
+  padding: calc(3.2 * var(--u)) calc(3.8 * var(--u));
+  display: flex;
+  flex-direction: column;
+}
+
+.day {
+  justify-content: space-between;
+  gap: calc(2 * var(--u));
+}
+
+.date {
+  display: grid;
+  justify-items: center;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.date__month {
+  justify-self: stretch;
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: calc(1.3 * var(--u));
+  font-size: max(0.88rem, 3.5 * var(--u));
+  border-bottom: 2px solid;
+}
+
+.date__day {
+  /* Vế cuối: tờ thấp thì con số nhường chỗ cho phần chữ bên dưới. */
+  font-size: min(47 * var(--u), 30cqw, 116cqh - 23.2rem);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+}
+
+.date__weekday {
+  margin-bottom: 0.2em;
+  font-size: calc(6.5 * var(--u));
+}
+
+.date__lunar {
+  font: 500 max(0.76rem, 2.5 * var(--u)) / 1.35 'Be Vietnam Pro', sans-serif;
+  text-align: center;
+  text-transform: none;
+}
+
+.date__lunar span {
+  white-space: nowrap;
+}
+
+.place {
+  padding-top: calc(2 * var(--u));
+  border-top: 2px solid var(--ink);
+  font-size: max(0.84rem, 2.35 * var(--u));
+}
+
+.place h2 {
+  color: var(--ink);
+  font-size: max(1.4rem, 5.5 * var(--u));
+}
+
+.place__left {
+  margin-top: 0.5em;
+  font-weight: 500;
+}
+
+.source {
+  margin-top: 0.7em;
+  font-size: max(0.72rem, 0.76em);
+  color: var(--quiet);
+}
+
+/* ---------- Bìa và lưng lịch ---------- */
+
+.words {
+  position: relative;
+  justify-content: center;
+  overflow: hidden;
+  font-size: max(0.95rem, 2.6 * var(--u));
+}
+
+/* Hoa văn mặt trống in chìm. */
+.words::before {
+  content: '';
+  position: absolute;
+  right: -46cqh;
+  bottom: -46cqh;
+  width: 92cqh;
+  aspect-ratio: 1;
+  background: linear-gradient(#7a5a2c, #7a5a2c), url('/media/trong-hoa-van-1024.webp') center / cover;
+  background-blend-mode: multiply;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+}
+
+.words > * {
+  position: relative;
+  text-wrap: balance;
+}
+
+.words :is(h1, h2) {
+  margin-bottom: 0.3em;
+  font-size: min(11 * var(--u), 6.4cqw);
+  color: var(--ink);
+}
+
+.cue {
+  width: 2.2em;
+  margin-top: 1.2em;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Tờ dọc và tờ thấp ---------- */
+
+/* Ngày và lời đứng cạnh nhau, bên dưới ảnh. */
+@container leaf (aspect-ratio < 1) or (width < 30rem) or (height < 27rem) {
+  .leaf__paper {
+    --u: 1.2cqmin;
+    grid-template: minmax(0, 1fr) minmax(max(69cqmin, 17rem), max-content) / 100%;
+  }
+
+  .leaf .picture {
+    margin: 2cqw 2cqw 0;
+  }
+
+  .day {
+    flex-direction: row;
+    justify-content: start;
+    gap: calc(3.4 * var(--u));
+  }
+
+  .date {
+    flex: none;
+    width: calc(31 * var(--u));
+    align-content: start;
+  }
+
+  .date__day {
+    font-size: calc(32.5 * var(--u));
+  }
+
+  .place {
+    flex: 1;
+    padding: 0 0 0 calc(3.4 * var(--u));
+    border-top: 0;
+    border-left: 2px solid var(--ink);
+  }
+
+  .words {
+    align-items: center;
+    text-align: center;
+  }
+
+  .words :is(h1, h2) {
+    font-size: calc(9.2 * var(--u));
+  }
+}
+
+/* Tờ thấp nhưng đủ rộng, như khi điện thoại nằm ngang, thì ảnh sang hẳn bên trái. */
+@container leaf (width >= 30rem) and (aspect-ratio >= 1) and (height < 27rem) {
+  .leaf__paper {
+    --u: 1.32cqh;
+    grid-template: 100% / 1fr min(25.5rem, 76%);
+  }
+
+  .leaf .picture {
+    margin: 2cqh 0 2cqh 2cqh;
+  }
+}
+
+/* ---------- Trời đêm giao thừa ---------- */
+
+/* Nền tối cho chú thích. Trên điện thoại chú thích chiếm hết bề ngang nên nền phải rộng hơn màn hình. */
+.panel--sky .sheet::after {
+  content: '';
+  position: absolute;
+  inset: 40% auto 0 0;
+  width: max(100%, 60rem);
+  background: radial-gradient(100% 100% at 0 100%, rgb(4 8 16 / 0.72), transparent 72%);
+}
+
+.caption {
+  --focus: var(--gilt);
+  position: absolute;
+  z-index: 1;
+  left: max(5vw, env(safe-area-inset-left));
+  bottom: calc(100lvh - 100svh + 7svh);
+  max-width: min(40rem, 90vw);
+  color: var(--ivory);
+  font-size: clamp(0.95rem, 2svh, 1.2rem);
+  text-shadow: 0 0 0.9em rgb(0 0 0 / 0.6);
+}
+
+.caption h2 {
+  margin-bottom: 0.12em;
+  font-size: clamp(2.2rem, min(7.4svh, 9.4vw), 5rem);
+}
+
+.caption .source {
+  color: inherit;
+  opacity: 0.8;
+}
+
+/* ---------- Buổi sáng đầu năm ---------- */
+
+.morning {
+  position: relative;
+  /* Phủ lên cả thước bên phải. */
+  z-index: 300;
+  min-height: 100svh;
+  padding: 4rem max(1.2rem, 6vw);
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  place-content: center;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  background: linear-gradient(112deg, rgb(255 255 255 / 0.34), transparent 60%), #a4c7b5;
+}
+
+/* Nắng sớm hắt qua song cửa. */
+.morning::before {
+  content: '';
+  position: absolute;
+  top: -14%;
+  left: -4%;
+  width: max(46%, 24rem);
+  height: 104%;
+  background: linear-gradient(160deg, #fffbe6, #ffeebb 60%, transparent);
+  mask:
+    repeating-linear-gradient(90deg, #000 0 calc(33.3% - 1rem), transparent 0 33.3%),
+    repeating-linear-gradient(#000 0 calc(33.3% - 1rem), transparent 0 33.3%);
+  mask-composite: intersect;
+  transform: skew(-22deg, 7deg);
+  filter: blur(0.4rem);
+  mix-blend-mode: soft-light;
+}
+
+.morning > * {
+  position: relative;
+}
+
+.new-year {
+  container-type: inline-size;
+  width: min(24rem, 72vw, 50svh);
+}
+
+.new-year .brand {
+  padding: 0 4.5cqw;
+  font-size: 8cqw;
+  line-height: 16cqw;
+}
+
+.new-year .date {
+  --u: 1.8cqw;
+  margin: 0 3.4cqw;
+  padding: 4.5cqw 5.5cqw 7cqw;
+  background: var(--paper);
+}
+
+.new-year .date__day {
+  font-size: 76cqw;
+}
+
+.new-year::after {
+  content: '';
+  display: block;
+  height: 3.4cqw;
+}
+
+.morning__words {
+  max-width: 30rem;
+  font-size: 1.1rem;
+}
+
+.morning h2 {
+  margin-bottom: 0.3em;
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  text-wrap: balance;
+  color: var(--board);
+}
+
+.morning__actions {
+  margin-top: 1.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.6rem;
+}
+
+.morning__actions :is(a, button) {
+  padding: 0.7rem 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.2em;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.morning__actions a[href='./'] {
+  padding: 0.7rem 1.5rem;
+  color: var(--cream);
+  text-decoration: none;
+  background: var(--cover);
+  border-radius: 0.3rem;
+}
+
+/* ---------- Thước bên phải ---------- */
+
+.rail {
+  position: fixed;
+  z-index: 200;
+  top: 50%;
+  right: max(0.8rem, env(safe-area-inset-right));
+  translate: 0 -50%;
+}
+
+.rail ol {
+  margin: 0;
+  padding: 0.5rem 0;
+  list-style: none;
+  color: var(--blue);
+  background: var(--paper);
+  border-radius: 0.2rem;
+  transition: color 0.4s, background 0.4s;
+}
+
+.rail[data-kind='sky'] ol {
+  --focus: var(--gilt);
+  color: var(--ivory);
+  text-shadow: 0 0 0.5rem rgb(0 0 0 / 0.7);
+  background: none;
+}
+
+.rail[data-kind='card'] {
+  display: none;
+}
+
+.rail a {
+  position: relative;
+  min-width: 2.6rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
+
+/* Khoanh tờ đang xem bằng bút đỏ. */
+.rail [aria-current]::before {
+  content: '';
+  position: absolute;
+  inset: -0.1rem 0.3rem;
+  border: 2px solid #e0303c;
+  border-radius: 46% 54% 50% 50% / 58% 44% 56% 42%;
+  rotate: -12deg;
+}
+
+@media (width < 64rem) {
+  .rail {
+    display: none;
+  }
+}
+
+/* ---------- Chuyển động theo thanh cuộn ---------- */
+
+/* Trên màn hình cảm ứng, tờ giấy xé dở tự bay nốt hoặc rơi về chỗ cũ. */
+@media (pointer: coarse) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+
+  .panel__mark,
+  .morning {
+    scroll-snap-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .cue {
+    animation: nudge 0.9s ease-in-out infinite alternate;
+  }
+
+  /*
+   * Trình duyệt chưa có hoạt ảnh theo thanh cuộn thì tờ giấy chỉ trượt lên, không cong và xoay.
+   * Thời lượng chỉ là tỉ lệ trên quãng cuộn, nhưng phải khác 0 thì hoạt ảnh mới chạy.
+   */
+  @supports (animation-timeline: view()) {
+    :root {
+      --go: calc(80svh + var(--over));
+    }
+
+    .panel {
+      view-timeline: --panel;
+    }
+
+    .panel:not(.panel--card) .sheet {
+      animation: leave 1s cubic-bezier(0.5, 0, 0.9, 0.7) both;
+      animation-range: exit;
+    }
+
+    .leaf {
+      animation: lift 1s ease-in-out both, tear 1s ease-in both;
+      animation-range: exit calc(-1 * var(--rest)) exit 0%, exit;
+    }
+
+    .leaf::after {
+      animation: shade 1s linear both;
+      animation-range: exit calc(-1 * var(--rest)) exit 0%;
+    }
+
+    /* Phải đứng sau các khai báo animation, vì chúng đặt lại dòng thời gian. */
+    .panel:not(.panel--card) .sheet,
+    .leaf,
+    .leaf::after {
+      animation-timeline: --panel;
+    }
+  }
+}
+
+@keyframes nudge {
+  from {
+    translate: 0 0.35rem;
+  }
+
+  to {
+    translate: 0 -0.35rem;
+  }
+}
+
+/* Tờ giấy bay nhanh dần so với thanh cuộn. */
+@keyframes leave {
+  to {
+    translate: 0 -90%;
+  }
+}
+
+@keyframes lift {
+  to {
+    rotate: 1 0 0 17deg;
+  }
+}
+
+@keyframes tear {
+  to {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes shade {
+  to {
+    opacity: 1;
+  }
+}

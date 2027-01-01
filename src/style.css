@@ -129,6 +129,13 @@ body {
   border-color: var(--gold);
 }
 
+.opening__calendar {
+  padding: 0.5rem;
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
 .controls {
   position: absolute;
   left: var(--edge-x);
@@ -238,6 +245,10 @@ body {
     align-items: flex-end;
     justify-content: center;
     padding-bottom: calc(env(safe-area-inset-bottom) + 4.4rem);
+  }
+
+  .opening__calendar {
+    line-height: 2.4rem;
   }
 }
 

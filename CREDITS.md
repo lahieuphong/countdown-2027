@@ -38,7 +38,7 @@ Các tệp trong `public/media` là bản đã chỉnh sửa. Bản chỉnh sử
 
 ## Phông chữ
 
-- [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro) và [Lora](https://github.com/cyrealtype/Lora-Cyrillic), giấy phép [SIL Open Font License 1.1](https://openfontlicense.org), đóng gói qua Fontsource.
+- [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro), [Lora](https://github.com/cyrealtype/Lora-Cyrillic) và [Phudu](https://github.com/duongtrtype/DTPhudu), giấy phép [SIL Open Font License 1.1](https://openfontlicense.org), đóng gói qua Fontsource.
 
 ## Phần do dự án tự lập trình
 

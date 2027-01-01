@@ -191,6 +191,9 @@ importers:
       '@fontsource/lora':
         specifier: ^6.0.1
         version: 6.0.1
+      '@fontsource/phudu':
+        specifier: ^6.0.2
+        version: 6.0.2
       three:
         specifier: 0.188.0
         version: 0.188.0
@@ -293,6 +296,9 @@ packages:
 
   '@fontsource/lora@6.0.1':
     resolution: {integrity: sha512-2d6tqOPnzYKLmcR5EI85WL/dIgwV4fB2Had3R1BAK7Icx1xGpJqOvmBaRKRSFOxjpk9sDCbQ/nFlIb5b3p9gVw==}
+
+  '@fontsource/phudu@6.0.2':
+    resolution: {integrity: sha512-/WL74eWVvnKEQG6OUR9RNqflwYcjZJBOx+MoDNv4qzp0EGBlfLQnuqw29oIe5JCGaraLGN87uK5z8EE7JzAtkw==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -1340,6 +1346,8 @@ snapshots:
   '@fontsource/be-vietnam-pro@6.0.1': {}
 
   '@fontsource/lora@6.0.1': {}
+
+  '@fontsource/phudu@6.0.2': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
