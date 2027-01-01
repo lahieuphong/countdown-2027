@@ -1,6 +1,6 @@
 # Tư liệu của phim
 
-Cảnh nào cũng dựng từ ảnh chụp thật trên Wikimedia Commons, tách lớp bằng mặt nạ vẽ tay. Không cảnh nào dùng video, và không dùng AI ở bất kỳ bước xử lý ảnh nào. Tác giả, giấy phép và phần chỉnh sửa của từng ảnh nằm trong [CREDITS.md](../CREDITS.md).
+Bản lịch chiếu lại chính các cảnh phim dưới đây, không có tư liệu riêng. Cảnh nào cũng dựng từ ảnh chụp thật trên Wikimedia Commons, tách lớp bằng mặt nạ vẽ tay. Không cảnh nào dùng video, và không dùng AI ở bất kỳ bước xử lý ảnh nào. Tác giả, giấy phép và phần chỉnh sửa của từng ảnh nằm trong [CREDITS.md](../CREDITS.md).
 
 ## Từng cảnh
 
@@ -58,7 +58,7 @@ Lúc màn mở còn chờ ảnh, trang hiện mặt trống mờ nằm sẵn tro
 
 ## Thay ảnh của một cảnh
 
-1. Thêm ảnh vào `assets/catalog.json`: `id`, `title` (đúng tên tệp trên Commons, có tiền tố `File:`), `name` (tên tiếng Việt để ghi nguồn), `license`, `scenes`, `changes`.
+1. Thêm ảnh vào `assets/catalog.json`: `id`, `title` (đúng tên tệp trên Commons, có tiền tố `File:`), `name` (tên tiếng Việt để ghi nguồn), `license`, `scenes`, `changes`. Nếu `name` khác ảnh cũ, sửa luôn tên đó ở mục `photos` trong [src/calendar/content.ts](../src/calendar/content.ts), vì tờ lịch tìm tác giả theo tên này.
 2. Chạy `pnpm assets:fetch <id>`. Lệnh tải bản gốc vào `.cache/originals/` và khóa tác giả, giấy phép, mã băm vào `assets/sources.lock.json`. Nếu giấy phép trên Commons khác với `catalog.json`, lệnh không tải ảnh đó và báo để bạn kiểm tra.
 3. Sửa mục của cảnh trong [assets/plates.json](../assets/plates.json) theo bảng bên dưới.
 4. Vẽ lại mặt nạ `assets/masks/<id của mục>.svg`: khung 1000×1000 phủ kín ảnh, đỏ là lớp cắt thứ nhất, lục là lớp thứ hai, lam là mặt nước.

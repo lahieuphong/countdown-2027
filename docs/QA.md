@@ -4,10 +4,10 @@ Kiểm tra ngày 02/01/2027, trên bản build từ đúng mã nguồn này. B�
 
 | Mức | Đạt tới đâu |
 | --- | --- |
-| Đã chạy được | Đủ 21 cảnh và cả hai cách xem, trên Chrome và WebKit. Máy không có card đồ họa chạy bản Canvas 2D. |
-| Đã xem và kiểm thử | Từng cảnh đã được xem bằng mắt ở tám cỡ màn hình trên Chrome và hai cỡ trên WebKit, tất cả trên một máy tính Windows. |
-| Đủ tư liệu để phát hành | 20 cảnh. Cảnh “Dải sáng Việt Nam” còn chờ bản đồ được duyệt, hiện dùng trống đồng thay thế. |
-| Chưa thử | iPhone, điện thoại Android, máy Mac và máy trình chiếu. Ảnh cỡ điện thoại bên dưới chụp từ trình duyệt máy tính thu khung. |
+| Đã chạy được | Bản phim đủ 21 cảnh và cả hai cách xem, bản lịch đủ 19 tờ và phần cuối trang, trên Chrome và WebKit. Máy không có card đồ họa dùng bản Canvas 2D. |
+| Đã xem và kiểm thử | Từng cảnh phim đã được xem bằng mắt ở tám cỡ màn hình trên Chrome và hai cỡ trên WebKit. Từng tờ lịch đã được xem ở 1440×900 và 390×844 trên Chrome, một số tờ ở các cỡ khác, trên WebKit và Firefox. Tất cả trên một máy tính Windows. |
+| Đủ tư liệu để phát hành | Cả bản lịch và 20 cảnh phim. Cảnh “Dải sáng Việt Nam” còn chờ bản đồ được duyệt, hiện dùng trống đồng thay thế; bản lịch không dùng cảnh này. |
+| Chưa thử | iPhone, điện thoại Android, máy Mac và máy trình chiếu. Ảnh cỡ điện thoại bên dưới chụp từ trình duyệt máy tính thu khung. WebKit ở đây là bản chạy trên Windows, không phải Safari thật. |
 
 ## Lệnh đã chạy
 
@@ -15,29 +15,34 @@ Kiểm tra ngày 02/01/2027, trên bản build từ đúng mã nguồn này. B�
 | --- | --- |
 | `pnpm lint` | Không có lỗi |
 | `pnpm typecheck` | Không có lỗi |
-| `pnpm test` | 165/165 bài đạt |
-| `pnpm build` | Xong: 104 tệp, 15,36 MB |
+| `pnpm test` | 180/180 bài đạt |
+| `pnpm build` | Xong: 113 tệp, 15,41 MB |
 | `pnpm check:dist` | Sạch: không có video mẫu, khung tham chiếu, tư liệu thô, khóa bí mật hay địa chỉ tải ngoài |
-| `pnpm test:e2e` | 76/76 bài đạt: 38 trên Chrome 159, 38 trên WebKit của Playwright 1.65.1 |
+| `pnpm test:e2e` | 108/108 bài đạt: 54 trên Chrome 159, 54 trên WebKit của Playwright 1.65.1 |
 
 Các bài chạy trên trình duyệt gồm:
 
 - **Xem ngay:** dừng, tua, thoát, xem lại ba lượt liền, đổi cỡ màn hình giữa chừng, ẩn rồi mở lại tab, giảm chuyển động. Giao thừa và thiệp cuối không còn shader nào phải vẽ lần đầu.
 - **Trình chiếu, với đồng hồ giả:** T−85, T−84, T−1, T, T+1, T+50, vào muộn, khựng hình đúng lúc qua giao thừa, máy đặt ba múi giờ khác nhau, giữ màn hình sáng.
-- **Sự cố:** ảnh hỏng, mạng chậm, rớt mạng khi đang tải, mất card đồ họa giữa phim, máy không có WebGL2.
+- **Sự cố:** ảnh hỏng, mạng chậm, rớt mạng khi đang tải, mất card đồ họa đúng lúc ảnh đang về, máy không có WebGL2.
+- **Bản lịch:** cuộn qua đủ 19 tờ, tờ nào cũng có hình; xé rồi cuộn ngược; thước bên phải, nút Quay lại và phím Tab; chữ nằm gọn ở 17 cỡ cửa sổ, nhỏ nhất 320×256; kéo cửa sổ hay xoay máy vẫn ở đúng tờ; xem xong thì trang nghỉ, không tải thêm gì; mất card đồ họa thì các tờ lấy lại được hình; giảm chuyển động; tắt JavaScript; máy không có WebGL2; không tải được bộ vẽ.
 
-Trừ hai bài cố ý làm hỏng tệp, bài nào cũng tính là hỏng nếu trang báo lỗi hoặc thiếu tệp.
+Ngoài các bài tự động, tiến trình đồ họa của Chrome đã được cho sập thật lúc phim đang phát, lúc phim đang dừng và lúc đang xem lịch. Sau khoảng một giây, phim và cả ba tờ lịch gần đó đều có hình lại.
 
-Các lệnh trên chạy bằng Node 24.19. Một bản nhân sạch của kho cũng cài và đạt đủ test đơn vị trên Node 22.18, phiên bản thấp nhất được hỗ trợ, rồi build ra 104 tệp giống từng byte với bản trên.
+Trừ năm bài cố ý làm hỏng tệp, tắt JavaScript hoặc rời trang giữa chừng, bài nào cũng tính là hỏng nếu trang báo lỗi hoặc thiếu tệp.
+
+Các lệnh trên chạy bằng Node 24.19. Một bản nhân sạch của kho cũng cài và đạt đủ test đơn vị trên Node 22.18, phiên bản thấp nhất được hỗ trợ, rồi build ra 113 tệp giống từng byte với bản trên.
 
 ## Bản đang phát
 
 Kiểm tra tại <https://countdown-2027-vn.vercel.app>:
 
-- **Đúng bản đã kiểm thử:** cả 104 tệp trên mạng giống từng byte với bản build ở trên.
-- **Chrome và WebKit, cỡ máy tính và cỡ điện thoại:** đủ 21 cảnh, hộp “Nguồn tư liệu” đủ 28 mục. `/?mode=live` đã qua giao thừa nên mở thẳng thiệp cuối, có nút “Xem lại”. Console không báo lỗi, không thiếu tệp, trang không gọi máy chủ nào khác.
+- **Đúng bản đã kiểm thử:** cả 113 tệp trên mạng giống từng byte với bản build ở trên.
+- **Bản phim:** trên Chrome cỡ máy tính và WebKit cỡ điện thoại, đủ 21 cảnh có hình. `/?mode=live` đã qua giao thừa nên mở thẳng thiệp cuối, có nút “Xem lại”.
+- **Bản lịch:** trên Chrome và WebKit, mỗi trình duyệt cả cỡ máy tính và cỡ điện thoại, đủ 19 tờ có hình. Đi sang bản phim rồi quay lại được. `/lich.html` và `/lich/` tự chuyển về `/lich`.
+- **Cả hai bản:** hộp “Nguồn tư liệu” đủ 28 mục, không thiếu tệp, trang không gọi máy chủ nào khác, console không báo lỗi khi đang xem. Riêng lúc chuyển trang mà ảnh còn đang tải, WebKit ghi một dòng lỗi cho mỗi ảnh bị bỏ dở.
 - **Không lộ tệp riêng:** mã nguồn, video mẫu, tệp yêu cầu, `.env` và `.git` đều trả về 404.
-- **Trình chiếu qua 0 giờ:** đồng hồ của trang được chỉnh như còn 92 giây tới giao thừa, chạy trên Chrome với RTX 3090. Phim tự bắt đầu ở T−84 và dừng ở thiệp cuối tại T+50. Khung hình đầu tiên sau 0 giờ ra ở +15 ms, đúng giây 84 của phim. Khoảng cách lớn nhất giữa hai khung hình là 17,6 ms.
+- **Trình chiếu qua 0 giờ:** đồng hồ của trang được chỉnh như còn 92 giây tới giao thừa, chạy trên Chrome với RTX 3090. Phim tự bắt đầu ở T−84 và dừng ở thiệp cuối tại T+50. Khung hình đầu tiên sau 0 giờ ra ở +5 ms, đúng giây 84 của phim. Khoảng cách lớn nhất giữa hai khung hình là 17,2 ms.
 
 ## Phát ba lượt liền
 
@@ -45,32 +50,48 @@ Kiểm tra tại <https://countdown-2027-vn.vercel.app>:
 
 ## Hiệu năng đo được
 
-Máy đo: Core i9-12900K, RAM 128 GB, Windows 11, màn hình 60 Hz, Chrome 159. Phim chạy theo thời gian thật. Hai dòng đầu đo trên bản đang phát. Ba dòng sau đo ngày 31/12/2026, trước lần dọn mã và sửa bố cục cuối cùng.
+Máy đo: Core i9-12900K, RAM 128 GB, Windows 11, màn hình 60 Hz, Chrome 159.
+
+### Bản phim
+
+Phim chạy theo thời gian thật. Hai dòng đầu đo trên bản đang phát. Ba dòng sau đo ngày 31/12/2026, trước lần dọn mã và sửa bố cục cuối cùng.
 
 | Trường hợp | Đoạn đo | Hình/giây trung bình | Khoảng cách giữa hai hình: 99% dưới / lâu nhất | Card vẽ một hình: trung vị / 95% dưới |
 | --- | --- | --- | --- | --- |
-| RTX 3090, 1920×1080 | 0–134 s | 60,0 | 16,8 / 66,6 ms | 3,4 / 6,5 ms |
-| Intel UHD 770, 1920×1080 | 0–134 s | 56,7 | 33,5 / 66,9 ms | 10,2 / 25,5 ms |
+| RTX 3090, 1920×1080 | 0–134 s | 60,0 | 16,8 / 66,7 ms | 4,0 / 7,5 ms |
+| Intel UHD 770, 1920×1080 | 0–134 s | 57,6 | 33,4 / 50,2 ms | 10,3 / 22,2 ms |
 | RTX 3090, giả lập CPU chậm 4 lần, 1366×768 | 60–125 s | 59,4 | 17,0 / 66,7 ms | 3,0 / 11,9 ms |
 | Không dùng card đồ họa (bản Canvas 2D), 1366×768 | 60–125 s | 60,0 | 16,8 / 16,8 ms | – |
 | Giả lập cỡ điện thoại: 430×932, mật độ điểm 3, Intel UHD 770, CPU chậm 4 lần | 60–125 s | 57,0 | 33,4 / 66,7 ms | 9,8 / 24,4 ms |
 
-- **RTX 3090:** cú 66,6 ms rơi vào lúc vừa bấm nút, khi hình còn đen. Từ đó tới hết phim không khung hình nào lâu quá 17,3 ms.
-- **Intel UHD 770:** 8 giây đầu đạt 49 hình/giây. Trong lúc đó phim tự bỏ khử răng cưa rồi hạ bề ngang khung vẽ từ 1920 xuống 1600 điểm, sau đó giữ 55–60 hình/giây tới hết. Pha bừng sáng ở giây 84 đủ 60.
-- **Một lần đứng hình trên Intel:** tối 01/01/2027, một lượt phát bản trước đứng 8 giây ở giây 82, đúng khung hình đầu tiên của cảnh số 0. Phát lại nhiều lượt không gặp nữa nên chưa chứng minh được nguyên nhân. Nhật ký cho thấy trình điều khiển chỉ dịch xong shader khi cảnh được vẽ lần đầu, vì vậy từ bản này giao thừa, pháo hoa đầu năm và thiệp cuối được vẽ trước ngay từ màn mở. Đo lại thì từ giây 79 tới 84,4 và từ giây 112 tới hết, trình điều khiển không còn phải dịch gì.
+- **RTX 3090:** cú 66,7 ms rơi vào lúc vừa bấm nút, khi hình còn đen. Từ đó tới hết phim không khung hình nào lâu quá 17,5 ms.
+- **Intel UHD 770:** 8 giây đầu đạt 51 hình/giây. Trong lúc đó phim tự bỏ khử răng cưa rồi hạ bề ngang khung vẽ từ 1920 xuống 1600 điểm, sau đó giữ 56–60 hình/giây tới hết. Pha bừng sáng ở giây 84 đủ 60.
+- **Một lần đứng hình trên Intel:** tối 01/01/2027, một lượt phát đứng 8 giây ở giây 82, đúng khung hình đầu tiên của cảnh số 0. Phát lại nhiều lượt không gặp nữa nên chưa chứng minh được nguyên nhân. Nhật ký cho thấy trình điều khiển chỉ dịch xong shader khi cảnh được vẽ lần đầu, vì vậy giao thừa, pháo hoa đầu năm và thiệp cuối nay được vẽ trước ngay từ màn mở. Đo lại thì từ giây 79 tới 84,4 và từ giây 112 tới hết, trình điều khiển không còn phải dịch gì.
 - **Hai dòng giả lập:** chạy trên máy tính, không thay được điện thoại thật. Số “lâu nhất” không tính giây đầu, là lúc phim nhảy tới giây 60 để bắt đầu đo.
+
+### Bản lịch
+
+Cuộn bằng con lăn chuột từ tờ 10 tới thiệp cuối, mỗi tờ dừng 1,3 giây. Đo trên chính bản build này.
+
+| Trường hợp | Hình/giây trung bình | Khoảng cách giữa hai hình: 99% dưới / lâu nhất |
+| --- | --- | --- |
+| RTX 3090, 1920×1080 | 60,0 | 16,8 / 33,3 ms |
+| Intel UHD 770, 1920×1080 | 59,0 | 33,5 / 83,3 ms |
+| Giả lập cỡ điện thoại: 390×844, mật độ điểm 3, Intel UHD 770, CPU chậm 4 lần | 58,0 | 33,5 / 66,8 ms |
 
 ### Dung lượng tải
 
 Đo ở 1920×1080 trên bản đang phát:
 
-| Lúc | Đã tải | Số tệp |
-| --- | --- | --- |
-| Bấm được “Xem ngay”, sau 1,8 giây (RTX 3090) hoặc 2,3 giây (Intel) | 0,3 MB | 14 |
-| Thêm 1,5 giây, đã nạp sẵn cảnh giao thừa và lời chúc | 3,0 MB | 28 |
-| Hết phim | 10,4 MB | 62 |
+| Lúc | Đã tải |
+| --- | --- |
+| Bản phim: bấm được “Xem ngay”, sau 1,7 giây (RTX 3090) hoặc 2,0 giây (Intel) | 0,3 MB |
+| Bản phim: thêm 1,5 giây, đã nạp sẵn cảnh giao thừa và lời chúc | 3,0 MB |
+| Bản phim: hết phim | 10,4 MB |
+| Bản lịch: bìa có hình, sau 2,5 giây (RTX 3090) | 1,4 MB |
+| Bản lịch: cuộn hết trang | 10,4 MB |
 
-Phần mã nặng 0,81 MB, Vercel nén lại còn khoảng 253 KB khi gửi đi.
+Ở cỡ điện thoại 390×844, cuộn hết bản lịch chỉ tải 5,7 MB. Phần mã của cả hai bản nặng 0,84 MB, nén gzip còn 258 KB.
 
 ## 21 cảnh
 
@@ -104,10 +125,11 @@ Nguồn và giấy phép từng ảnh: [CREDITS.md](../CREDITS.md). Việc còn 
 
 ## Ảnh chụp
 
-Tất cả chụp từ bản build, mỗi cảnh một khung:
+Tất cả chụp từ bản build. Bản phim mỗi cảnh một khung, bản lịch mỗi tờ một khung:
 
-- Chrome: [1920×1080](qa/chrome-1920x1080.webp), [2560×1080](qa/chrome-2560x1080.webp), [1024×768](qa/chrome-1024x768.webp), [932×430](qa/chrome-932x430.webp), [430×932](qa/chrome-430x932.webp), [430×739](qa/chrome-430x739.webp) (điện thoại khi thanh công cụ còn hiện), [820×1180](qa/chrome-820x1180.webp) (máy tính bảng cầm dọc). Cỡ 1366×768 cùng tỉ lệ với 1920×1080, đã xem nhưng không lưu riêng.
-- WebKit: [1280×720](qa/webkit-1280x720.webp), [430×932](qa/webkit-430x932.webp).
+- Bản lịch trên Chrome: [1440×900](qa/lich-1440x900.webp), [390×844](qa/lich-390x844.webp) và [sáu thời điểm khi xé một tờ](qa/lich-xe-to.webp).
+- Bản phim trên Chrome: [1920×1080](qa/chrome-1920x1080.webp), [2560×1080](qa/chrome-2560x1080.webp), [1024×768](qa/chrome-1024x768.webp), [932×430](qa/chrome-932x430.webp), [430×932](qa/chrome-430x932.webp), [430×739](qa/chrome-430x739.webp) (điện thoại khi thanh công cụ còn hiện), [820×1180](qa/chrome-820x1180.webp) (máy tính bảng cầm dọc). Cỡ 1366×768 cùng tỉ lệ với 1920×1080, đã xem nhưng không lưu riêng.
+- Bản phim trên WebKit: [1280×720](qa/webkit-1280x720.webp), [430×932](qa/webkit-430x932.webp).
 - [Chuyển động](qa/chuyen-dong.webp) từ 6 sang 5, 3 sang 2, 1 sang 0 và thiệp cuối.
 - [Giao diện](qa/giao-dien.webp): màn mở, màn chờ và lúc đã hết phim.
 
@@ -115,4 +137,7 @@ Tất cả chụp từ bản build, mỗi cảnh một khung:
 
 - Mọi cảnh dựng từ ảnh tĩnh tách lớp, không phải cảnh quay. Người, thuyền và xe trong ảnh không tự di chuyển.
 - Khung vẽ tối đa là 2560×1440 điểm. Màn hình 4K hiện hình phóng lên từ mức này.
+- Trình duyệt chưa có hoạt ảnh theo thanh cuộn thì tờ lịch chỉ trượt lên, không cong và xoay như bị xé. Mọi thứ khác vẫn đủ.
+- Firefox 159 mới thử với bản lịch, trên bản build ngay trước bản này. Hình và thao tác đều đúng, nhưng Firefox ghi thêm vài lời nhắc về đồ họa vào console nên không tính vào số bài đạt ở trên. Bản phim chưa thử trên Firefox.
+- WebKit trên Windows lâu lâu bỏ mất một lệnh cuộn, kể cả khi trang không chạy JavaScript. Bài kiểm thử vì vậy cuộn lại tới khi được. Chưa gặp trên Chrome.
 - Trên máy đo, kết nối `localhost` có lúc đứng 10 hoặc 20 giây ở mọi trình duyệt, chưa rõ nguyên nhân. Bài kiểm thử vì vậy đọc thẳng `dist/` từ đĩa. Phần đồ họa cũng có lúc đứng như vậy: một lần WebKit chờ 15 giây mới được card trả lời, khi nhiều trình duyệt cùng khởi động. Khi trình chiếu, hãy mở trang trước vài phút.
