@@ -78,16 +78,18 @@ Kết quả đã chạy, hiệu năng đo được, ảnh chụp và trạng th�
 
 ## Phát hành lên Vercel
 
-Phim chạy ở dự án `countdown-2027` trên Vercel. Phát hành bản mới bằng lệnh sau, chạy ở thư mục gốc:
+Dự án `countdown-2027` trên Vercel đã nối với kho GitHub này. Mỗi lần push lên `main`, Vercel tự cài, build rồi chuyển địa chỉ chính sang bản mới. Build hỏng thì trang giữ nguyên bản cũ. Các nhánh khác chỉ tạo bản xem thử ở địa chỉ riêng.
+
+Vercel chỉ kiểm tra kiểu dữ liệu và build, không chạy test. Vì vậy hãy chạy các lệnh ở phần [Kiểm tra](#kiểm-tra) trước khi push lên `main`.
+
+Khi cần phát hành thẳng từ máy, không qua GitHub, chạy ở thư mục gốc:
 
 ```sh
 pnpm dlx vercel login      # chỉ cần lần đầu trên mỗi máy
 pnpm dlx vercel deploy --prod --project countdown-2027
 ```
 
-Lệnh này gửi mã nguồn lên, Vercel tự cài và build rồi chuyển địa chỉ chính sang bản mới. Đẩy mã lên GitHub không tự phát hành.
-
-Vercel CLI gửi cả thư mục, kể cả tệp mà Git bỏ qua. Vì vậy [.vercelignore](.vercelignore) chặn tất cả và chỉ mở những gì bản build cần. Khi bản build cần thêm tệp hay thư mục mới ở gốc dự án, hãy mở thêm ở đó.
+Lệnh này gửi cả thư mục, kể cả tệp mà Git bỏ qua. Vì vậy [.vercelignore](.vercelignore) chặn tất cả và chỉ mở những gì bản build cần. Khi bản build cần thêm tệp hay thư mục mới ở gốc dự án, hãy mở thêm ở đó.
 
 ## Cấu trúc
 
