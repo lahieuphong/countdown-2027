@@ -212,7 +212,9 @@ Card card(float t) { return Card(uAt, vec3(uHalf.x, 0., 0.), vec3(0., uHalf.y, 0
     new Sprites({ count: SPARKS, attributes: seeded(random, SPARKS, 'aSeed'), motion: MOTION + SPARK, uniforms, order: 45, reflected: true }),
   );
   scene.onLayout((view) => {
-    const [u, v] = view.portrait ? MOON.tall : MOON.wide;
+    const [left, v] = view.portrait ? MOON.tall : MOON.wide;
+    // Khung ngang càng gần vuông thì trăng càng trôi về phía nhãn địa danh, nên đặt nhích sang phải.
+    const u = view.portrait ? left : left + 0.12 * Math.max(0, 1.5 - view.aspect);
     moonUv.value.set(u, v);
     moonAt.value.copy(plate.place(u, v, beyond));
     // Mặt biển ngay dưới số, ở đúng cự ly của số.

@@ -9,7 +9,7 @@ import { createView } from '../../src/engine/view';
 import { shots } from '../../src/scenes';
 import { holdMiddle } from '../../src/scenes/anchors';
 
-const SCREENS = [430 / 932, 4 / 3, 16 / 10, 16 / 9, 932 / 430, 21 / 9];
+const SCREENS = [430 / 932, 430 / 739, 3 / 4, 1, 4 / 3, 16 / 10, 16 / 9, 932 / 430, 21 / 9];
 const QUALITY = { density: 1, samples: 0, bloomLevels: 0, maxPixels: 1, reflectionScale: 1 };
 
 function sceneAt(t: number): PhotoScene {

@@ -6,7 +6,6 @@ import { PhotoScene } from '../engine/photoScene';
 import { Random } from '../engine/random';
 import type { SceneFactory } from '../engine/scene';
 import { Sprites } from '../engine/sprites';
-import type { View } from '../engine/view';
 import { Drum } from '../fx/drum';
 import { Fireworks } from '../fx/fireworks';
 import { Flock } from '../fx/flock';
@@ -14,18 +13,15 @@ import { flatLine, lineWidth, raisedLine, scatterOn } from '../fx/lettering';
 import { Petals } from '../fx/petals';
 import { FlatTitle, GoldTitle } from '../fx/titles';
 import { smoothRamp } from '../timeline/easing';
-import { Track } from '../timeline/keyframes';
-import { sceneById } from '../timeline/timeline';
-import { Branch, type BranchSpot } from './branch';
+import { Branch } from './branch';
+import { ASIDE, closingLayout, START, type Spot } from './closingLayout';
 import { NIGHT } from './night';
 import { placeShell, type ShellSpot } from './shows/fireworkScene';
 import { GOLD, SILVER, VIOLET } from './shows/palette';
 
 const DISTANCE = 12;
 const UP = new Vector3(0, 1, 0);
-const { startSec: START } = sceneById('map');
-/** Trống nhường chỗ cho lời chúc. */
-const ASIDE = [125.4, 128] as const;
+/** Hạt viết dòng lời chúc, rồi con số năm hiện lên. */
 const WRITE = [127.3, 128.7] as const;
 const YEAR = [128.35, 129.5] as const;
 
@@ -47,45 +43,6 @@ vec3 grade(vec3 color, vec2 uv, vec3 mask) {
   return cloud + deep * sky + (cloud * .5 + vec3(.0035, .004, .006) * (.4 + drift)) * min(uFlash, vec3(1.6));
 }
 `;
-
-/** Một dòng chữ: điểm giữa chân dòng và bề ngang. */
-interface Line {
-  readonly x: number;
-  readonly y: number;
-  readonly width: number;
-}
-
-/** Bố cục theo khung an toàn: x theo bề ngang, y theo chiều cao, cỡ theo cạnh ngắn hơn. */
-interface Layout {
-  readonly drumX: Track;
-  readonly drumY: Track;
-  /** Bán kính trống theo chiều cao khung 16:9 hoặc bề ngang khung dọc. */
-  readonly drumRadius: Track;
-  readonly greeting: Line;
-  readonly year: Line;
-  readonly apricot: BranchSpot;
-  readonly peach: BranchSpot;
-}
-
-const WIDE: Layout = {
-  drumX: new Track([[START, 0.5], [ASIDE[0], 0.5], [ASIDE[1], 0.735], [134, 0.74]]),
-  drumY: new Track([[START, 0.5], [ASIDE[0], 0.5], [ASIDE[1], 0.52]]),
-  drumRadius: new Track([[START, 0.3], [121.4, 0.38], [ASIDE[0], 0.43], [ASIDE[1], 0.575], [134, 0.585]]),
-  greeting: { x: 0.256, y: 0.4, width: 0.43 },
-  year: { x: 0.256, y: 0.705, width: 0.41 },
-  apricot: { x: 0.125, y: 0.895, height: 0.33 },
-  peach: { x: 0.905, y: 0.14, height: 0.5 },
-};
-
-const TALL: Layout = {
-  drumX: new Track([[START, 0.5], [134, 0.5]]),
-  drumY: new Track([[START, 0.47], [ASIDE[0], 0.46], [ASIDE[1], 0.31], [134, 0.31]]),
-  drumRadius: new Track([[START, 0.36], [121.4, 0.43], [ASIDE[0], 0.46], [ASIDE[1], 0.54], [134, 0.55]]),
-  greeting: { x: 0.5, y: 0.612, width: 0.86 },
-  year: { x: 0.5, y: 0.758, width: 0.78 },
-  apricot: { x: 0.24, y: 0.915, height: 0.42 },
-  peach: { x: 0.84, y: 0.09, height: 0.62 },
-};
 
 /** Tàn pháo tụ về, thắp dần ngôi sao rồi các vành hoa văn. */
 const GATHER = /* glsl */ `
@@ -127,9 +84,9 @@ const BIRDS = 11;
 
 /** Đàn chim Lạc: vào khung từ mép phải theo hình mũi tên rồi bay chéo lên góc trái. */
 const FLYING = /* glsl */ `
-uniform vec3 uGate, uTurn, uAway;
+uniform vec3 uRoute[3];
 uniform float uScale;
-vec3 route(float s) { float k = 1. - s; return uGate * k * k + uTurn * 2. * k * s + uAway * s * s; }
+vec3 route(float s) { float k = 1. - s; return uRoute[0] * k * k + uRoute[1] * 2. * k * s + uRoute[2] * s * s; }
 Bird fly(float t) {
   float rank = floor(aSeed.x * ${BIRDS}.), wing = mod(rank, 2.) < .5 ? -1. : 1., row = ceil(rank * .5);
   float s = (t - 125.7 - row * .13) / 7.6;
@@ -250,7 +207,8 @@ export const createClosing: SceneFactory = (context) => {
 
   const gather = { uDrum: { value: drum.matrix }, uScale: { value: 1 } };
   const scribe = { uLine: { value: new Matrix4() }, uWidth: { value: lineWidth('greeting') }, uEm: { value: 1 } };
-  const flying = { uGate: { value: new Vector3() }, uTurn: { value: new Vector3() }, uAway: { value: new Vector3() }, uScale: { value: 1 } };
+  const route = [new Vector3(), new Vector3(), new Vector3()];
+  const flying = { uRoute: { value: route }, uScale: { value: 1 } };
   const frame = { uCameraAt: { value: camera.position }, uWide: { value: 1 }, uTall: { value: 1 } };
   /** Khung chữ theo tọa độ màn hình −1..1: tâm và nửa cạnh. */
   const text = { value: new Vector4() };
@@ -289,50 +247,42 @@ export const createClosing: SceneFactory = (context) => {
     }),
   );
 
-  /** Khung an toàn 16:9 nằm giữa màn hình rộng, hoặc cả bề ngang ở khung dọc. */
-  const safe = (view: View): number => (view.portrait ? 1 : Math.min(1, 16 / 9 / view.aspect));
-  const at = (view: View, x: number, y: number): Vector3 => camera.pointAt(0.5 + (x - 0.5) * safe(view), y, DISTANCE);
+  const at = ({ x, y }: Spot, target?: Vector3): Vector3 => camera.pointAt(x, y, DISTANCE, target);
   const turn = new Quaternion();
   const size = new Vector3();
   const matrix = new Matrix4();
 
   scene.onFrame = (t, view) => {
-    const layout = view.portrait ? TALL : WIDE;
-    const { greeting: line, year: number } = layout;
+    const layout = closingLayout(t, view);
     const height = camera.heightAt(1, DISTANCE);
-    const width = height * view.aspect * safe(view);
-    const unit = view.portrait ? width : height * Math.min(1, (view.aspect * 9) / 16);
 
-    const radius = layout.drumRadius.at(t) * unit;
-    playDrum(drum, t, at(view, layout.drumX.at(t), layout.drumY.at(t)), radius);
+    const radius = layout.drum.radius * height;
+    playDrum(drum, t, at(layout.drum), radius);
     gather.uScale.value = radius;
 
-    const em = (line.width * width) / lineWidth('greeting');
-    matrix.compose(at(view, line.x, line.y), turn.identity(), size.setScalar(em));
+    const em = layout.greeting.em * height;
+    matrix.compose(at(layout.greeting), turn.identity(), size.setScalar(em));
     greeting.place(matrix);
     greeting.reveal.value = smoothRamp(WRITE[0] + 0.2, WRITE[1] + 0.45, t);
     scribe.uLine.value.copy(matrix);
     scribe.uEm.value = em;
 
-    const block = (number.width * width) / lineWidth('year');
     turn.setFromAxisAngle(UP, 0.05 * Math.sin((t - YEAR[0]) * 0.7) - 0.05);
-    year.place(matrix.compose(at(view, number.x, number.y), turn, size.setScalar(block)));
+    year.place(matrix.compose(at(layout.year), turn, size.setScalar(layout.year.em * height)));
     year.reveal.value = smoothRamp(YEAR[0], YEAR[1], t);
     year.sweep.value = -0.4 + 2 * smoothRamp(130.2, 132, t);
 
-    const [above, below] = [line.y - 0.09, number.y + 0.03];
-    text.value.set((line.x - 0.5) * safe(view) * 2, 1 - above - below, line.width * safe(view), below - above);
+    const [above, below] = [layout.greeting.y - 0.09, layout.year.y + 0.03];
+    text.value.set(layout.greeting.x * 2 - 1, 1 - above - below, layout.greeting.width / view.aspect, below - above);
     shade.uShade.value = smoothRamp(ASIDE[0] + 0.8, WRITE[1], t);
-    size.set(width * line.width * 0.86, height * (view.portrait ? 0.24 : 0.46), 1);
-    veil.place(matrix.compose(at(view, line.x, (line.y + number.y) / 2 + 0.02), turn.identity(), size));
+    size.set(layout.shade.width, layout.shade.height, 1).multiplyScalar(height);
+    veil.place(matrix.compose(at(layout.shade), turn.identity(), size));
 
-    apricot.place(t, camera, layout.apricot, unit);
-    peach.place(t, camera, layout.peach, unit);
+    apricot.place(t, camera, layout.apricot);
+    peach.place(t, camera, layout.peach);
 
-    flying.uScale.value = unit * 0.36;
-    flying.uGate.value.copy(at(view, 1.12, 0.62));
-    flying.uTurn.value.copy(at(view, view.portrait ? 0.7 : 0.72, -0.12));
-    flying.uAway.value.copy(at(view, view.portrait ? 0.08 : 0.1, 0.16));
+    flying.uScale.value = layout.unit * height * 0.36;
+    layout.route.forEach((spot, i) => at(spot, route[i]));
     frame.uTall.value = camera.heightAt(1, 1);
     frame.uWide.value = frame.uTall.value * view.aspect;
   };

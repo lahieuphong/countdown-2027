@@ -3,6 +3,7 @@ import type { AssetStore } from '../engine/assets';
 import type { FilmCamera } from '../engine/filmCamera';
 import { Cutouts, cutoutAspect, type CutoutId } from '../fx/cutouts';
 import { smoothRamp } from '../timeline/easing';
+import type { BranchSpot } from './closingLayout';
 
 interface BranchOptions {
   readonly id: CutoutId;
@@ -15,13 +16,6 @@ interface BranchOptions {
   readonly side: 1 | -1;
   readonly distance: number;
   readonly order: number;
-}
-
-/** Chỗ đứng của cành: tâm theo khung hình, chiều cao theo cạnh chuẩn của bố cục. */
-export interface BranchSpot {
-  readonly x: number;
-  readonly y: number;
-  readonly height: number;
 }
 
 const SWAYING = /* glsl */ `
@@ -58,13 +52,12 @@ export class Branch {
     this.cutout = new Cutouts({ assets, id, count: 1, motion: SWAYING, paint: paint(clear), uniforms, order });
   }
 
-  /** `unit` là độ dài của cạnh chuẩn trong không gian cảnh. */
-  place(t: number, camera: FilmCamera, { x, y, height }: BranchSpot, unit: number): void {
+  place(t: number, camera: FilmCamera, { x, y, height }: BranchSpot): void {
     const { id, startSec, side, distance } = this.options;
     const { uAt, uHalf, uShown } = this.uniforms;
     const away = side * (1 - smoothRamp(startSec, startSec + 1.7, t));
     uAt.value.copy(camera.pointAt(x + away * 0.16, y - away * 0.12, distance));
-    const half = (height * unit) / 2;
+    const half = camera.heightAt(height, distance) / 2;
     uHalf.value.set(half * cutoutAspect(id), half);
     uShown.value = smoothRamp(startSec, startSec + 0.9, t);
     this.cutout.mesh.visible = uShown.value > 0;
