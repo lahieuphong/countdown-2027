@@ -117,6 +117,11 @@ export async function withoutWebGL(page: Page): Promise<void> {
   });
 }
 
+/** Bỏ qua các cảnh báo mà trình duyệt luôn ghi khi mất card đồ họa. */
+export function ignoreLostCard(problems: string[]): void {
+  problems.splice(0, problems.length, ...problems.filter((line) => !/context (was )?lost|context restored|CONTEXT_LOST/i.test(line)));
+}
+
 /** Ảnh chụp khung phim, không kèm lớp điều khiển. */
 async function frame(page: Page): Promise<Buffer> {
   return page.locator('#screen').screenshot({ style: '.controls, .opening, .film__place { visibility: hidden !important; }' });

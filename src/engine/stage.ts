@@ -273,7 +273,7 @@ export class Stage implements Show {
     if (!scene) {
       scene = shot.create({ assets: this.assets, quality: this.quality });
       this.live.set(shot.key, scene);
-      // Dịch shader từ sớm. Cảnh thường không dùng compileAsync, vì nó còn hỏi trạng thái sau khi cảnh đã bị giải phóng.
+      // Dịch shader từ sớm. Riêng cảnh ghim phải biết lúc nào dịch xong thì mới vẽ trước được.
       if (shot.pinned) void this.renderer.compileAsync(scene.root, scene.camera).then(() => this.warming.set(index, WARM_DRAWS));
       else this.renderer.compile(scene.root, scene.camera);
     }

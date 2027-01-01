@@ -2,7 +2,13 @@ import type { WebGLRenderer } from 'three';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AssetStore } from '../../src/engine/assets';
 
-const renderer = { initTexture: vi.fn(), capabilities: { getMaxAnisotropy: () => 1 } } as unknown as WebGLRenderer;
+const initTexture = vi.fn();
+let cardLost = false;
+const renderer = {
+  initTexture,
+  capabilities: { getMaxAnisotropy: () => 1 },
+  getContext: () => ({ isContextLost: () => cardLost }),
+} as unknown as WebGLRenderer;
 /** Yêu cầu tải đang treo: gọi để trả lời thành công hoặc báo hỏng. */
 let pending: Map<string, (ok: boolean) => void>;
 const bitmap = { close: vi.fn() };
@@ -18,6 +24,8 @@ const photo = (store: AssetStore, ...candidates: string[]): ReturnType<AssetStor
 
 beforeEach(() => {
   pending = new Map();
+  cardLost = false;
+  initTexture.mockClear();
   bitmap.close.mockClear();
   vi.stubGlobal('fetch', (url: string, { signal }: RequestInit) =>
     new Promise((resolve, reject) => {
@@ -39,6 +47,7 @@ describe('kho ảnh', () => {
     expect(asked()).toEqual(['a']);
     await answer('a');
     expect(slot.uniform.value).not.toBe(placeholder);
+    expect(initTexture).toHaveBeenCalledOnce();
     expect(store.load(slot)).toBe(true);
     await settle();
     expect(asked()).toEqual([]);
@@ -114,5 +123,17 @@ describe('kho ảnh', () => {
     store.load(slot);
     await settle();
     expect(asked()).toEqual(['a']);
+  });
+
+  it('ảnh về đúng lúc mất card đồ họa thì vẫn được dùng, nhưng chưa nạp lên card', async () => {
+    const store = new AssetStore(renderer);
+    const slot = photo(store, 'a');
+    const placeholder = slot.uniform.value;
+    store.load(slot);
+    await settle();
+    cardLost = true;
+    await answer('a');
+    expect(slot.uniform.value).not.toBe(placeholder);
+    expect(initTexture).not.toHaveBeenCalled();
   });
 });

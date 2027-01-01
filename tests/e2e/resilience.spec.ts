@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
-import { expect, expectPicture, film, filmSecond, measure, pauseAt, plainTest, test, withoutWebGL } from './film';
+import { expect, expectPicture, film, filmSecond, ignoreLostCard, measure, pauseAt, plainTest, test, withoutWebGL } from './film';
 
-/** Giữ mọi ảnh lại như khi mạng chậm, cho tới khi gọi hàm trả về. Gọi trước khi mở trang. */
+/** Từ lúc này giữ mọi ảnh lại như khi mạng chậm, cho tới khi gọi hàm trả về. */
 async function holdPictures(page: Page): Promise<() => void> {
   let release = (): void => undefined;
   const released = new Promise<void>((resolve) => (release = resolve));
@@ -44,13 +44,18 @@ test('máy không có WebGL2 vẫn xem được bản dự phòng', async ({ pag
   }
 });
 
-test('mất card đồ họa đúng lúc sang cảnh khác thì phim vẫn vẽ tiếp khi có lại', async ({ page, problems }) => {
+test('mất card đồ họa đúng lúc ảnh đang về rồi sang cảnh khác thì phim vẫn vẽ tiếp khi có lại', async ({ page, problems }) => {
   await page.goto('');
   await page.getByRole('button', { name: 'Xem ngay' }).click();
   await pauseAt(page, 29.5);
   await expectPicture(page, 15);
+  const release = await holdPictures(page);
+  const asked = page.waitForRequest(/media\/.*\.webp/);
+  await pauseAt(page, 75.5);
+  await asked;
   const card = await page.locator('#screen').evaluateHandle((canvas: HTMLCanvasElement) => canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context'));
   await card.evaluate((extension) => extension?.loseContext());
+  release();
   await pauseAt(page, 60.5);
   await page.waitForTimeout(400);
   await card.evaluate((extension) => extension?.restoreContext());
@@ -60,8 +65,7 @@ test('mất card đồ họa đúng lúc sang cảnh khác thì phim vẫn vẽ 
   await page.keyboard.press('k');
   await expect.poll(() => filmSecond(page)).toBeGreaterThan(61);
   await expect(film(page)).toHaveAttribute('data-phase', 'playing');
-  // Trình duyệt luôn ghi cảnh báo khi mất ngữ cảnh đồ họa.
-  problems.splice(0, problems.length, ...problems.filter((line) => !/context (was )?lost|context restored|CONTEXT_LOST/i.test(line)));
+  ignoreLostCard(problems);
 });
 
 plainTest('ảnh hỏng thì dùng ảnh thu nhỏ có sẵn, phim không dừng', async ({ page }) => {

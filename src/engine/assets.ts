@@ -121,7 +121,9 @@ export class AssetStore {
         texture.magFilter = LinearFilter;
         texture.anisotropy = Math.min(8, this.renderer.capabilities.getMaxAnisotropy());
         texture.needsUpdate = true;
-        this.renderer.initTexture(texture);
+        // Nạp ngay để lúc vẽ khỏi khựng. Đang mất card đồ họa thì thôi, vì bản nạp lúc đó thuộc về ngữ cảnh cũ;
+        // tới lúc vẽ lại Three.js sẽ tự nạp.
+        if (!this.renderer.getContext().isContextLost()) this.renderer.initTexture(texture);
         entry.loaded = texture;
         entry.uniform.value = texture;
         return;
