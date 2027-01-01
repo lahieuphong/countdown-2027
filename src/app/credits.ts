@@ -1,16 +1,36 @@
 import credits from '../data/credits.json';
+import { setIcon } from './icons';
 
-/** Dựng danh sách nguồn khi người xem mở, không tốn công lúc phim chạy. */
-export function renderCredits(list: HTMLElement): void {
-  if (list.childElementCount > 0) return;
-  for (const { title, author, license, licenseUrl, page, changes } of credits) {
-    const item = document.createElement('li');
-    item.append(link(page, title), ` — ${author}`);
-    const note = document.createElement('small');
-    note.append(link(licenseUrl, license), ` · ${changes}`);
-    item.append(note);
-    list.append(item);
-  }
+/** Hộp “Nguồn tư liệu”, dùng chung cho bản phim và bản lịch. */
+export function createCredits(): HTMLDialogElement {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'credits';
+  dialog.id = 'credits';
+  dialog.setAttribute('aria-labelledby', 'credits-title');
+  dialog.innerHTML = `
+    <header class="credits__header">
+      <h2 id="credits-title">Nguồn tư liệu</h2>
+      <button class="icon-button" type="button" aria-label="Đóng"></button>
+    </header>
+    <p>Ảnh thuộc về các tác giả dưới đây, được dùng theo giấy phép ghi kèm và đã qua chỉnh sửa. Chữ số, pháo hoa, ánh sáng và chuyển động máy quay được lập trình.</p>
+    <ul class="credits__list"></ul>`;
+  const [close] = dialog.getElementsByTagName('button');
+  const [list] = dialog.getElementsByTagName('ul');
+  if (close) setIcon(close, 'close');
+  list?.append(...credits.map(creditItem));
+  dialog.addEventListener('click', ({ target }) => {
+    if (target === dialog || (target as Element).closest('button')) dialog.close();
+  });
+  document.body.append(dialog);
+  return dialog;
+}
+
+function creditItem({ title, author, license, licenseUrl, page, changes }: (typeof credits)[number]): HTMLLIElement {
+  const item = document.createElement('li');
+  const note = document.createElement('small');
+  note.append(link(licenseUrl, license), ` · ${changes}`);
+  item.append(link(page, title), ` — ${author}`, note);
+  return item;
 }
 
 function link(href: string, text: string): HTMLAnchorElement {

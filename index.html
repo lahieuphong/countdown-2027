@@ -22,23 +22,15 @@
       </section>
 
       <div class="controls" id="controls" role="group" aria-label="Điều khiển phim">
-        <button class="controls__button" id="toggle" type="button" aria-label="Tạm dừng"></button>
+        <button class="icon-button" id="toggle" type="button" aria-label="Tạm dừng"></button>
         <input class="controls__seek" id="seek" type="range" min="0" max="134" step="0.01" value="0" aria-label="Vị trí trong phim" />
-        <button class="controls__button" id="replay" type="button" aria-label="Xem lại từ đầu"></button>
-        <button class="controls__button" id="fullscreen" type="button" aria-label="Toàn màn hình"></button>
-        <button class="controls__button" id="exit" type="button" aria-label="Quay lại màn mở đầu"></button>
-        <button class="controls__text" id="open-credits" type="button">Nguồn tư liệu</button>
+        <button class="icon-button" id="replay" type="button" aria-label="Xem lại từ đầu"></button>
+        <button class="icon-button" id="fullscreen" type="button" aria-label="Toàn màn hình"></button>
+        <button class="icon-button" id="exit" type="button" aria-label="Quay lại màn mở đầu"></button>
+        <button class="icon-button controls__text" id="open-credits" type="button">Nguồn tư liệu</button>
       </div>
       <noscript><p class="notice">Thước phim cần JavaScript để chạy.</p></noscript>
     </main>
-    <dialog class="credits" id="credits" aria-labelledby="credits-title">
-      <header class="credits__header">
-        <h2 id="credits-title">Nguồn tư liệu</h2>
-        <button class="controls__button" id="close-credits" type="button" aria-label="Đóng"></button>
-      </header>
-      <p>Ảnh thuộc về các tác giả dưới đây, được dùng theo giấy phép ghi kèm và đã qua chỉnh sửa. Chữ số, pháo hoa, ánh sáng và chuyển động máy quay được lập trình.</p>
-      <ul class="credits__list" id="credits-list"></ul>
-    </dialog>
     <script type="module" src="./src/main.ts"></script>
   </body>
 </html>

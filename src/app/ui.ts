@@ -1,7 +1,8 @@
 import { SHOW } from '../config';
 import { formatRemaining, splitRemaining } from '../clock/countdown';
 import { DURATION_SEC, sceneIndexAt, SCENES } from '../timeline/timeline';
-import { renderCredits } from './credits';
+import { createCredits } from './credits';
+import { element } from './element';
 import { setIcon } from './icons';
 import { placeAt } from './place';
 
@@ -23,12 +24,6 @@ const START_LABEL: Partial<Record<Phase, string>> = { waiting: 'Xem thử', fini
 const HIDE_AFTER_MS = 2600;
 const SEEK_STEP_SEC = 5;
 
-function element<T extends HTMLElement>(id: string): T {
-  const found = document.getElementById(id);
-  if (!found) throw new Error(`Thiếu phần tử #${id}`);
-  return found as T;
-}
-
 /** Lớp giao diện mỏng phía trên phim: màn mở, nhãn địa danh, thanh điều khiển, nguồn tư liệu. */
 export class Ui {
   private readonly film = element('film');
@@ -39,7 +34,7 @@ export class Ui {
   private readonly toggle = element<HTMLButtonElement>('toggle');
   private readonly seek = element<HTMLInputElement>('seek');
   private readonly fullscreen = element<HTMLButtonElement>('fullscreen');
-  private readonly credits = element<HTMLDialogElement>('credits');
+  private readonly credits = createCredits();
   private phase: Phase = 'opening';
   private hideTimer = 0;
   private spoken = '';
@@ -48,7 +43,6 @@ export class Ui {
   constructor(private readonly handlers: UiHandlers) {
     setIcon(element('replay'), 'replay');
     setIcon(element('exit'), 'exit');
-    setIcon(element('close-credits'), 'close');
     this.seek.max = String(DURATION_SEC);
     this.start.disabled = false;
     this.bind();
@@ -116,14 +110,7 @@ export class Ui {
     this.seek.addEventListener('input', () => handlers.seek(Number(this.seek.value)));
     this.fullscreen.addEventListener('click', () => void toggleFullscreen());
     document.addEventListener('fullscreenchange', () => this.syncFullscreen());
-    element('open-credits').addEventListener('click', () => {
-      renderCredits(element('credits-list'));
-      this.credits.showModal();
-    });
-    element('close-credits').addEventListener('click', () => this.credits.close());
-    this.credits.addEventListener('click', (event) => {
-      if (event.target === this.credits) this.credits.close();
-    });
+    element('open-credits').addEventListener('click', () => this.credits.showModal());
     for (const type of ['pointermove', 'pointerdown', 'focusin'] as const) {
       this.film.addEventListener(type, () => this.reveal(), { passive: true });
     }
