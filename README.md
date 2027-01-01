@@ -89,7 +89,7 @@ pnpm dlx vercel login      # chỉ cần lần đầu trên mỗi máy
 pnpm dlx vercel deploy --prod --project countdown-2027
 ```
 
-Lệnh này gửi cả thư mục, kể cả tệp mà Git bỏ qua. Vì vậy [.vercelignore](.vercelignore) chặn tất cả và chỉ mở những gì bản build cần. Khi bản build cần thêm tệp hay thư mục mới ở gốc dự án, hãy mở thêm ở đó.
+Lệnh này gửi cả thư mục, kể cả tệp mà Git bỏ qua. Vì vậy [.vercelignore](.vercelignore) chặn tất cả và chỉ mở những gì bản build cần. Bản build từ GitHub cũng theo tệp này, nên khi cần thêm tệp hay thư mục mới ở gốc dự án, hãy mở thêm ở đó.
 
 ## Cấu trúc
 

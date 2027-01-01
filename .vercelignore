@@ -1,5 +1,6 @@
 # Chỉ gửi lên Vercel những gì cần để build. Vercel CLI không đọc .gitignore,
 # nên bộ mẫu, video và tệp riêng trong thư mục này phải bị chặn ở đây.
+# Bản build từ GitHub cũng theo tệp này: thêm tệp cần cho build ở gốc dự án thì mở ở dưới.
 /*
 !/assets
 !/public
