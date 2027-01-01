@@ -1,4 +1,17 @@
-import { difference, expect, expectPicture, film, filmSecond, nextFilmSecond, pauseAt, setHidden, settledFrame, test, trackLoading } from './film';
+import {
+  difference,
+  expect,
+  expectPicture,
+  film,
+  filmSecond,
+  nextFilmSecond,
+  pauseAt,
+  setHidden,
+  settledFrame,
+  steadyPace,
+  test,
+  trackLoading,
+} from './film';
 
 const start = 'Xem ngay';
 
@@ -79,6 +92,7 @@ test('tới cuối phim giữ thiệp chúc và xem lại được nhiều lần
 });
 
 test('cùng một giây luôn cho cùng một hình, dù tua từ đâu tới', async ({ page }) => {
+  await steadyPace(page);
   const loading = trackLoading(page);
   await page.goto('');
   await page.getByRole('button', { name: start }).click();
@@ -91,6 +105,34 @@ test('cùng một giây luôn cho cùng một hình, dù tua từ đâu tới', 
   const again = await at(13.5);
   expect(await difference(first, again)).toBeLessThan(0.05);
   expect(await difference(first, other)).toBeGreaterThan(10);
+});
+
+test('giao thừa và thiệp cuối không còn shader nào phải vẽ lần đầu', async ({ page }) => {
+  await page.addInitScript(() => {
+    const drawn = new Set<WebGLProgram | null>();
+    const context = WebGL2RenderingContext.prototype;
+    const original = Object.getOwnPropertyDescriptor(context, 'useProgram')?.value as WebGL2RenderingContext['useProgram'];
+    // Three.js chỉ gọi hàm này ngay trước khi vẽ.
+    context.useProgram = function (program) {
+      drawn.add(program);
+      original.call(this, program);
+    };
+    Object.assign(window, { drawn });
+  });
+  const shaders = (): Promise<number> => page.evaluate(() => (window as unknown as { drawn: Set<unknown> }).drawn.size);
+  const loading = trackLoading(page);
+  await page.goto('');
+  await page.getByRole('button', { name: start }).click();
+  await pauseAt(page, 80.9);
+  await settledFrame(page, loading);
+  // Đủ cho mỗi cảnh ghim được vẽ trước vài lần.
+  await page.waitForTimeout(2_000);
+  const known = await shaders();
+  for (const t of [83.5, 84, 86, 90.5, 119, 126.5, 129, 133]) {
+    await pauseAt(page, t);
+    await nextFilmSecond(page);
+    expect(await shaders(), `giây ${t}`).toBe(known);
+  }
 });
 
 test('đổi kích thước giữa chừng, từ ngang sang dọc và ngược lại', async ({ page }) => {

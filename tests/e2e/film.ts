@@ -95,6 +95,15 @@ export async function pauseAt(page: Page, t: number): Promise<void> {
   }, t);
 }
 
+/** Báo cho phim nhịp 60 hình/giây đều đặn, để máy bận cũng không tự hạ chất lượng. Gọi trước khi mở trang. */
+export async function steadyPace(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const original = window.requestAnimationFrame.bind(window);
+    let frames = 0;
+    window.requestAnimationFrame = (draw) => original(() => draw((frames += 1) * 16.7));
+  });
+}
+
 /** Ảnh chụp khung phim, không kèm lớp điều khiển. */
 async function frame(page: Page): Promise<Buffer> {
   return page.locator('#screen').screenshot({ style: '.controls, .opening, .film__place { visibility: hidden !important; }' });

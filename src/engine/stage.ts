@@ -50,6 +50,9 @@ const LOOK_AHEAD = 2;
  */
 export const SETTLE_SEC = 0.6;
 const RETIRE_MS = 3000;
+/** Mỗi cảnh ghim được vẽ trước chừng này lần, hai lần liền nhau cách nhau ít nhất `WARM_MS`. */
+const WARM_DRAWS = 4;
+const WARM_MS = 300;
 const BLACK = new Color(0, 0, 0);
 const NOTHING = new Texture();
 
@@ -61,10 +64,13 @@ export class Stage implements Show {
   private readonly live = new Map<string, FilmScene>();
   /** Cảnh đã rời phim, đang chờ tới lúc xóa được an toàn. */
   private readonly retired = new Set<FilmScene>();
+  /** Cảnh ghim đã dịch xong shader và số lần còn phải vẽ trước, xếp theo lượt. */
+  private readonly warming = new Map<number, number>();
+  private warmedMs = -Infinity;
   private readonly bloom = new Bloom();
   private readonly transition = new TransitionPass();
   private readonly composite = new CompositePass();
-  private targets: { a: WebGLRenderTarget; b: WebGLRenderTarget; mixed: WebGLRenderTarget; reflect: WebGLRenderTarget } | null = null;
+  private targets: Record<'a' | 'b' | 'mixed' | 'reflect' | 'draft', WebGLRenderTarget> | null = null;
   private view: View = createView(16, 9);
   private level = 0;
   private cssWidth = 16;
@@ -122,8 +128,11 @@ export class Stage implements Show {
       b: createTarget(width, height, samples, true),
       mixed: createTarget(width, height),
       reflect: createTarget(width * reflectionScale, height * reflectionScale),
+      draft: createTarget(16, 16, samples, true),
     };
     this.bloom.resize(width, height, bloomLevels);
+    // Đổi mức khử răng cưa hoặc mất ngữ cảnh đồ họa thì trình điều khiển phải dịch lại từ đầu.
+    for (const index of this.warming.keys()) this.warming.set(index, WARM_DRAWS);
   }
 
   /** Dựng khung hình tại giây t. Không phụ thuộc khung hình trước đó. */
@@ -169,11 +178,17 @@ export class Stage implements Show {
     if (this.lost) return false;
     const index = this.shotAt(t);
     const change = this.transitionAt(t, index);
-    const shown = (change ? [change.from, change.to] : [index]).flatMap((i) => this.scene(i).slots);
-    const ready = shown.map((slot) => this.assets.load(slot)).every(Boolean);
+    const ready = this.load(...(change ? [change.from, change.to] : [index]));
     const settled = t - (this.shots[index] as ShotSpec).startSec > SETTLE_SEC;
     if (settled && index !== this.prepared) this.prepareAround(index);
+    else if (settled) this.warmUp();
     return ready;
+  }
+
+  /** Nạp ảnh của các cảnh này. Trả về true khi không còn gì phải chờ. */
+  private load(...indexes: number[]): boolean {
+    const slots = indexes.flatMap((index) => this.scene(index).slots);
+    return slots.map((slot) => this.assets.load(slot)).every(Boolean);
   }
 
   /** Mỗi lần gọi chỉ dựng thêm một cảnh để không làm khựng khung hình. */
@@ -195,6 +210,23 @@ export class Stage implements Show {
     if (missing === -1) this.prepared = index;
     else this.scene(missing);
     for (const scene of this.live.values()) for (const slot of scene.slots) this.assets.load(slot);
+  }
+
+  /**
+   * Trình điều khiển đồ họa chỉ dịch xong shader sau vài lần vẽ với đủ ảnh, có lúc mất tới vài giây. Vì vậy
+   * các cảnh ghim được vẽ trước vào ảnh nháp ngay từ màn mở, để đúng giao thừa không phải chờ.
+   */
+  private warmUp(): void {
+    const now = performance.now();
+    if (!this.targets || now - this.warmedMs < WARM_MS) return;
+    const next = [...this.warming].find(([index, left]) => left > 0 && this.load(index));
+    if (!next) return;
+    const [index, left] = next;
+    this.warmedMs = now;
+    // Xuống cuối hàng, nhường lượt sau cho cảnh khác.
+    this.warming.delete(index);
+    this.warming.set(index, left - 1);
+    this.draw(index, (this.shots[index] as ShotSpec).startSec, this.targets.draft, true);
   }
 
   /** Hệ điều hành có thể thu card đồ họa bất cứ lúc nào, ví dụ khi máy ngủ hoặc cập nhật trình điều khiển. */
@@ -235,17 +267,20 @@ export class Stage implements Show {
     if (!scene) {
       scene = shot.create({ assets: this.assets, quality: this.quality });
       this.live.set(shot.key, scene);
-      // Dịch shader từ sớm. Không dùng compileAsync vì nó còn hỏi trạng thái sau khi cảnh đã bị giải phóng.
-      this.renderer.compile(scene.root, scene.camera);
+      // Dịch shader từ sớm. Cảnh thường không dùng compileAsync, vì nó còn hỏi trạng thái sau khi cảnh đã bị giải phóng.
+      if (shot.pinned) void this.renderer.compileAsync(scene.root, scene.camera).then(() => this.warming.set(index, WARM_DRAWS));
+      else this.renderer.compile(scene.root, scene.camera);
     }
     return scene;
   }
 
-  private draw(index: number, t: number, target: WebGLRenderTarget): number {
+  /** `whole` là vẽ cả những lớp chưa tới lúc hiện. */
+  private draw(index: number, t: number, target: WebGLRenderTarget, whole = false): number {
     const { renderer, targets } = this;
     const scene = this.scene(index);
     shared.uTime.value = t;
     scene.update(t, this.view);
+    if (whole) scene.root.traverse((object) => void (object.visible = true));
     if (scene.reflective && targets) {
       const { reflect } = targets;
       shared.uMirror.value = -1;
