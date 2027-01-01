@@ -494,13 +494,13 @@ a {
   /* Phủ lên cả thước bên phải. */
   z-index: 300;
   min-height: 100svh;
-  padding: 4rem max(1.2rem, 6vw);
+  padding: clamp(1rem, 5svh, 4rem) max(1.2rem, 6vw);
   overflow: hidden;
   display: flex;
   flex-wrap: wrap;
   place-content: center;
   align-items: center;
-  gap: clamp(2rem, 6vw, 6rem);
+  gap: clamp(1.6rem, 6vw, 6rem);
   background: linear-gradient(112deg, rgb(255 255 255 / 0.34), transparent 60%), #a4c7b5;
 }
 
@@ -528,7 +528,7 @@ a {
 
 .new-year {
   container-type: inline-size;
-  width: min(24rem, 72vw, 50svh);
+  width: min(24rem, 62vw, 50svh);
 }
 
 .new-year .brand {
@@ -555,6 +555,7 @@ a {
 }
 
 .morning__words {
+  flex: 1 1 18rem;
   max-width: 30rem;
   font-size: 1.1rem;
 }
