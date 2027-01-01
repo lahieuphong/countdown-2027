@@ -39,6 +39,10 @@ export class Projector {
     private readonly reel: Reel,
   ) {
     this.pictures = reel.panels.map(createPicture);
+    // Tiến trình đồ họa sập thì hình đã in trên các tờ cũng mất theo, nên phải in lại hết.
+    screen.addEventListener('webglcontextrestored', () => {
+      for (const picture of this.pictures) picture.size = '';
+    });
   }
 
   run(): void {

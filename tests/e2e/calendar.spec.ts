@@ -1,7 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { PANELS } from '../../src/calendar/content';
 import { SHOW } from '../../src/config';
-import { difference, expect, film, measure, plainTest, test, withoutWebGL } from './film';
+import { difference, expect, film, ignoreLostCard, measure, plainTest, test, withoutWebGL } from './film';
 
 const LEAVES = PANELS.filter(({ kind }) => kind === 'leaf');
 
@@ -194,6 +194,35 @@ test('xoay máy thì vẫn ở tờ đang xem, và hình được in lại theo 
   await expect(current(page)).toHaveAttribute('href', '#ha-long');
   await expect(sheet(page, 'ha-long').getByRole('article')).toBeInViewport({ ratio: 0.99 });
   await expectRest(page);
+});
+
+test('mất card đồ họa thì tờ đang xem và tờ vừa xé đều lấy lại được hình', async ({ page, problems }) => {
+  // Giảm chuyển động thì tờ nào cũng hiện ngay hình cuối, khỏi phải chờ phim chạy hết.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  // Canvas của bộ vẽ không nằm trong trang, nên phải giữ lại từ lúc nó được tạo.
+  await page.addInitScript(() => {
+    const original = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, 'getContext')?.value as (...args: unknown[]) => RenderingContext | null;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, ...rest: unknown[]) {
+      const context = original.call(this, kind, ...rest);
+      if (context instanceof WebGL2RenderingContext) Object.assign(window, { card: context.getExtension('WEBGL_lose_context') });
+      return context;
+    } as typeof HTMLCanvasElement.prototype.getContext;
+  });
+  await open(page, 'ha-noi');
+  await expectPicture(page, 'ha-noi');
+  await jumpTo(page, 'ha-long');
+  await expectPicture(page, 'ha-long');
+  const card = await page.evaluateHandle(() => (window as unknown as { card: WEBGL_lose_context }).card);
+  await card.evaluate((extension) => {
+    extension.loseContext();
+    // Card đồ họa sập thật thì hình trên mọi canvas đều mất.
+    for (const canvas of document.querySelectorAll('canvas')) canvas.getContext('2d')?.clearRect(0, 0, canvas.width, canvas.height);
+  });
+  await nextFrames(page);
+  await card.evaluate((extension) => extension.restoreContext());
+  for (const id of ['ha-long', 'ha-noi']) await expectPicture(page, id);
+  await expectRest(page);
+  ignoreLostCard(problems);
 });
 
 // Không soát lỗi, vì rời trang khi ảnh còn đang tải thì WebKit báo lỗi cho từng ảnh bị bỏ dở.
