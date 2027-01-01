@@ -62,7 +62,13 @@ const MOTES = 160;
 export const createOldTown: SceneFactory = (context) => {
   const scene = new PhotoScene(context, { plate: 'den-long', path: lanternPath, grade: NIGHT + LANTERNS, bloom: 1.25 });
   return scene.add(
-    new Sprites({ count: MOTES, attributes: seeded(new Random(549), MOTES, 'aSeed'), motion: MOTE, uniforms: { uCameraAt: { value: scene.camera.position } }, order: 40 }),
+    new Sprites({
+      count: MOTES,
+      attributes: seeded(new Random(549), MOTES, 'aSeed'),
+      motion: MOTE,
+      uniforms: { uCameraAt: { value: scene.camera.position } },
+      order: 40,
+    }),
   );
 };
 
@@ -112,7 +118,9 @@ Dot particle(float t) {
   vec3 p = curve(home, lift, turn, goal, e);
   float settled = smoothstep(.92, 1., s);
   p += breeze(r, t * 1.2) * uScale * mix(.05 * step(.001, s), white > .5 ? .008 : .004, settled);
-  vec3 color = white > .5 ? mix(vec3(1.05, .98, 1.), vec3(1.15, .8, .92), q.w * q.w) * mix(.7, .5 + .7 * vnoise(vec2(t * 5. + r.x * 60., r.y * 60.)), settled) : vec3(1.5, .3, .62);
+  vec3 pale = mix(vec3(1.05, .98, 1.), vec3(1.15, .8, .92), q.w * q.w);
+  pale *= mix(.7, .5 + .7 * vnoise(vec2(t * 5. + r.x * 60., r.y * 60.)), settled);
+  vec3 color = white > .5 ? pale : vec3(1.5, .3, .62);
   float size = uScale * (white > .5 ? mix(.0052, .0098, q.z) : .0058);
   float b = t - 54.08 - r.w * .3 - (.5 - aPoint.y) * .2;
   float shown = smoothstep(0., .1, s);

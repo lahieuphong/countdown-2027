@@ -16,8 +16,17 @@ export async function buildCredits() {
     return id.startsWith('fw-') ? `${title} (pháo hoa)` : title;
   };
   const credits = items.map(({ id, name, scenes: used, changes }) => {
-    const { author, license, licenseUrl, page, title, width, height } = lock[id];
-    return { name, author, license, licenseUrl: licenseUrl.replace(/^http:/, 'https:'), page, changes, title, size: `${width}×${height}`, scenes: used.map(label) };
+    const { author, license, licenseUrl, page, width, height } = lock[id];
+    return {
+      name,
+      author,
+      license,
+      licenseUrl: licenseUrl.replace(/^http:/, 'https:'),
+      page,
+      changes,
+      size: `${width}×${height}`,
+      scenes: used.map(label),
+    };
   });
 
   const shown = credits.map(({ name, author, license, licenseUrl, page, changes }) => ({ title: name, author, license, licenseUrl, page, changes }));
@@ -25,6 +34,9 @@ export async function buildCredits() {
   await writeFile(path.join(root, 'CREDITS.md'), markdown(credits));
   return true;
 }
+
+const row = ({ name, author, license, licenseUrl, page, changes, size, scenes }) =>
+  `| [${name}](${page}) | ${author} | [${license}](${licenseUrl}) | ${size} | ${scenes.join(', ')} | ${changes} |`;
 
 const markdown = (credits) => `# Nguồn tư liệu
 
@@ -35,7 +47,7 @@ Các tệp trong \`public/media\` là bản đã chỉnh sửa. Bản chỉnh s�
 
 | Tư liệu | Tác giả | Giấy phép | Ảnh gốc | Dùng ở cảnh | Đã chỉnh sửa |
 | --- | --- | --- | --- | --- | --- |
-${credits.map(({ name, author, license, licenseUrl, page, changes, size, scenes }) => `| [${name}](${page}) | ${author} | [${license}](${licenseUrl}) | ${size} | ${scenes.join(', ')} | ${changes} |`).join('\n')}
+${credits.map(row).join('\n')}
 
 ## Phông chữ
 

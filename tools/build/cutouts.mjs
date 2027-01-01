@@ -17,7 +17,8 @@ function outline({ box: [left, top, right, bottom], polygons = [], lines = [], e
     ...lines.map(({ points, width }) => `<polyline points="${points}" fill="none" stroke="#fff" stroke-width="${width}"/>`),
     ...(ellipse ? [`<ellipse cx="${ellipse[0]}" cy="${ellipse[1]}" rx="${ellipse[2]}" ry="${ellipse[3]}"/>`] : []),
   ];
-  return `<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="${left} ${top} ${right - left} ${bottom - top}" width="1000" height="1000" fill="#fff">${shapes.join('')}</svg>`;
+  const view = `${left} ${top} ${right - left} ${bottom - top}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="${view}" width="1000" height="1000" fill="#fff">${shapes.join('')}</svg>`;
 }
 
 async function buildCell(original, cutout, cell) {
@@ -53,9 +54,12 @@ function tile(cells) {
 async function buildCutout(cutout) {
   const original = await originalFile(cutout.source);
   if (!original) return null;
-  const { width, height, color, alpha, columns, rows, aspect } = tile(await Promise.all(cutout.cells.map((cell) => buildCell(original, cutout, cell))));
+  const cells = await Promise.all(cutout.cells.map((cell) => buildCell(original, cutout, cell)));
+  const { width, height, color, alpha, columns, rows, aspect } = tile(cells);
   const src = `cat-${cutout.id}.webp`;
-  await fromRaw(sideBySide(color, alpha, width, height)).webp({ quality: 86, effort: 5, smartSubsample: true }).toFile(path.join(mediaDir, src));
+  await fromRaw(sideBySide(color, alpha, width, height))
+    .webp({ quality: 86, effort: 5, smartSubsample: true })
+    .toFile(path.join(mediaDir, src));
   return { src, aspect: Number(aspect.toFixed(4)), columns, rows };
 }
 

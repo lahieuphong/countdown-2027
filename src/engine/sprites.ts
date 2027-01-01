@@ -1,9 +1,9 @@
-import { GLSL3, Mesh, PlaneGeometry, RawShaderMaterial, type InstancedBufferGeometry, type IUniform } from 'three';
-import { PREMULTIPLIED } from './blending';
+import { PlaneGeometry, type InstancedBufferGeometry, type IUniform, type Mesh, type RawShaderMaterial } from 'three';
+import { effectMesh } from './effectMesh';
 import type { FilmCamera } from './filmCamera';
 import { NOISE } from './glsl';
 import { declare, instanced, type Attributes } from './instances';
-import { REFLECTED_LAYER, shared } from './shared';
+import { shared } from './shared';
 
 export interface SpriteOptions {
   readonly count: number;
@@ -41,10 +41,9 @@ export class Sprites {
   private readonly focal = { value: 1 };
 
   constructor(options: SpriteOptions) {
-    const { count, attributes, motion, shade = DEFAULT_SHADE, uniforms = {}, order, reflected = false, minPixels = 0.9, shutter = 1 / 50 } = options;
+    const { count, attributes, motion, shade = DEFAULT_SHADE, uniforms, order, reflected, minPixels = 0.9, shutter = 1 / 50 } = options;
     this.count = count;
-    const material = new RawShaderMaterial({
-      glslVersion: GLSL3,
+    const parameters = {
       uniforms: {
         ...uniforms,
         uTime: shared.uTime,
@@ -107,14 +106,8 @@ void main() {
   if (d >= 1.) discard;
   outColor = shade(vLocal, d);
 }`,
-      depthTest: false,
-      depthWrite: false,
-      ...PREMULTIPLIED,
-    });
-    this.mesh = new Mesh(instanced(quad, count, attributes), material);
-    this.mesh.frustumCulled = false;
-    this.mesh.renderOrder = order;
-    if (reflected) this.mesh.layers.enable(REFLECTED_LAYER);
+    };
+    this.mesh = effectMesh(instanced(quad, count, attributes), order, parameters, reflected);
   }
 
   /** Cập nhật tiêu cự và số hạt theo mức chất lượng. */

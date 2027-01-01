@@ -75,7 +75,8 @@ test('mất card đồ họa đúng lúc sang cảnh khác thì phim vẫn vẽ 
 plainTest('ảnh hỏng thì dùng ảnh thu nhỏ có sẵn, phim không dừng', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.route(/media\/.*\.webp/, (route) => (route.request().url().includes('mu-cang-chai') ? route.abort() : route.fulfill({ status: 200, contentType: 'image/webp', body: 'hỏng' })));
+  const broken = { status: 200, contentType: 'image/webp', body: 'hỏng' };
+  await page.route(/media\/.*\.webp/, (route) => (route.request().url().includes('mu-cang-chai') ? route.abort() : route.fulfill(broken)));
   await page.goto('');
   await page.getByRole('button', { name: 'Xem ngay' }).click();
   for (const t of [13.5, 60.5, 131]) {

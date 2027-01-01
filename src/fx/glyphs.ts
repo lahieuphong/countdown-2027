@@ -1,3 +1,5 @@
+import { clamp01 } from '../timeline/easing';
+
 /** Đường tâm của các chữ số trong ô cao 1, gốc ở góc trái dưới, trục y hướng lên. */
 const PATHS: Record<string, string> = {
   0: 'E .32 .5 .3 .5',
@@ -171,7 +173,7 @@ export class Glyph {
       const py = y - (segments[i + 1] as number);
       const dx = segments[i + 2] as number;
       const dy = segments[i + 3] as number;
-      const f = Math.min(Math.max((px * dx + py * dy) / (dx * dx + dy * dy || 1), 0), 1);
+      const f = clamp01((px * dx + py * dy) / (dx * dx + dy * dy || 1));
       const ex = px - dx * f;
       const ey = py - dy * f;
       if (ex * ex + ey * ey <= reach * reach) return true;
@@ -181,7 +183,7 @@ export class Glyph {
 
   /** Điểm trên nét theo tiến độ 0..1, chia đều theo độ dài. */
   at(u: number): GlyphPoint {
-    const target = Math.min(Math.max(u, 0), 1) * this.length;
+    const target = clamp01(u) * this.length;
     const found = this.strokes.findIndex(({ lengths }) => target <= (lengths.at(-1) as number));
     const { points, lengths } = this.strokes.at(found) as Stroke;
     let low = 0;
@@ -195,7 +197,7 @@ export class Glyph {
     const [bx, by] = points[high] as Point;
     const from = lengths[low] as number;
     const span = (lengths[high] as number) - from || 1;
-    const f = Math.min(Math.max((target - from) / span, 0), 1);
+    const f = clamp01((target - from) / span);
     const size = Math.hypot(bx - ax, by - ay) || 1;
     return {
       x: ax + (bx - ax) * f,

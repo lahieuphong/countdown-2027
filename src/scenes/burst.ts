@@ -43,7 +43,8 @@ Dot particle(float t) {
   vec3 color = mix(mix(vec3(1.25, 1.08, .78), gold, k), white, aFlower.z * k);
   float edge = mix(aStar.z, aFlower.w, k);
   float hot = mix(smoothstep(0., .8, u), 1. + 2.5 * exp(-u * 5.), uHeat);
-  return Dot(uCenter + vec3(at, (r.z - .5) * .04) * uScale, uScale * mix(.006, .0115, r.w) * mix(1., .8, k), vec4(color * hot * fade * shimmer * mix(.8, 1.9, edge), 0.));
+  vec3 p = uCenter + vec3(at, (r.z - .5) * .04) * uScale;
+  return Dot(p, uScale * mix(.006, .0115, r.w) * mix(1., .8, k), vec4(color * hot * fade * shimmer * mix(.8, 1.9, edge), 0.));
 }
 `;
 
@@ -61,7 +62,8 @@ Dot particle(float t) {
   float flicker = .35 + .8 * step(.45, fract(r.z * 23. + t * (1.6 + 3. * r.x)));
   float fade = smoothstep(0., .05, u) * (1. - smoothstep(2.4 + r.z, 3.8 + r.z, u)) * 1.5;
   vec3 color = mix(vec3(1.2, .84, .4), vec3(1.05, 1.02, 1.), step(.42, r.z));
-  return Dot(uCenter + at * uScale, uScale * mix(.004, .0105, r.w * r.x), vec4(color * flicker * fade * mix(.7 * smoothstep(0., .8, u), .7 + 2. * exp(-u * 3.), uHeat), 0.));
+  float hot = mix(.7 * smoothstep(0., .8, u), .7 + 2. * exp(-u * 3.), uHeat);
+  return Dot(uCenter + at * uScale, uScale * mix(.004, .0105, r.w * r.x), vec4(color * flicker * fade * hot, 0.));
 }
 `;
 

@@ -113,7 +113,8 @@ Bird fly(float t) {
   vec3 ahead = normalize(vec3(.9 + aSeed.y * .3, .32 + .25 * cos(s * .8 + aSeed.z * 6.), -.35));
   vec3 p = uNest + (ahead * s * .19 + vec3(aSeed.y * .22, .05 * sin(s * 1.4 + aSeed.w * 6.), 0.)) * uSpan;
   float shown = smoothstep(0., .4, s) * (1. - smoothstep(5., 6.5, s));
-  return Bird(p, ahead, vec3(-ahead.y, ahead.x, .5), uSpan * mix(.012, .019, aSeed.w), sin(t * 9. + aSeed.z * 30.) * .9, vec4(.05, .045, .08, shown), vec4(.03, .028, .05, shown));
+  float size = uSpan * mix(.012, .019, aSeed.w), flap = sin(t * 9. + aSeed.z * 30.) * .9;
+  return Bird(p, ahead, vec3(-ahead.y, ahead.x, .5), size, flap, vec4(.05, .045, .08, shown), vec4(.03, .028, .05, shown));
 }
 `;
 

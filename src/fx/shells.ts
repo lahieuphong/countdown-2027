@@ -18,7 +18,8 @@ export interface StarVelocity {
 }
 
 const CENTER = { x: 0, y: 0, z: 0 };
-const star = (x: number, y: number, z: number, extra: Partial<StarVelocity> = {}): StarVelocity => ({ x, y, z, from: CENTER, delay: 0, life: 1, trail: 1, core: false, ...extra });
+const star = (x: number, y: number, z: number, extra: Partial<StarVelocity> = {}): StarVelocity =>
+  ({ x, y, z, from: CENTER, delay: 0, life: 1, trail: 1, core: false, ...extra });
 
 /** Hướng rải đều trên mặt cầu theo dãy Fibonacci, có xê dịch nhẹ. */
 function direction(i: number, count: number, random: Random): Vector3 {

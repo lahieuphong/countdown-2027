@@ -39,7 +39,8 @@ uniform vec2 uSpire;
 vec3 grade(vec3 color, vec2 uv, vec3 mask) {
   float l = luma(color), sky = (1. - mask.r) * (1. - smoothstep(.56, .62, uv.y));
   vec3 c = color * mix(vec3(.75, .78, 1.05), vec3(1.12, 1.04, 1.), smoothstep(.03, .3, l));
-  vec3 heaven = mix(vec3(.022, .02, .062), vec3(.0045, .0065, .022), 1. - smoothstep(-.35, .55, skyUv.y)) + starfield(skyUv, 1.5, .03) * .75 * (1. - smoothstep(.1, .45, skyUv.y));
+  vec3 heaven = mix(vec3(.022, .02, .062), vec3(.0045, .0065, .022), 1. - smoothstep(-.35, .55, skyUv.y));
+  heaven += starfield(skyUv, 1.5, .03) * .75 * (1. - smoothstep(.1, .45, skyUv.y));
   c = mix(c, heaven, sky);
   // Tháp sáng lên theo dòng hạt, ánh hồng loang quanh đỉnh.
   float tower = exp(-sq((uv.x - uSpire.x) / .022));
@@ -138,8 +139,20 @@ export const createTower: SceneFactory = (context) => {
   const uniforms = { ...rig, uTop: { value: plate.place(SPIRE.x, SPIRE.y, DISTANCE) }, uBase: { value: plate.place(SPIRE.x, FOOT, DISTANCE) } };
   const seeds = random.seeds(TRAIL);
   const stream = (front: 1 | -1, order: number): Sprites =>
-    new Sprites({ count: TRAIL, attributes: { aSeed: { size: 4, array: seeds } }, motion: HELIX + STREAM, uniforms: { ...uniforms, uFront: { value: front } }, order, reflected: true });
-  const attributes = digitAttributes('1', GRAINS, random, { halfWidth: 0.05, depth: 0.012, across: (r) => r.normal() * 0.3, outline: { lanes: [0.92], share: 0.5 } });
+    new Sprites({
+      count: TRAIL,
+      attributes: { aSeed: { size: 4, array: seeds } },
+      motion: HELIX + STREAM,
+      uniforms: { ...uniforms, uFront: { value: front } },
+      order,
+      reflected: true,
+    });
+  const attributes = digitAttributes('1', GRAINS, random, {
+    halfWidth: 0.05,
+    depth: 0.012,
+    across: (r) => r.normal() * 0.3,
+    outline: { lanes: [0.92], share: 0.5 },
+  });
   scene.add(
     stream(-1, 15),
     stream(1, 35),

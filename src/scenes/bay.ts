@@ -56,7 +56,13 @@ const SPARKS = 620;
 /** Hạ Long, nhịp đầu: buồm đỏ lúc chiều tà, hạt vàng bốc lên từ mặt vịnh. */
 export const createSails: SceneFactory = (context) => {
   const random = new Random(824);
-  const scene = new PhotoScene(context, { plate: 'ha-long-tim', path: sailPath, grade: SAIL, water: { ripple: 0.1, scale: 0.5, flow: [0.02, 0.01], reflect: 0.7 }, bloom: 1.1 });
+  const scene = new PhotoScene(context, {
+    plate: 'ha-long-tim',
+    path: sailPath,
+    grade: SAIL,
+    water: { ripple: 0.1, scale: 0.5, flow: [0.02, 0.01], reflect: 0.7 },
+    bloom: 1.1,
+  });
   const { plate } = scene;
   const distance = 90;
   return scene.add(
@@ -160,7 +166,13 @@ Dot particle(float t) {
 /** Số 8 • Hạ Long: hạt vàng chạy trên hai vành, máy lao xuyên vành dưới xuống mặt nước. */
 export const createRings: SceneFactory = (context) => {
   const random = new Random(808);
-  const scene = new PhotoScene(context, { plate: 'ha-long-cao', path: divePath, grade: BAY, water: { ripple: 0.05, scale: 0.05, flow: [0.02, 0.01], reflect: 0.55 }, bloom: 1.15 });
+  const scene = new PhotoScene(context, {
+    plate: 'ha-long-cao',
+    path: divePath,
+    grade: BAY,
+    water: { ripple: 0.05, scale: 0.05, flow: [0.02, 0.01], reflect: 0.55 },
+    bloom: 1.15,
+  });
   const uniforms = digitRig(scene, '8', DISTANCE);
   return scene.add(
     new Sprites({

@@ -1,22 +1,20 @@
 import {
-  BufferAttribute,
-  BufferGeometry,
-  CustomBlending,
-  GLSL3,
-  Mesh,
   NoBlending,
-  OneFactor,
-  OneMinusSrcAlphaFactor,
   PlaneGeometry,
-  RawShaderMaterial,
   Vector2,
   Vector3,
   Vector4,
+  type BufferAttribute,
+  type BufferGeometry,
   type IUniform,
+  type Mesh,
   type Object3D,
+  type RawShaderMaterial,
 } from 'three';
 import type { TextureSlot } from './assets';
+import { effectMesh } from './effectMesh';
 import type { FilmCamera, Lens, Pose } from './filmCamera';
+import { FULLSCREEN } from './fullscreen';
 import { COLOR, NOISE } from './glsl';
 import { shared } from './shared';
 
@@ -87,6 +85,16 @@ vec2 stretchSky(vec2 uv) {
 }
 `;
 
+const BACKDROP_VERTEX = /* glsl */ `
+precision highp float;
+in vec3 position;
+out vec2 vNdc;
+void main() {
+  vNdc = position.xy;
+  gl_Position = vec4(position.xy, 1., 1.);
+}
+`;
+
 const BACKDROP = /* glsl */ `
 in vec2 vNdc;
 vec2 waves(vec2 p, float t) {
@@ -116,7 +124,10 @@ void main() {
   vec2 spare = uv + uClone * vec2(uv.x < .5 ? 1. : -1., 1.);
   float wet = textureGrad(uMask, uv, gx, gy).b;
   // Chỗ vật thể che cũng là nước hay bờ như vùng ngay cạnh, để màu nền liền một mảng.
-  if (hidden > 0.) wet = mix(wet, cloned ? textureGrad(uMask, spare, gx, gy).b : smoothstep(.04, .3, textureLod(uMask, uv, 5.).b) * step(horizon, uv.y), hidden);
+  if (hidden > 0.) {
+    float shore = smoothstep(.04, .3, textureLod(uMask, uv, 5.).b) * step(horizon, uv.y);
+    wet = mix(wet, cloned ? textureGrad(uMask, spare, gx, gy).b : shore, hidden);
+  }
   float water = onFloor ? wet : 0.;
   vec2 n = vec2(0.);
   float near = max(uv.y - horizon, 0.);
@@ -171,6 +182,18 @@ vec3 fillBehind(vec2 uv) {
 }
 `;
 
+const CARD_VERTEX = /* glsl */ `
+precision highp float;
+in vec3 position;
+in vec2 uv;
+uniform mat4 viewMatrix, projectionMatrix;
+out vec2 vUv;
+void main() {
+  vUv = uv;
+  gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.);
+}
+`;
+
 const CARD = /* glsl */ `
 in vec2 vUv;
 uniform vec2 uChannel;
@@ -185,22 +208,17 @@ void main() {
 
 const IDENTITY = 'vec3 grade(vec3 color, vec2 uv, vec3 mask) { return color; }';
 
-const triangle = new BufferGeometry();
-triangle.setAttribute('position', new BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
-
 const BACKDROP_ORDER = 0;
 const CARD_ORDER = 20;
 
 /** Ảnh chụp dựng thành không gian: mặt nước, bức vách phía sau và các lớp cắt đứng. */
 export class Plate {
   readonly spec: PlateSpec;
-  readonly backdrop: Mesh;
-  readonly cards: Mesh[];
+  private readonly backdrop: Mesh<BufferGeometry, RawShaderMaterial>;
+  private readonly cards: readonly Mesh<PlaneGeometry, RawShaderMaterial>[];
   private readonly window = new Vector4();
   private readonly cam = new Vector4();
   private readonly viewAspect = { value: 1 };
-  private readonly materials: RawShaderMaterial[] = [];
-  private readonly geometries: BufferGeometry[] = [];
 
   constructor({ spec, photo, mask, grade = IDENTITY, uniforms = {}, water = STILL }: PlateOptions) {
     this.spec = spec;
@@ -223,47 +241,20 @@ export class Plate {
       // Vùng phủ lên chỗ vật thể đã cắt ra: mức mờ của mặt nạ và hai ngưỡng.
       uHide: { value: spec.wide || spec.clone.some(Boolean) ? new Vector3(3.6, 0.004, 0.07) : new Vector3(2.5, 0.02, 0.3) },
     };
-    this.backdrop = new Mesh(
-      triangle,
-      this.track(
-        new RawShaderMaterial({
-          glslVersion: GLSL3,
-          vertexShader:
-            'precision highp float; in vec3 position; out vec2 vNdc; void main() { vNdc = position.xy; gl_Position = vec4(position.xy, 1., 1.); }',
-          fragmentShader: `${COMMON}${FILL}${grade}${BACKDROP}`,
-          uniforms: common,
-          depthTest: false,
-          depthWrite: false,
-          blending: NoBlending,
-        }),
-      ),
-    );
-    this.backdrop.frustumCulled = false;
-    this.backdrop.renderOrder = BACKDROP_ORDER;
-
-    this.cards = spec.cards.map((card, index) => {
-      const mesh = new Mesh(
-        this.cardGeometry(card),
-        this.track(
-          new RawShaderMaterial({
-            glslVersion: GLSL3,
-            vertexShader:
-              'precision highp float; in vec3 position; in vec2 uv; out vec2 vUv; uniform mat4 viewMatrix, projectionMatrix; void main() { vUv = uv; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.); }',
-            fragmentShader: `${COMMON}${grade}${CARD}`,
-            uniforms: { ...common, uChannel: { value: new Vector2(card.channel === 0 ? 1 : 0, card.channel === 1 ? 1 : 0) } },
-            depthTest: false,
-            depthWrite: false,
-            transparent: true,
-            blending: CustomBlending,
-            blendSrc: OneFactor,
-            blendDst: OneMinusSrcAlphaFactor,
-          }),
-        ),
-      );
-      mesh.frustumCulled = false;
-      mesh.renderOrder = CARD_ORDER + index * 10;
-      return mesh;
+    this.backdrop = effectMesh(FULLSCREEN, BACKDROP_ORDER, {
+      uniforms: common,
+      vertexShader: BACKDROP_VERTEX,
+      fragmentShader: `${COMMON}${FILL}${grade}${BACKDROP}`,
+      transparent: false,
+      blending: NoBlending,
     });
+    this.cards = spec.cards.map((card, index) =>
+      effectMesh(this.cardGeometry(card), CARD_ORDER + index * 10, {
+        uniforms: { ...common, uChannel: { value: new Vector2(card.channel === 0 ? 1 : 0, card.channel === 1 ? 1 : 0) } },
+        vertexShader: CARD_VERTEX,
+        fragmentShader: `${COMMON}${grade}${CARD}`,
+      }),
+    );
   }
 
   addTo(root: Object3D): this {
@@ -288,15 +279,14 @@ export class Plate {
   }
 
   dispose(): void {
-    for (const item of [...this.materials, ...this.geometries]) item.dispose();
+    this.backdrop.material.dispose();
+    for (const { geometry, material } of this.cards) {
+      geometry.dispose();
+      material.dispose();
+    }
   }
 
-  private track<T extends RawShaderMaterial>(material: T): T {
-    this.materials.push(material);
-    return material;
-  }
-
-  private cardGeometry({ bounds: [left, top, right, bottom], distance }: CardSpec): BufferGeometry {
+  private cardGeometry({ bounds: [left, top, right, bottom], distance }: CardSpec): PlaneGeometry {
     const geometry = new PlaneGeometry(1, 1);
     const position = geometry.getAttribute('position') as BufferAttribute;
     const uv = geometry.getAttribute('uv') as BufferAttribute;
@@ -308,7 +298,6 @@ export class Plate {
       position.setXYZ(i, point.x, point.y, point.z);
       uv.setXY(i, u, v);
     }
-    this.geometries.push(geometry);
     return geometry;
   }
 }

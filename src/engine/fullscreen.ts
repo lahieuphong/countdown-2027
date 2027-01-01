@@ -11,8 +11,9 @@ import {
   type WebGLRenderTarget,
 } from 'three';
 
-const triangle = new BufferGeometry();
-triangle.setAttribute('position', new BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
+/** Một tam giác đủ lớn để phủ kín màn hình, không có đường chéo ở giữa như khi ghép hai tam giác. */
+export const FULLSCREEN = new BufferGeometry();
+FULLSCREEN.setAttribute('position', new BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
 
 const VERTEX = /* glsl */ `
 in vec3 position;
@@ -38,7 +39,7 @@ export class FullscreenPass<U extends Record<string, IUniform>> {
       depthWrite: false,
       blending: NoBlending,
     });
-    this.mesh = new Mesh(triangle, material);
+    this.mesh = new Mesh(FULLSCREEN, material);
     this.mesh.frustumCulled = false;
   }
 

@@ -17,7 +17,8 @@ const SHELLS: readonly ShellPlan[] = [
 const GRADE = /* glsl */ `
 vec3 grade(vec3 color, vec2 uv, vec3 mask) {
   float sky = (1. - smoothstep(.73, .745, uv.y)) * (1. - mask.r);
-  vec3 heaven = mix(vec3(.05, .042, .09), vec3(.008, .009, .026), 1. - smoothstep(.05, .72, skyUv.y)) + starfield(skyUv, 1.33, .05) * (1. - smoothstep(.1, .5, skyUv.y));
+  vec3 heaven = mix(vec3(.05, .042, .09), vec3(.008, .009, .026), 1. - smoothstep(.05, .72, skyUv.y));
+  heaven += starfield(skyUv, 1.33, .05) * (1. - smoothstep(.1, .5, skyUv.y));
   vec3 lamps = max(color - .02, 0.) * vec3(1.05, .98, 1.08);
   vec3 hill = lamps + mask.r * vec3(.01, .012, .026) * (1.6 - smoothstep(.6, .72, uv.y));
   vec3 c = mix(hill, heaven + lamps * .4, sky);
@@ -31,11 +32,24 @@ vec3 grade(vec3 color, vec2 uv, vec3 mask) {
 `;
 
 const path = new CameraPath(
-  { cx: [[101.5, 0.6], [107.5, 0.46]], cy: [[101.5, 0.52], [107.5, 0.46]], span: [[101.5, 0.68], [107.5, 0.74]], x: [[101.5, 8], [107.5, -8]], y: [[101.5, 0], [107.5, 2]] },
+  {
+    cx: [[101.5, 0.6], [107.5, 0.46]],
+    cy: [[101.5, 0.52], [107.5, 0.46]],
+    span: [[101.5, 0.68], [107.5, 0.74]],
+    x: [[101.5, 8], [107.5, -8]],
+    y: [[101.5, 0], [107.5, 2]],
+  },
   { cx: [[101.5, 0.62], [107.5, 0.5]], cy: [[101.5, 0.5], [107.5, 0.46]], span: [[101.5, 0.96], [107.5, 1]] },
   105,
 );
 
 /** Đà Lạt: đèn ven hồ trong sương, pháo tím bạc sau sườn đồi. */
 export const createValleyShow: SceneFactory = (context) =>
-  createFireworkScene(context, { plate: 'da-lat-dem', path, grade: GRADE, shells: SHELLS, water: { ripple: 0.05, scale: 0.2, flow: [0.01, 0], reflect: 0.8 }, seed: 102 });
+  createFireworkScene(context, {
+    plate: 'da-lat-dem',
+    path,
+    grade: GRADE,
+    shells: SHELLS,
+    water: { ripple: 0.05, scale: 0.2, flow: [0.01, 0], reflect: 0.8 },
+    seed: 102,
+  });

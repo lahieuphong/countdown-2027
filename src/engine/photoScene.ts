@@ -11,7 +11,8 @@ export interface Effect {
   readonly mesh: Object3D;
   /** Tư liệu hiệu ứng cần, được nạp cùng cảnh. */
   readonly slots?: readonly TextureSlot[];
-  update(camera: FilmCamera, density: number): void;
+  /** Chạy trước mỗi khung hình; `density` là phần hạt được vẽ theo mức chất lượng. */
+  update?(camera: FilmCamera, density: number): void;
   dispose(): void;
 }
 
@@ -88,7 +89,7 @@ export class PhotoScene implements FilmScene {
     }
     this.pose(t, view);
     this.onFrame?.(t, view);
-    for (const effect of this.effects) effect.update(this.camera, this.context.quality.density);
+    for (const effect of this.effects) effect.update?.(this.camera, this.context.quality.density);
   }
 
   dispose(): void {

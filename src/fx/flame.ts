@@ -36,8 +36,9 @@ Dot particle(float t) {
   float range = length(uReach);
   vec3 gust = vec3(vnoise(vec2(t * 2.2 + r.x * 9., r.y * 40.)), vnoise(vec2(t * 2.6 + r.z * 9., r.w * 40.)), vnoise(vec2(t * 2. + r.y * 9., r.x * 40.))) - .5;
   vec3 p = uMouth + uReach * (1. - pow(1. - k, 1.8)) * mix(.62, 1.08, r.z) + gust * range * mix(.02, .52, k) + vec3(0., k * k * range * .14, 0.);
-  float power = smoothstep(0., .05, k) * pow(1. - k, 1.25);
-  return Dot(p, range * mix(.02, .115, smoothstep(0., .7, k)) * mix(.7, 1.3, r.w), vec4(mix(vec3(1.5, .72, .2), vec3(1.05, .17, .03), smoothstep(.05, .6, k)) * power * .26, r.w));
+  float power = smoothstep(0., .05, k) * pow(1. - k, 1.25) * .26;
+  vec3 color = mix(vec3(1.5, .72, .2), vec3(1.05, .17, .03), smoothstep(.05, .6, k)) * power;
+  return Dot(p, range * mix(.02, .115, smoothstep(0., .7, k)) * mix(.7, 1.3, r.w), vec4(color, r.w));
 }
 `;
 

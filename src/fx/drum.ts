@@ -1,6 +1,19 @@
-import { CylinderGeometry, DoubleSide, Euler, GLSL3, Group, Matrix4, Mesh, PlaneGeometry, Quaternion, RawShaderMaterial, Vector3, Vector4 } from 'three';
+import {
+  CylinderGeometry,
+  DoubleSide,
+  Euler,
+  Group,
+  Matrix4,
+  PlaneGeometry,
+  Quaternion,
+  Vector3,
+  Vector4,
+  type BufferGeometry,
+  type Mesh,
+  type RawShaderMaterial,
+} from 'three';
 import type { AssetStore, TextureSlot } from '../engine/assets';
-import { PREMULTIPLIED } from '../engine/blending';
+import { effectMesh } from '../engine/effectMesh';
 import { COLOR, NOISE } from '../engine/glsl';
 import { mediaUrl } from '../engine/plateAssets';
 import { shared } from '../engine/shared';
@@ -17,6 +30,8 @@ export interface DrumPose {
 /** Nửa bề rộng tấm vẽ theo bán kính trống, chừa chỗ cho vân bậc thang lan ra ngoài vành. */
 const REACH = 3.4;
 const THICKNESS = 0.17;
+/** Trục vuông góc với mặt trống khi trống nhìn thẳng vào máy. */
+const FACING = new Vector3(0, 0, 1);
 
 const SURFACE = /* glsl */ `
 precision highp float;
@@ -34,8 +49,7 @@ vec3 shine(vec3 n, vec3 v, vec3 l, vec3 f0, float rough) {
   return f * (a2 / (3.1416 * d * d)) * g / (4. * nv);
 }
 vec3 bronze(vec3 at, vec3 n, float raised, vec3 patina) {
-  vec3 v = normalize(uCameraAt - at), l = uKeyAt - at;
-  l = normalize(l);
+  vec3 v = normalize(uCameraAt - at), l = normalize(uKeyAt - at);
   vec3 fill = normalize(vec3(-.35, .8, .5));
   float wear = .75 + .5 * luma(patina);
   vec3 low = patina * vec3(.26, .4, .33) * .55, high = mix(vec3(.3, .29, .24), patina * vec3(.8, .95, .85), .45);
@@ -46,6 +60,20 @@ vec3 bronze(vec3 at, vec3 n, float raised, vec3 patina) {
   vec3 r = reflect(-v, n);
   vec3 sky = mix(uSkyDown, uSkyUp, smoothstep(-.3, .9, r.y));
   return albedo * light * mix(.5, 1., raised) + shine(n, v, l, f0, rough) * uKey + shine(n, v, fill, f0, .55) * uFill * .6 + sky * f0 * mix(.12, .5, raised);
+}
+`;
+
+const FACE_VERTEX = /* glsl */ `
+precision highp float;
+in vec3 position;
+uniform mat4 modelMatrix, viewMatrix, projectionMatrix;
+out vec2 vLocal;
+out vec3 vWorld;
+void main() {
+  vLocal = position.xy;
+  vec4 p = modelMatrix * vec4(position, 1.);
+  vWorld = p.xyz;
+  gl_Position = projectionMatrix * viewMatrix * p;
 }
 `;
 
@@ -114,6 +142,22 @@ void main() {
 }
 `;
 
+const SIDE_VERTEX = /* glsl */ `
+precision highp float;
+in vec3 position, normal;
+in vec2 uv;
+uniform mat4 modelMatrix, viewMatrix, projectionMatrix;
+out vec3 vWorld, vNormal;
+out vec2 vUv;
+void main() {
+  vUv = uv;
+  vec4 p = modelMatrix * vec4(position, 1.);
+  vWorld = p.xyz;
+  vNormal = mat3(modelMatrix) * normal;
+  gl_Position = projectionMatrix * viewMatrix * p;
+}
+`;
+
 const SIDE = /* glsl */ `
 in vec3 vWorld;
 in vec3 vNormal;
@@ -155,7 +199,7 @@ export class Drum {
     /** Hoa văn sáng như nét vàng. */
     uLine: { value: 0 },
   };
-  private readonly parts: Mesh[];
+  private readonly parts: Mesh<BufferGeometry, RawShaderMaterial>[];
   private readonly side: Mesh | undefined;
   private readonly rotation = new Quaternion();
   private readonly spin = new Quaternion();
@@ -169,39 +213,16 @@ export class Drum {
     const patina = assets.slot({ candidates: [mediaUrl('trong-gi.webp')], color: true, fill: [70, 84, 76, 255] });
     this.slots = [field, patina];
     const uniforms = { ...this.uniforms, uField: field.uniform, uPatina: patina.uniform, uTime: shared.uTime };
-    const base = { glslVersion: GLSL3, uniforms, depthTest: false, depthWrite: false, ...PREMULTIPLIED } as const;
-    const face = new Mesh(
-      new PlaneGeometry(2 * REACH, 2 * REACH),
-      new RawShaderMaterial({
-        ...base,
-        side: DoubleSide,
-        vertexShader:
-          'precision highp float; in vec3 position; uniform mat4 modelMatrix, viewMatrix, projectionMatrix; out vec2 vLocal; out vec3 vWorld; void main() { vLocal = position.xy; vec4 p = modelMatrix * vec4(position, 1.); vWorld = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }',
-        fragmentShader: SURFACE + FACE,
-      }),
-    );
-    face.renderOrder = order + 1;
-    this.parts = [face];
+    const face = new PlaneGeometry(2 * REACH, 2 * REACH);
+    this.parts = [effectMesh(face, order + 1, { uniforms, side: DoubleSide, vertexShader: FACE_VERTEX, fragmentShader: SURFACE + FACE })];
     if (solid) {
       const wall = new CylinderGeometry(1, 0.985, THICKNESS, 160, 1, true).rotateX(Math.PI / 2).translate(0, 0, -THICKNESS / 2);
-      const side = new Mesh(
-        wall,
-        new RawShaderMaterial({
-          ...base,
-          vertexShader:
-            'precision highp float; in vec3 position, normal; in vec2 uv; uniform mat4 modelMatrix, viewMatrix, projectionMatrix; out vec3 vWorld, vNormal; out vec2 vUv; void main() { vUv = uv; vec4 p = modelMatrix * vec4(position, 1.); vWorld = p.xyz; vNormal = mat3(modelMatrix) * normal; gl_Position = projectionMatrix * viewMatrix * p; }',
-          fragmentShader: SURFACE + SIDE,
-        }),
-      );
-      side.renderOrder = order;
+      const side = effectMesh(wall, order, { uniforms, vertexShader: SIDE_VERTEX, fragmentShader: SURFACE + SIDE });
       this.parts.push(side);
       this.side = side;
     }
-    for (const part of this.parts) {
-      part.matrixAutoUpdate = false;
-      part.frustumCulled = false;
-      this.mesh.add(part);
-    }
+    for (const part of this.parts) part.matrixAutoUpdate = false;
+    this.mesh.add(...this.parts);
   }
 
   pose({ center, radius, pitch, yaw, spin }: DrumPose): void {
@@ -223,11 +244,9 @@ export class Drum {
   }
 
   dispose(): void {
-    for (const part of this.parts) {
-      part.geometry.dispose();
-      (part.material as RawShaderMaterial).dispose();
+    for (const { geometry, material } of this.parts) {
+      geometry.dispose();
+      material.dispose();
     }
   }
 }
-
-const FACING = new Vector3(0, 0, 1);

@@ -1,5 +1,5 @@
-import { GLSL3, type Matrix4, Mesh, PlaneGeometry, RawShaderMaterial, type IUniform } from 'three';
-import { PREMULTIPLIED } from './blending';
+import { PlaneGeometry, type IUniform, type Matrix4, type Mesh, type RawShaderMaterial } from 'three';
+import { effectMesh } from './effectMesh';
 import { COLOR, NOISE } from './glsl';
 import { shared } from './shared';
 
@@ -22,28 +22,17 @@ ${NOISE}${COLOR}
 export class Overlay {
   readonly mesh: Mesh<PlaneGeometry, RawShaderMaterial>;
 
-  constructor({ veil, uniforms = {}, order }: LayerOptions & { readonly veil: string }) {
-    this.mesh = new Mesh(
-      plane,
-      new RawShaderMaterial({
-        glslVersion: GLSL3,
-        uniforms: { ...uniforms, uTime: shared.uTime, uResolution: shared.uResolution },
-        vertexShader: 'precision highp float; in vec3 position; void main() { gl_Position = vec4(position.xy, 0., 1.); }',
-        fragmentShader: `${FRAGMENT_HEAD}${veil}
+  constructor({ veil, uniforms, order }: LayerOptions & { readonly veil: string }) {
+    this.mesh = effectMesh(plane, order, {
+      uniforms: { ...uniforms, uTime: shared.uTime, uResolution: shared.uResolution },
+      vertexShader: 'precision highp float; in vec3 position; void main() { gl_Position = vec4(position.xy, 0., 1.); }',
+      fragmentShader: `${FRAGMENT_HEAD}${veil}
 void main() {
   outColor = veil(vec2(gl_FragCoord.x, uResolution.y - gl_FragCoord.y) / uResolution, uTime);
   if (outColor.a <= 0. && outColor.r + outColor.g + outColor.b <= 0.) discard;
 }`,
-        depthTest: false,
-        depthWrite: false,
-        ...PREMULTIPLIED,
-      }),
-    );
-    this.mesh.frustumCulled = false;
-    this.mesh.renderOrder = order;
+    });
   }
-
-  update(): void {}
 
   dispose(): void {
     this.mesh.material.dispose();
@@ -54,13 +43,10 @@ void main() {
 export class Decal {
   readonly mesh: Mesh<PlaneGeometry, RawShaderMaterial>;
 
-  constructor({ decal, uniforms = {}, order }: LayerOptions & { readonly decal: string }) {
-    this.mesh = new Mesh(
-      plane,
-      new RawShaderMaterial({
-        glslVersion: GLSL3,
-        uniforms: { ...uniforms, uTime: shared.uTime, uResolution: shared.uResolution },
-        vertexShader: /* glsl */ `
+  constructor({ decal, uniforms, order }: LayerOptions & { readonly decal: string }) {
+    this.mesh = effectMesh(plane, order, {
+      uniforms: { ...uniforms, uTime: shared.uTime, uResolution: shared.uResolution },
+      vertexShader: /* glsl */ `
 precision highp float;
 in vec3 position;
 uniform mat4 modelMatrix, viewMatrix, projectionMatrix;
@@ -69,27 +55,19 @@ void main() {
   vLocal = position.xy;
   gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.);
 }`,
-        fragmentShader: `${FRAGMENT_HEAD}in vec2 vLocal;\n${decal}
+      fragmentShader: `${FRAGMENT_HEAD}in vec2 vLocal;\n${decal}
 void main() {
   outColor = decal(vLocal, uTime);
   if (outColor.a <= 0. && outColor.r + outColor.g + outColor.b <= 0.) discard;
 }`,
-        depthTest: false,
-        depthWrite: false,
-        ...PREMULTIPLIED,
-      }),
-    );
+    });
     this.mesh.matrixAutoUpdate = false;
-    this.mesh.frustumCulled = false;
-    this.mesh.renderOrder = order;
   }
 
   place(matrix: Matrix4): void {
     this.mesh.matrix.copy(matrix);
     this.mesh.matrixWorld.copy(matrix);
   }
-
-  update(): void {}
 
   dispose(): void {
     this.mesh.material.dispose();

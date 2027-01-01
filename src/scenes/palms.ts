@@ -92,7 +92,8 @@ const ROAMER = /* glsl */ `
 Dot particle(float t) {
   vec4 r = aSeed;
   vec3 p = roam(r, t * 1.1 + 7.);
-  return Dot(p, mix(.02, .055, r.w) * (-p.z / 30.), vec4(mix(vec3(.62, 1.35, .9), vec3(1.2, 1.4, .8), r.x) * (.08 + blink(r.wzyx, t)) * smoothstep(54.6, 55.6, t), 0.));
+  vec3 color = mix(vec3(.62, 1.35, .9), vec3(1.2, 1.4, .8), r.x) * (.08 + blink(r.wzyx, t)) * smoothstep(54.6, 55.6, t);
+  return Dot(p, mix(.02, .055, r.w) * (-p.z / 30.), vec4(color, 0.));
 }
 `;
 
@@ -127,7 +128,15 @@ export const createPalms: SceneFactory = (context) => {
       order: 40,
       reflected: true,
     }),
-    new Sprites({ count: ROAMING, attributes: seeded(random, ROAMING, 'aSeed'), motion: MOTION + HABIT + ROAMER, shade: GLOW, uniforms, order: 42, reflected: true }),
+    new Sprites({
+      count: ROAMING,
+      attributes: seeded(random, ROAMING, 'aSeed'),
+      motion: MOTION + HABIT + ROAMER,
+      shade: GLOW,
+      uniforms,
+      order: 42,
+      reflected: true,
+    }),
   );
   scene.onFrame = (t) => {
     glow.value = ramp(57.6, 59.6, t) * (1 - ramp(61.8, 63, t));

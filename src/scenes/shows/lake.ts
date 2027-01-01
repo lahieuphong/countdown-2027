@@ -19,18 +19,36 @@ const SHELLS: readonly ShellPlan[] = [
 const GRADE = /* glsl */ `
 vec3 grade(vec3 color, vec2 uv, vec3 mask) {
   float sky = (1. - smoothstep(.4, .47, uv.y)) * (1. - mask.r) * (1. - mask.g);
-  vec3 heaven = mix(vec3(.036, .032, .052), vec3(.007, .008, .022), 1. - smoothstep(-.6, .4, skyUv.y)) + starfield(skyUv, 1.78, .03) * (1. - smoothstep(-.4, 0., skyUv.y));
+  vec3 heaven = mix(vec3(.036, .032, .052), vec3(.007, .008, .022), 1. - smoothstep(-.6, .4, skyUv.y));
+  heaven += starfield(skyUv, 1.78, .03) * (1. - smoothstep(-.4, 0., skyUv.y));
   vec3 c = mix(color * vec3(1., .94, .9), heaven, sky);
   return c + (color * .55 + .008) * uFlash * mix(.26, .05, sky);
 }
 `;
 
 const path = new CameraPath(
-  { cx: [[111.5, 0.6], [114, 0.68], [118, 0.7]], cy: [[111.5, 0.42], [113.4, 0.2], [115.5, -0.02], [118, -0.62]], span: [[111.5, 0.62], [115.5, 0.92], [118, 0.96]], x: [[111.5, -2.2], [118, 2.2]], y: [[111.5, -0.5], [118, 1.2]] },
-  { cx: [[111.5, 0.8], [118, 0.76]], cy: [[111.5, 0.3], [115.5, -0.02], [118, -0.5]], span: [[111.5, 1.05], [115.5, 1.3], [118, 1.3]] },
+  {
+    cx: [[111.5, 0.6], [114, 0.68], [118, 0.7]],
+    cy: [[111.5, 0.42], [113.4, 0.2], [115.5, -0.02], [118, -0.62]],
+    span: [[111.5, 0.62], [115.5, 0.92], [118, 0.96]],
+    x: [[111.5, -2.2], [118, 2.2]],
+    y: [[111.5, -0.5], [118, 1.2]],
+  },
+  {
+    cx: [[111.5, 0.8], [118, 0.76]],
+    cy: [[111.5, 0.3], [115.5, -0.02], [118, -0.5]],
+    span: [[111.5, 1.05], [115.5, 1.3], [118, 1.3]],
+  },
   115.5,
 );
 
 /** Hà Nội: Tháp Rùa bên hồ, chùm pháo lớn nâng máy nhìn lên trời. */
 export const createLakeShow: SceneFactory = (context) =>
-  createFireworkScene(context, { plate: 'ho-guom-dem', path, grade: GRADE, shells: SHELLS, water: { ripple: 0.06, scale: 0.4, flow: [0.01, 0], reflect: 0.85 }, seed: 112 });
+  createFireworkScene(context, {
+    plate: 'ho-guom-dem',
+    path,
+    grade: GRADE,
+    shells: SHELLS,
+    water: { ripple: 0.06, scale: 0.4, flow: [0.01, 0], reflect: 0.85 },
+    seed: 112,
+  });

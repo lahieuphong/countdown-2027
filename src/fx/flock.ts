@@ -1,6 +1,6 @@
-import { DoubleSide, GLSL3, Mesh, PlaneGeometry, RawShaderMaterial, type InstancedBufferGeometry, type IUniform } from 'three';
+import { DoubleSide, PlaneGeometry, type InstancedBufferGeometry, type IUniform, type Mesh, type RawShaderMaterial } from 'three';
 import type { AssetStore, TextureSlot } from '../engine/assets';
-import { PREMULTIPLIED } from '../engine/blending';
+import { effectMesh } from '../engine/effectMesh';
 import { NOISE, PAIRED } from '../engine/glsl';
 import { declare, instanced, type Attributes } from '../engine/instances';
 import { mediaUrl } from '../engine/plateAssets';
@@ -21,17 +21,14 @@ export class Flock {
   readonly mesh: Mesh<InstancedBufferGeometry, RawShaderMaterial>;
   readonly slots: readonly TextureSlot[];
 
-  constructor({ assets, seeds, motion, uniforms = {}, order }: FlockOptions) {
+  constructor({ assets, seeds, motion, uniforms, order }: FlockOptions) {
     const bird = assets.slot({ candidates: [mediaUrl('chim-lac.webp')], color: false, fill: [0, 0, 0, 255] });
     this.slots = [bird];
     const attributes: Attributes = { aSeed: { size: 4, array: seeds } };
-    this.mesh = new Mesh(
-      instanced(new PlaneGeometry(2, 1, 8, 6), seeds.length / 4, attributes),
-      new RawShaderMaterial({
-        glslVersion: GLSL3,
-        side: DoubleSide,
-        uniforms: { ...uniforms, uTime: shared.uTime, uBird: bird.uniform },
-        vertexShader: /* glsl */ `
+    this.mesh = effectMesh(instanced(new PlaneGeometry(2, 1, 8, 6), seeds.length / 4, attributes), order, {
+      side: DoubleSide,
+      uniforms: { ...uniforms, uTime: shared.uTime, uBird: bird.uniform },
+      vertexShader: /* glsl */ `
 precision highp float;
 in vec3 position;
 ${declare(attributes)}
@@ -55,7 +52,7 @@ void main() {
          + wing * position.y * cos(fold) * bird.size + up * reach * sin(fold) * bird.size;
   gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
 }`,
-        fragmentShader: /* glsl */ `
+      fragmentShader: /* glsl */ `
 precision highp float;
 in vec2 vUv;
 flat in vec4 vLine, vBody;
@@ -69,16 +66,8 @@ void main() {
   vec4 body = vec4(vBody.rgb, 1.) * vBody.a, line = vec4(vLine.rgb, 1.) * vLine.a;
   outColor = mix(body, line, ink) * alpha;
 }`,
-        depthTest: false,
-        depthWrite: false,
-        ...PREMULTIPLIED,
-      }),
-    );
-    this.mesh.frustumCulled = false;
-    this.mesh.renderOrder = order;
+    });
   }
-
-  update(): void {}
 
   dispose(): void {
     this.mesh.geometry.dispose();

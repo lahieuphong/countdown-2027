@@ -1,5 +1,6 @@
-import { DoubleSide, GLSL3, Mesh, NoBlending, PlaneGeometry, RawShaderMaterial, Vector3, type InstancedBufferGeometry, type IUniform } from 'three';
+import { DoubleSide, PlaneGeometry, Vector3, type InstancedBufferGeometry, type IUniform, type Mesh, type RawShaderMaterial } from 'three';
 import type { AssetStore, TextureSlot } from '../engine/assets';
+import { effectMesh, SOLID } from '../engine/effectMesh';
 import type { FilmCamera } from '../engine/filmCamera';
 import { NOISE } from '../engine/glsl';
 import { declare, instanced, type Attributes } from '../engine/instances';
@@ -30,16 +31,15 @@ export class Petals {
   private readonly focal = { value: 1 };
 
   constructor(options: PetalOptions) {
-    const { assets, count, attributes, flight, uniforms = {}, order, light = [0.4, 0.8, 0.45], sun = [1.25, 1.12, 0.98], sky = [0.5, 0.5, 0.58], focus } = options;
+    const { assets, count, attributes, flight, uniforms, order, focus } = options;
+    const { light = [0.4, 0.8, 0.45], sun = [1.25, 1.12, 0.98], sky = [0.5, 0.5, 0.58] } = options;
     this.count = count;
     const atlas = assets.slot({ candidates: [mediaUrl('canh-dao.webp')], color: true, fill: [0, 0, 0, 255] });
     this.slots = [atlas];
-    const material = new RawShaderMaterial({
-      glslVersion: GLSL3,
+    this.mesh = effectMesh(instanced(new PlaneGeometry(1, 1, 3, 4), count, attributes), order, {
+      ...SOLID,
       side: DoubleSide,
-      // Cờ trong suốt chỉ để vẽ đúng thứ tự lớp; mép cánh do alpha-to-coverage xử lý.
-      transparent: true,
-      blending: NoBlending,
+      // Mép cánh mềm nhờ số mẫu khử răng cưa được phủ, không cần trộn màu.
       alphaToCoverage: true,
       uniforms: {
         ...uniforms,
@@ -123,9 +123,6 @@ void main() {
   outColor = vec4(lit, smoothstep(.3, .62, alpha));
 }`,
     });
-    this.mesh = new Mesh(instanced(new PlaneGeometry(1, 1, 3, 4), count, attributes), material);
-    this.mesh.frustumCulled = false;
-    this.mesh.renderOrder = order;
   }
 
   update(camera: FilmCamera, density: number): void {

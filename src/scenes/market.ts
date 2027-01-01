@@ -55,7 +55,8 @@ vec3 grade(vec3 color, vec2 uv, vec3 mask) {
   float l = luma(color), boat = max(mask.r, mask.g);
   float sky = smoothstep(.12, .34, l) * (1. - smoothstep(.3, .345, uv.y)) * (1. - boat);
   sky = max(sky, (1. - smoothstep(.2, .24, uv.y)) * (1. - boat));
-  vec3 heaven = nightSky(color, (.3 - skyUv.y) / .5, vec3(.012, .02, .056), vec3(.055, .075, .15), .85) + starfield(skyUv, 1.333, .02) * (1. - smoothstep(-.05, .16, skyUv.y));
+  vec3 heaven = nightSky(color, (.3 - skyUv.y) / .5, vec3(.012, .02, .056), vec3(.055, .075, .15), .85);
+  heaven += starfield(skyUv, 1.333, .02) * (1. - smoothstep(-.05, .16, skyUv.y));
   vec3 water = vec3(.017, .036, .088) * (.16 + 3.2 * l * l + .7 * l) * mix(1.25, .8, smoothstep(.35, .9, uv.y));
   vec3 land = nightLand(color, vec3(.085, .115, .2));
   vec3 c = mix(mix(land, water, mask.b), heaven, sky);
@@ -72,8 +73,8 @@ vec3 grade(vec3 color, vec2 uv, vec3 mask) {
 
 const LAMP = /* glsl */ `
 Dot particle(float t) {
-  float sway = sin(t * 1.3 + aLamp.w * 40.);
-  return Dot(aLamp.xyz + vec3(.03, .05, 0.) * sway, aPower * .34 * (-aLamp.z / 24.) * .62, vec4(vec3(1.9, 1.25, .62) * (.9 + .1 * sin(t * 9. + aLamp.w * 70.)), 0.));
+  float sway = sin(t * 1.3 + aLamp.w * 40.), flicker = .9 + .1 * sin(t * 9. + aLamp.w * 70.);
+  return Dot(aLamp.xyz + vec3(.03, .05, 0.) * sway, aPower * .34 * (-aLamp.z / 24.) * .62, vec4(vec3(1.9, 1.25, .62) * flicker, 0.));
 }
 `;
 

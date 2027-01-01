@@ -50,7 +50,7 @@ export class Player {
   private readonly frame = (nowMs: number): void => {
     // Đặt lịch trước khi vẽ để một khung hình lỗi không làm đứng cả phim.
     requestAnimationFrame(this.frame);
-    const t = this.now();
+    const t = this.advance();
     const { covered } = this;
     this.awake.keep(this.watching);
     const ready = this.show.prepare(t);
@@ -74,8 +74,9 @@ export class Player {
     return this.replay.running || (this.mode === 'live' && this.livePhase !== 'finished');
   }
 
-  private now(): number {
-    if (this.mode === 'live') this.syncLivePhase();
+  /** Theo kịp đồng hồ: đổi pha khi tới giờ chiếu, dừng khi hết phim. Trả về giây phim cần vẽ. */
+  private advance(): number {
+    this.syncLivePhase();
     if (this.covered) return COVER_SEC;
     if (!this.previewing) return clampShowTime(this.live.now());
     if (this.replay.running && this.replay.finished) {

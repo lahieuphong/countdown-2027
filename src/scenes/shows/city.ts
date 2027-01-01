@@ -60,8 +60,9 @@ Bird fly(float t) {
   vec3 way = normalize(uTo - uFrom);
   vec3 p = mix(uFrom, uTo, s) + vec3(0., (lane * 3.2 + .7 * sin(s * 3.1416)) * uScale, 0.) + way * (aSeed.z - .5) * uScale * 6.;
   float shown = smoothstep(0., .08, s) * (1. - smoothstep(.9, 1., s));
-  vec3 ahead = normalize(way + vec3(0., .34 * cos(s * 3.1416), 0.));
-  return Bird(p, ahead, vec3(-ahead.y, ahead.x, .25), uScale * mix(.55, 1.05, aSeed.w), sin(t * 7. + aSeed.z * 30.) * .85, vec4(vec3(1.7, 1.25, .62), shown), vec4(.62, .34, .1, shown * .85));
+  vec3 ahead = normalize(way + vec3(0., .34 * cos(s * 3.1416), 0.)), wing = vec3(-ahead.y, ahead.x, .25);
+  float size = uScale * mix(.55, 1.05, aSeed.w), flap = sin(t * 7. + aSeed.z * 30.) * .85;
+  return Bird(p, ahead, wing, size, flap, vec4(1.7, 1.25, .62, shown), vec4(.62, .34, .1, shown * .85));
 }
 `;
 

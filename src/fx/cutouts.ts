@@ -1,12 +1,12 @@
-import { DoubleSide, GLSL3, Mesh, PlaneGeometry, RawShaderMaterial, Vector3, type InstancedBufferGeometry, type IUniform } from 'three';
+import { DoubleSide, PlaneGeometry, Vector3, type InstancedBufferGeometry, type IUniform, type Mesh, type RawShaderMaterial } from 'three';
 import data from '../data/cutouts.json';
 import type { AssetStore, TextureSlot } from '../engine/assets';
-import { PREMULTIPLIED } from '../engine/blending';
+import { effectMesh } from '../engine/effectMesh';
 import type { FilmCamera } from '../engine/filmCamera';
 import { COLOR, NOISE, PAIRED } from '../engine/glsl';
 import { declare, instanced, type Attributes } from '../engine/instances';
 import { mediaUrl } from '../engine/plateAssets';
-import { REFLECTED_LAYER, shared } from '../engine/shared';
+import { shared } from '../engine/shared';
 
 export type CutoutId = keyof typeof data;
 
@@ -38,18 +38,16 @@ export class Cutouts {
   readonly slots: readonly TextureSlot[];
   private readonly count: number;
 
-  constructor({ assets, id, count, attributes = {}, motion, paint = PAINT, uniforms = {}, order, reflected = false }: CutoutOptions) {
+  constructor({ assets, id, count, attributes = {}, motion, paint = PAINT, uniforms, order, reflected }: CutoutOptions) {
     const { src, columns, rows, aspect } = data[id];
     this.count = count;
     const sheet = assets.slot({ candidates: [mediaUrl(src)], color: true, fill: [0, 0, 0, 255] });
     this.slots = [sheet];
-    this.mesh = new Mesh(
-      instanced(new PlaneGeometry(2, 2, 6, 6), count, attributes),
-      new RawShaderMaterial({
-        glslVersion: GLSL3,
-        side: DoubleSide,
-        uniforms: { ...uniforms, uTime: shared.uTime, uMirror: shared.uMirror, uSheet: sheet.uniform, uGrid: { value: new Vector3(columns, rows, aspect) } },
-        vertexShader: /* glsl */ `
+    const grid = { value: new Vector3(columns, rows, aspect) };
+    const parameters = {
+      side: DoubleSide,
+      uniforms: { ...uniforms, uTime: shared.uTime, uMirror: shared.uMirror, uSheet: sheet.uniform, uGrid: grid },
+      vertexShader: /* glsl */ `
 precision highp float;
 in vec3 position;
 ${declare(attributes)}
@@ -74,7 +72,7 @@ void main() {
   p.y *= uMirror;
   gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
 }`,
-        fragmentShader: /* glsl */ `
+      fragmentShader: /* glsl */ `
 precision highp float;
 in vec2 vSheet, vUv;
 flat in vec4 vTint;
@@ -89,14 +87,8 @@ void main() {
   if (alpha < .01) discard;
   outColor = paint(leftHalf(uSheet, vSheet).rgb, alpha, vUv, vTint);
 }`,
-        depthTest: false,
-        depthWrite: false,
-        ...PREMULTIPLIED,
-      }),
-    );
-    this.mesh.frustumCulled = false;
-    this.mesh.renderOrder = order;
-    if (reflected) this.mesh.layers.enable(REFLECTED_LAYER);
+    };
+    this.mesh = effectMesh(instanced(new PlaneGeometry(2, 2, 6, 6), count, attributes), order, parameters, reflected);
   }
 
   update(_camera: FilmCamera, density: number): void {

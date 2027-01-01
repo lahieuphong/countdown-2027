@@ -64,7 +64,12 @@ const GLINTS = 520;
 /** Đà Nẵng, nhịp đầu: máy lướt theo thân cầu Rồng về phía đầu rồng. */
 export const createBridge: SceneFactory = (context) => {
   const random = new Random(640);
-  const scene = new PhotoScene(context, { plate: 'da-nang-chieu', path: bridgePath, grade: WAVE + BRIDGE, water: { ripple: 0.08, scale: 0.05, flow: [0.02, 0], reflect: 0 } });
+  const scene = new PhotoScene(context, {
+    plate: 'da-nang-chieu',
+    path: bridgePath,
+    grade: WAVE + BRIDGE,
+    water: { ripple: 0.08, scale: 0.05, flow: [0.02, 0], reflect: 0 },
+  });
   const { plate } = scene;
   const distance = 420;
   const from = new Float32Array(GLINTS * 3);
@@ -139,7 +144,8 @@ Dot particle(float t) {
   float settled = smoothstep(goal - .1, goal, s), at = min(s, goal);
   vec3 swirl = breeze(r, t * 3.4) * uScale;
   float spread = s < 1. ? mix(.02, .2, s) : .16;
-  vec3 p = flame(at) + mix(swirl * spread + vec3(across, aPoint.z) * uScale * .5, vec3(across, aPoint.z) * uScale + breeze(q, t * 1.3) * uScale * .014, settled);
+  vec3 offset = vec3(across, aPoint.z) * uScale;
+  vec3 p = flame(at) + mix(swirl * spread + offset * .5, offset + breeze(q, t * 1.3) * uScale * .014, settled);
   // Thời điểm hạt tới chỗ: lửa vừa đến thì trắng vàng, sau đó nguội dần về hồng.
   float age = max(t - (OPEN + REACH + (aPoint.w + r.x * .3) * WRITE), 0.);
   float heat = exp(-age * 1.15);
@@ -209,13 +215,14 @@ uniform float uFire;
 uniform vec2 uGlow;
 vec3 grade(vec3 color, vec2 uv, vec3 mask) {
   // Phần nền quanh đầu rồng rất tối, gom về một màu đêm để không lộ mép ảnh đã nới.
-  vec3 c = color * smoothstep(.43, .53, uv.x) * smoothstep(.001, .022, luma(color)) * mix(vec3(.82, .82, .95), vec3(1.12, .98, .8), smoothstep(.02, .2, luma(color)));
+  float l = luma(color);
+  vec3 c = color * smoothstep(.43, .53, uv.x) * smoothstep(.001, .022, l) * mix(vec3(.82, .82, .95), vec3(1.12, .98, .8), smoothstep(.02, .2, l));
   vec2 d = (uv - vec2(${MOUTH.join(', ')})) * vec2(1.786, 1.);
   // Lửa hắt lên hàm và bờm rồng, yếu dần theo khoảng cách.
   c += color * vec3(1.9, .85, .3) * uFire * exp(-dot(d, d) * 7.) * 2.2;
   vec2 g = (uv - uGlow) * vec2(1.786, 1.);
   c += vec3(.05, .017, .012) * uFire * exp(-dot(g, g) * 5.);
-  float sky = 1. - smoothstep(.004, .03, luma(color));
+  float sky = 1. - smoothstep(.004, .03, l);
   return c + (vec3(.0045, .0065, .016) + starfield(uv * .9, 1.786, .022) * .6 * (1. - smoothstep(.1, .5, uv.y)) * (1. - smoothstep(.4, .62, uv.x))) * sky;
 }
 `;

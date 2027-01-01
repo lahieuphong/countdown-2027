@@ -1,19 +1,18 @@
 import {
   DoubleSide,
-  GLSL3,
   InstancedInterleavedBuffer,
   InterleavedBufferAttribute,
-  Mesh,
   PlaneGeometry,
-  RawShaderMaterial,
   Vector3,
   type InstancedBufferGeometry,
+  type Mesh,
+  type RawShaderMaterial,
 } from 'three';
-import { PREMULTIPLIED } from '../engine/blending';
+import { effectMesh } from '../engine/effectMesh';
 import type { FilmCamera } from '../engine/filmCamera';
 import { instanced } from '../engine/instances';
 import { Random } from '../engine/random';
-import { REFLECTED_LAYER, shared } from '../engine/shared';
+import { shared } from '../engine/shared';
 import { shellVelocities, type ShellKind } from './shells';
 
 type Rgb = readonly [number, number, number];
@@ -45,6 +44,8 @@ export interface Shell {
   readonly bright?: number;
 }
 
+export const SHELL_DEFAULTS = { life: 2.3, trail: 0.32, twinkle: 0, riseSec: 1.25, size: 0.0055, drag: 2.1, gravity: 0.24, bright: 1 } as const;
+
 /** Vùng trời dành cho pháo: `eye` là độ cao chân trời, `scale` là mức thu cả màn pháo về phía đó. */
 export interface Sky {
   readonly eye: number;
@@ -60,87 +61,63 @@ uniform Sky uSky;
 vec3 lowered(vec3 p) { return vec3(p.x, uSky.eye + (p.y - uSky.eye) * uSky.scale, p.z); }
 `;
 
-const SEGMENTS = 7;
-export const SHELL_DEFAULTS = { life: 2.3, trail: 0.32, twinkle: 0, riseSec: 1.25, size: 0.0055, drag: 2.1, gravity: 0.24, bright: 1 } as const;
+interface FireworksOptions {
+  readonly order: number;
+  /** Có bóng trên mặt nước. */
+  readonly reflected?: boolean;
+  readonly seed?: number;
+  readonly sky?: Sky;
+}
 
+const SEGMENTS = 7;
 /** Dải mỏng dọc theo đuôi sao pháo: x là vị trí dọc đuôi 0..1, y là mép trái hay phải. */
 const ribbon = new PlaneGeometry(1, 2, SEGMENTS, 1).translate(0.5, 0, 0);
 
-/** Thứ tự các nhóm bốn số của một sao pháo, xếp liền nhau trong cùng một bảng. */
+/**
+ * Bảng số của các sao pháo, mỗi sao một hàng, mỗi cột bốn số: điểm sinh và giây sinh; vận tốc và tuổi
+ * thọ; màu đầu và độ nhấp nháy; màu cuối và độ dài đuôi; bề dày, lực cản, gia tốc rơi và số riêng của
+ * sao, trong đó −1 là đường phóng.
+ */
 const FIELDS = ['aOrigin', 'aVelocity', 'aColor', 'aFade', 'aBody'] as const;
 
-const MOTION = /* glsl */ `
-// Nghiệm đóng của chuyển động có lực cản tuyến tính và trọng lực.
-vec3 travel(vec3 v, float k, float g, float s) {
-  float e = (1. - exp(-k * s)) / k;
-  return v * e - vec3(0., g * (s - e) / k, 0.);
+/** Màu lõi trắng ấm của các loại pháo có lõi. */
+const CORE: Rgb = [1.1, 1.02, 0.86];
+
+/** Các sao tỏa ra khi quả pháo nổ. */
+function starRows(shell: Shell, random: Random): number[][] {
+  const { at, radius, color, fade = color, burstSec, kind, stars } = shell;
+  const { life, trail, twinkle, size, drag, gravity, bright } = { ...SHELL_DEFAULTS, ...shell };
+  const speed = (radius * drag) / (1 - Math.exp(-drag * life));
+  return shellVelocities(kind, stars, random).map((star) => {
+    const lifetime = life * star.life * random.range(0.82, 1.08);
+    const [first, last] = star.core ? [CORE, CORE] : [color, fade];
+    return [
+      ...[at.x + star.from.x * radius, at.y + star.from.y * radius, at.z + star.from.z * radius, burstSec + star.delay],
+      ...[star.x * speed, star.y * speed, star.z * speed, lifetime],
+      ...[...first.map((c) => c * bright), twinkle],
+      ...[...last.map((c) => c * bright), trail * star.trail],
+      ...[radius * size * random.range(0.75, 1.15), drag, gravity * radius, random.next()],
+    ];
+  });
 }
-`;
 
-/** Màn pháo hoa vẽ trong một lệnh: đường phóng, sao pháo có đuôi, tàn rơi và ánh hắt xuống cảnh. */
-export class Fireworks {
-  readonly mesh: Mesh<InstancedBufferGeometry, RawShaderMaterial>;
-  /** Ánh sáng tổng của các quả vừa nổ, dùng để hắt lên ảnh nền. */
-  readonly flash = { value: new Vector3() };
-  private readonly count: number;
-  private readonly focal = { value: 1 };
+/** Đường phóng: giải ngược vận tốc đầu để tới đúng điểm nổ đúng giây. */
+function launchRows({ at, from, radius, burstSec, riseSec = SHELL_DEFAULTS.riseSec }: Shell): number[][] {
+  if (!from) return [];
+  const drag = 0.9;
+  const gravity = radius * 0.9;
+  const reach = (1 - Math.exp(-drag * riseSec)) / drag;
+  const drop = (gravity * (riseSec - reach)) / drag;
+  return [0, 0.012, 0.024].map((delay) => [
+    ...[from.x, from.y, from.z, burstSec - riseSec + delay],
+    ...[(at.x - from.x) / reach, (at.y - from.y + drop) / reach, (at.z - from.z) / reach, riseSec],
+    ...[1.5, 1.05, 0.6, 0],
+    ...[1.1, 0.62, 0.28, 0.42],
+    ...[radius * 0.0065, drag, gravity, -1],
+  ]);
+}
 
-  constructor(
-    private readonly shells: readonly Shell[],
-    { order, reflected = false, seed = 7, sky = OPEN_SKY }: { readonly order: number; readonly reflected?: boolean; readonly seed?: number; readonly sky?: Sky },
-  ) {
-    const random = new Random(seed);
-    const rows: number[][] = [];
-    for (const shell of shells) {
-      const s = { ...SHELL_DEFAULTS, ...shell };
-      const fade = shell.fade ?? shell.color;
-      const gravity = s.gravity * shell.radius;
-      const speed = (shell.radius * s.drag) / (1 - Math.exp(-s.drag * s.life));
-      const { at } = shell;
-      for (const v of shellVelocities(shell.kind, shell.stars, random)) {
-        const life = s.life * v.life * random.range(0.82, 1.08);
-        const tint = v.core ? ([1.1, 1.02, 0.86] as const) : shell.color;
-        rows.push([
-          ...[at.x + v.from.x * shell.radius, at.y + v.from.y * shell.radius, at.z + v.from.z * shell.radius, shell.burstSec + v.delay],
-          ...[v.x * speed, v.y * speed, v.z * speed, life],
-          ...[...tint.map((c) => c * s.bright), s.twinkle],
-          ...[...(v.core ? tint : fade).map((c) => c * s.bright), s.trail * v.trail],
-          ...[shell.radius * s.size * random.range(0.75, 1.15), s.drag, gravity, random.next()],
-        ]);
-      }
-      if (shell.from) {
-        // Đường phóng: giải ngược vận tốc đầu để tới đúng điểm nổ đúng giây.
-        const k = 0.9;
-        const g = shell.radius * 0.9;
-        const e = (1 - Math.exp(-k * s.riseSec)) / k;
-        const drop = (g * (s.riseSec - e)) / k;
-        for (let i = 0; i < 3; i += 1) {
-          rows.push([
-            ...[shell.from.x, shell.from.y, shell.from.z, shell.burstSec - s.riseSec + i * 0.012],
-            ...[(at.x - shell.from.x) / e, (at.y - shell.from.y + drop) / e, (at.z - shell.from.z) / e, s.riseSec],
-            ...[1.5, 1.05, 0.6, 0],
-            ...[1.1, 0.62, 0.28, 0.42],
-            ...[shell.radius * 0.0065, k, g, -1],
-          ]);
-        }
-      }
-    }
-    // Trộn thứ tự để khi giảm số hạt, mọi quả pháo thưa đều chứ không mất hẳn quả nào.
-    for (let i = rows.length - 1; i > 0; i -= 1) {
-      const j = Math.floor(random.next() * (i + 1));
-      [rows[i], rows[j]] = [rows[j] as number[], rows[i] as number[]];
-    }
-    this.count = rows.length;
-    const geometry = instanced(ribbon, this.count, {});
-    const table = new InstancedInterleavedBuffer(Float32Array.from(rows.flat()), FIELDS.length * 4);
-    FIELDS.forEach((name, slot) => geometry.setAttribute(name, new InterleavedBufferAttribute(table, 4, slot * 4)));
-    this.mesh = new Mesh(
-      geometry,
-      new RawShaderMaterial({
-        glslVersion: GLSL3,
-        side: DoubleSide,
-        uniforms: { uTime: shared.uTime, uMirror: shared.uMirror, uResolution: shared.uResolution, uFocal: this.focal, uSky: { value: sky } },
-        vertexShader: /* glsl */ `
+const VERTEX = /* glsl */ `
 precision highp float;
 in vec3 position;
 in vec4 ${FIELDS.join(', ')};
@@ -149,7 +126,12 @@ uniform float uTime, uMirror, uFocal;
 uniform vec2 uResolution;
 out vec2 vSide;
 out vec3 vColor;
-${SKY}${MOTION}
+${SKY}
+// Nghiệm đóng của chuyển động có lực cản tuyến tính và trọng lực.
+vec3 travel(vec3 v, float k, float g, float s) {
+  float e = (1. - exp(-k * s)) / k;
+  return v * e - vec3(0., g * (s - e) / k, 0.);
+}
 float luminance(vec3 c) { return dot(c, vec3(.3, .59, .11)); }
 vec4 project(float s) {
   // Đường phóng giữ nguyên phương ngang để vẫn lên đúng tâm nổ.
@@ -182,8 +164,10 @@ void main() {
   gl_Position = vec4(here.xy + side / vec2(aspect, 1.) * here.w, here.z, here.w);
   vSide = vec2(position.y, tail);
   vColor = color * gain;
-}`,
-        fragmentShader: /* glsl */ `
+}
+`;
+
+const FRAGMENT = /* glsl */ `
 precision highp float;
 in vec2 vSide;
 in vec3 vColor;
@@ -191,15 +175,31 @@ out vec4 outColor;
 void main() {
   float d = abs(vSide.x), core = 1. - smoothstep(.1, 1., d);
   outColor = vec4(vColor * core * core, 0.);
-}`,
-        depthTest: false,
-        depthWrite: false,
-        ...PREMULTIPLIED,
-      }),
-    );
-    this.mesh.frustumCulled = false;
-    this.mesh.renderOrder = order;
-    if (reflected) this.mesh.layers.enable(REFLECTED_LAYER);
+}
+`;
+
+/** Màn pháo hoa vẽ trong một lệnh: đường phóng, sao pháo có đuôi, tàn rơi và ánh hắt xuống cảnh. */
+export class Fireworks {
+  readonly mesh: Mesh<InstancedBufferGeometry, RawShaderMaterial>;
+  /** Ánh sáng tổng của các quả vừa nổ, dùng để hắt lên ảnh nền. */
+  readonly flash = { value: new Vector3() };
+  private readonly count: number;
+  private readonly focal = { value: 1 };
+
+  constructor(
+    private readonly shells: readonly Shell[],
+    { order, reflected, seed = 7, sky = OPEN_SKY }: FireworksOptions,
+  ) {
+    const random = new Random(seed);
+    // Trộn thứ tự để khi giảm số hạt, mọi quả pháo thưa đều chứ không mất hẳn quả nào.
+    const rows = random.shuffle(shells.flatMap((shell) => [...starRows(shell, random), ...launchRows(shell)]));
+    this.count = rows.length;
+    const geometry = instanced(ribbon, this.count, {});
+    const table = new InstancedInterleavedBuffer(Float32Array.from(rows.flat()), FIELDS.length * 4);
+    FIELDS.forEach((name, slot) => geometry.setAttribute(name, new InterleavedBufferAttribute(table, 4, slot * 4)));
+    const { uTime, uMirror, uResolution } = shared;
+    const uniforms = { uTime, uMirror, uResolution, uFocal: this.focal, uSky: { value: sky } };
+    this.mesh = effectMesh(geometry, order, { side: DoubleSide, uniforms, vertexShader: VERTEX, fragmentShader: FRAGMENT }, reflected);
   }
 
   update(camera: FilmCamera, density: number): void {

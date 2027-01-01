@@ -1,5 +1,5 @@
-import { GLSL3, type Matrix4, Mesh, NoBlending, RawShaderMaterial, Vector3, type BufferGeometry, type IUniform } from 'three';
-import { PREMULTIPLIED } from '../engine/blending';
+import { Vector3, type BufferGeometry, type IUniform, type Matrix4, type Mesh, type RawShaderMaterial, type ShaderMaterialParameters } from 'three';
+import { effectMesh, SOLID } from '../engine/effectMesh';
 import { NOISE } from '../engine/glsl';
 
 const VERTEX = /* glsl */ `
@@ -26,12 +26,13 @@ abstract class Title {
   /** 0 là chưa hiện, 1 là hiện đủ. */
   readonly reveal: IUniform<number> = { value: 0 };
 
-  protected constructor(geometry: BufferGeometry, material: RawShaderMaterial, width: number, order: number) {
-    Object.assign(material.uniforms, { uReveal: this.reveal, uWidth: { value: width } });
-    this.mesh = new Mesh(geometry, material);
+  protected constructor(geometry: BufferGeometry, width: number, order: number, look: ShaderMaterialParameters) {
+    this.mesh = effectMesh(geometry, order, {
+      ...look,
+      vertexShader: VERTEX,
+      uniforms: { ...look.uniforms, uReveal: this.reveal, uWidth: { value: width } },
+    });
     this.mesh.matrixAutoUpdate = false;
-    this.mesh.frustumCulled = false;
-    this.mesh.renderOrder = order;
   }
 
   place(matrix: Matrix4): void {
@@ -52,12 +53,8 @@ abstract class Title {
 /** Dòng lời chúc phẳng màu kem, hiện dần từ trái sang phải sau khi hạt đã xếp thành chữ. */
 export class FlatTitle extends Title {
   constructor(geometry: BufferGeometry, width: number, order: number) {
-    super(
-      geometry,
-      new RawShaderMaterial({
-        glslVersion: GLSL3,
-        vertexShader: VERTEX,
-        fragmentShader: `${FRAGMENT_HEAD}
+    super(geometry, width, order, {
+      fragmentShader: `${FRAGMENT_HEAD}
 void main() {
   float x = vLocal.x / uWidth + .5;
   float a = smoothstep(0., .16, uReveal * 1.2 - x - .05 * vnoise(vLocal.xy * 26.));
@@ -65,13 +62,7 @@ void main() {
   vec3 c = mix(vec3(.66, .56, .46), vec3(.92, .87, .8), smoothstep(-.1, .72, vLocal.y));
   outColor = vec4(c, 1.) * a;
 }`,
-        depthTest: false,
-        depthWrite: false,
-        ...PREMULTIPLIED,
-      }),
-      width,
-      order,
-    );
+    });
   }
 }
 
@@ -80,12 +71,10 @@ export class GoldTitle extends Title {
   readonly sweep: IUniform<number> = { value: -1 };
 
   constructor(geometry: BufferGeometry, width: number, order: number) {
-    super(
-      geometry,
-      new RawShaderMaterial({
-        glslVersion: GLSL3,
-        vertexShader: VERTEX,
-        fragmentShader: `${FRAGMENT_HEAD}
+    super(geometry, width, order, {
+      ...SOLID,
+      uniforms: { uKey: { value: new Vector3(-0.45, 0.72, 0.52).normalize() } },
+      fragmentShader: `${FRAGMENT_HEAD}
 uniform float uSweep;
 uniform vec3 uKey;
 /** Phòng sáng giả lập cho kim loại: trần kem, sàn nâu, một dải đèn ngang. */
@@ -108,15 +97,7 @@ void main() {
   c += vec3(1.7, 1.05, .45) * exp(-level * 26.) * 1.6;
   outColor = vec4(c, 1.);
 }`,
-        uniforms: { uKey: { value: new Vector3(-0.45, 0.72, 0.52).normalize() } },
-        transparent: true,
-        blending: NoBlending,
-        depthTest: true,
-        depthWrite: true,
-      }),
-      width,
-      order,
-    );
+    });
     this.mesh.material.uniforms.uSweep = this.sweep;
   }
 }

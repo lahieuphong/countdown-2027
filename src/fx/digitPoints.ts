@@ -33,8 +33,15 @@ export function sampleDigits(text: string, count: number, random: Random, layout
   const lefts = glyphs.map((_, k) => glyphs.slice(0, k).reduce((sum, { width }) => sum + width + spacing, 0));
   const middle = ((lefts.at(-1) as number) + (glyphs.at(-1) as Glyph).width) / 2;
   const shrink = fitStroke(halfWidth);
-  const place = (index: number, x: number, y: number, u: number, rim: boolean): DigitPoint => ({ x: ((lefts[index] as number) + x - middle) * shrink, y: (y - 0.5) * shrink, u, rim });
-  const edge = outline ? glyphs.flatMap((glyph, k) => outline.lanes.flatMap((lane) => glyph.outline(lane * halfWidth).map(({ x, y, u }) => place(k, x, y, u, true)))) : [];
+  const place = (index: number, x: number, y: number, u: number, rim: boolean): DigitPoint => ({
+    x: ((lefts[index] as number) + x - middle) * shrink,
+    y: (y - 0.5) * shrink,
+    u,
+    rim,
+  });
+  const edge = outline
+    ? glyphs.flatMap((glyph, k) => outline.lanes.flatMap((lane) => glyph.outline(lane * halfWidth).map(({ x, y, u }) => place(k, x, y, u, true))))
+    : [];
   const all = glyphs.reduce((sum, { length }) => sum + length, 0);
 
   const points: DigitPoint[] = [];

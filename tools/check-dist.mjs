@@ -12,14 +12,17 @@ const ALLOWED = new Set(['.html', '.js', '.css', '.svg', '.webp', '.jpg', '.woff
 const FORBIDDEN_NAMES = [/frame/i, /reference/i, /_starter/i, /countdown/i, /\.env/i, /token|secret|credential/i];
 const FORBIDDEN_TEXT = [/glpat-[\w-]{10,}/, /gh[pousr]_\w{20,}/, /-----BEGIN [A-Z ]*PRIVATE KEY-----/, /AKIA[0-9A-Z]{16}/];
 /** Thư mục của máy đang dựng, viết theo mọi kiểu gạch chéo. */
-const LOCAL_PATHS = [root, homedir()].flatMap((folder) => [folder, folder.replaceAll('\\', '/'), folder.replaceAll('\\', '\\\\')]).map((folder) => folder.toLowerCase());
+const LOCAL_PATHS = [root, homedir()]
+  .flatMap((folder) => [folder, folder.replaceAll('\\', '/'), folder.replaceAll('\\', '\\\\')])
+  .map((folder) => folder.toLowerCase());
 /** Địa chỉ ngoài chỉ được là liên kết ghi nguồn hoặc không gian tên XML. */
 const LINK_HOSTS = new Set(['commons.wikimedia.org', 'creativecommons.org', 'www.w3.org', 'jcgt.org', 'threejs.org', 'github.com']);
 const MAX_FILE = 3 * 1024 * 1024;
 
 const problems = [];
 const sizes = new Map();
-const files = (await readdir(dist, { recursive: true, withFileTypes: true })).filter((entry) => entry.isFile()).map((entry) => path.join(entry.parentPath, entry.name));
+const entries = await readdir(dist, { recursive: true, withFileTypes: true });
+const files = entries.filter((entry) => entry.isFile()).map((entry) => path.join(entry.parentPath, entry.name));
 
 for (const file of files) {
   const name = path.relative(dist, file).split(path.sep).join('/');
@@ -36,10 +39,12 @@ for (const file of files) {
   for (const [, host] of text.matchAll(/https?:\/\/([\w.-]+)/g)) if (!LINK_HOSTS.has(host)) problems.push(`${name}: có địa chỉ ngoài ${host}`);
 }
 
-const megabytes = (list) => (list.reduce((sum, name) => sum + sizes.get(name), 0) / 1_048_576).toFixed(2);
+const sum = (numbers) => numbers.reduce((total, number) => total + number, 0);
+const megabytes = (names) => (sum(names.map((name) => sizes.get(name))) / 1_048_576).toFixed(2);
 const code = [...sizes.keys()].filter((name) => /\.(js|css|html)$/.test(name));
 const zipped = await Promise.all(code.map(async (name) => gzipSync(await readFile(path.join(dist, name))).length));
-console.log(`${files.length} tệp, ${megabytes([...sizes.keys()])} MB; mã nguồn ${megabytes(code)} MB, nén gzip ${(zipped.reduce((a, b) => a + b, 0) / 1024).toFixed(0)} KB`);
+const zippedKb = (sum(zipped) / 1024).toFixed(0);
+console.log(`${files.length} tệp, ${megabytes([...sizes.keys()])} MB; mã nguồn ${megabytes(code)} MB, nén gzip ${zippedKb} KB`);
 if (problems.length > 0) {
   console.error([...new Set(problems)].map((line) => `! ${line}`).join('\n'));
   process.exitCode = 1;

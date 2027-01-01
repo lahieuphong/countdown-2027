@@ -33,7 +33,11 @@ export async function originalFile(id) {
  * `denoise` là cỡ ô lọc trung vị, chỉ dùng cho ảnh trời mây nhiều hạt nhiễu.
  */
 export async function openCrop(file, [left, top, right, bottom], width, denoise = 0) {
-  const { info, data } = await sharp(file, { limitInputPixels: 2e8 }).rotate().removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { info, data } = await sharp(file, { limitInputPixels: 2e8 })
+    .rotate()
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
   const box = {
     left: Math.round(left * info.width),
     top: Math.round(top * info.height),
@@ -47,12 +51,24 @@ export async function openCrop(file, [left, top, right, bottom], width, denoise 
   return { data: result.data, width: result.info.width, height: result.info.height };
 }
 
-export const fromRaw = ({ data, width, height, channels = 3 }) => sharp(Buffer.from(data.buffer, data.byteOffset, data.byteLength), { raw: { width, height, channels } });
+export const fromRaw = ({ data, width, height, channels = 3 }) =>
+  sharp(Buffer.from(data.buffer, data.byteOffset, data.byteLength), { raw: { width, height, channels } });
 
 /** Vẽ SVG thành một kênh xám 0..255. */
 export async function rasterizeMask(svg, width, height) {
-  const { data } = await sharp(Buffer.from(svg)).resize(width, height, { fit: 'fill' }).flatten({ background: '#000' }).toColourspace('b-w').raw().toBuffer({ resolveWithObject: true });
+  const data = await sharp(Buffer.from(svg))
+    .resize(width, height, { fit: 'fill' })
+    .flatten({ background: '#000' })
+    .toColourspace('b-w')
+    .raw()
+    .toBuffer();
   return new Uint8Array(data);
+}
+
+/** Vẽ một đa giác đặc thành một kênh xám; tọa độ đỉnh theo điểm ảnh của khung. */
+export function rasterizePolygon(points, width, height) {
+  const shape = `<polygon points="${points}" fill="#fff"/>`;
+  return rasterizeMask(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">${shape}</svg>`, width, height);
 }
 
 /** Làm mềm một kênh xám. */
@@ -147,7 +163,12 @@ export async function extendEdges(photo, [left, top, right, bottom]) {
   const width = photo.width + l + r;
   const height = photo.height + t + b;
   const wide = await fromRaw(photo).extend({ left: l, right: r, top: t, bottom: b, extendWith: 'copy' }).raw().toBuffer();
-  const soft = await fromRaw({ data: wide, width, height }).resize({ width: Math.round(width / 8) }).blur(14).resize(width, height, { fit: 'fill' }).raw().toBuffer();
+  const soft = await fromRaw({ data: wide, width, height })
+    .resize({ width: Math.round(width / 8) })
+    .blur(14)
+    .resize(width, height, { fit: 'fill' })
+    .raw()
+    .toBuffer();
   const data = new Uint8Array(wide.length);
   const reach = 0.3 * photo.height;
   for (let y = 0; y < height; y += 1) {

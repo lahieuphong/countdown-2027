@@ -1,8 +1,8 @@
 /**
  * Đoạn GLSL dùng chung. Mọi hàm nhiễu đều xác định theo đầu vào, không dùng trạng thái.
  *
- * Bình phương bằng `sq`, không bằng `sq(x)`: GLSL không định nghĩa `pow` với cơ số âm, và trên máy
- * Apple kết quả là NaN. Cũng vậy, `smoothstep` cần biên dưới nhỏ hơn biên trên; muốn giảm dần thì lấy
+ * Bình phương bằng `sq(x)`, không bằng `pow(x, 2.)`: GLSL không định nghĩa `pow` với cơ số âm, và trên
+ * máy Apple kết quả là NaN. Cũng vậy, `smoothstep` cần biên dưới nhỏ hơn biên trên; muốn giảm dần thì lấy
  * `1. - smoothstep(…)`.
  */
 

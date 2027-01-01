@@ -187,7 +187,17 @@ Card card(float t) { return Card(uAt, vec3(uHalf.x, 0., 0.), vec3(0., uHalf.y, 0
   });
   scene.add(
     moon,
-    new Sprites({ count: DISTANT, attributes: seeded(random, DISTANT, 'aSeed'), motion: MOTION + FAR, shade: PAPER, uniforms, order: 22, reflected: true, shutter: 0, minPixels: 1.6 }),
+    new Sprites({
+      count: DISTANT,
+      attributes: seeded(random, DISTANT, 'aSeed'),
+      motion: MOTION + FAR,
+      shade: PAPER,
+      uniforms,
+      order: 22,
+      reflected: true,
+      shutter: 0,
+      minPixels: 1.6,
+    }),
     monument,
     new Sprites({
       count: LANTERNS,

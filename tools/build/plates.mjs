@@ -9,6 +9,8 @@ const plateFile = path.join(root, 'assets/plates.json');
 const MASK_WIDTH = 1920;
 const POSTER_WIDTH = 960;
 const PREVIEW_WIDTH = 24;
+/** Nửa bề rộng khe lớn nhất được khép trên đường chân trời, theo điểm ảnh của mặt nạ. */
+const SEAM = 16;
 
 export const readPlates = async () => JSON.parse(await readFile(plateFile, 'utf8')).plates;
 
@@ -20,7 +22,11 @@ async function buildMask(plate, photo) {
   if (!(await exists(file))) return null;
   const width = Math.min(MASK_WIDTH, photo.width);
   const height = Math.round((width * photo.height) / photo.width);
-  const drawn = await sharp(await readFile(file), { density: 144 }).resize(width, height, { fit: 'fill' }).flatten({ background: '#000' }).raw().toBuffer();
+  const drawn = await sharp(await readFile(file), { density: 144 })
+    .resize(width, height, { fit: 'fill' })
+    .flatten({ background: '#000' })
+    .raw()
+    .toBuffer();
   const small = await fromRaw(photo).resize(width, height).raw().toBuffer();
   const channels = [];
   for (let c = 0; c < 3; c += 1) {
@@ -80,9 +86,6 @@ function applySkyline(mask, photo, width, height, { tolerance }) {
   const closed = slide(slide(edge, SEAM, Math.min), SEAM, Math.max);
   for (let x = 0; x < width; x += 1) for (let y = 0; y < closed[x]; y += 1) mask[y * width + x] = 0;
 }
-
-/** Nửa bề rộng khe lớn nhất được khép, theo điểm ảnh của mặt nạ. */
-const SEAM = 16;
 
 const slide = (line, reach, pick) => line.map((_, x) => pick(...line.subarray(Math.max(x - reach, 0), x + reach + 1)));
 

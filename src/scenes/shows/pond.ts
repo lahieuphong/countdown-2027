@@ -19,7 +19,8 @@ const SHELLS: readonly ShellPlan[] = [
 const GRADE = /* glsl */ `
 vec3 grade(vec3 color, vec2 uv, vec3 mask) {
   float sky = (1. - smoothstep(.262, .282, uv.y)) * (1. - mask.r);
-  vec3 heaven = nightSky(color, (.27 - skyUv.y) / .8, vec3(.01, .014, .04), vec3(.05, .06, .115), .45) + starfield(skyUv, 1.33, .03) * (1. - smoothstep(-.1, .15, skyUv.y));
+  vec3 heaven = nightSky(color, (.27 - skyUv.y) / .8, vec3(.01, .014, .04), vec3(.05, .06, .115), .45);
+  heaven += starfield(skyUv, 1.33, .03) * (1. - smoothstep(-.1, .15, skyUv.y));
   // Hoa sen nhạt màu bắt trăng nhiều hơn lá.
   float bloom = smoothstep(.02, .22, color.r - color.g) * smoothstep(.2, .55, luma(color));
   vec3 land = nightLand(color, vec3(.045, .1, .17)) + color * bloom * vec3(.12, .1, .16);
@@ -32,7 +33,14 @@ vec3 grade(vec3 color, vec2 uv, vec3 mask) {
 `;
 
 const path = new CameraPath(
-  { cx: [[96.5, 0.56], [102.5, 0.48]], cy: [[96.5, 0.32], [99, 0.16], [102.5, 0.1]], span: [[96.5, 0.72], [102.5, 0.84]], x: [[96.5, 0.55], [102.5, -0.45]], y: [[96.5, -0.5], [102.5, 0.35]], forward: [[96.5, 0], [102.5, 0.6]] },
+  {
+    cx: [[96.5, 0.56], [102.5, 0.48]],
+    cy: [[96.5, 0.32], [99, 0.16], [102.5, 0.1]],
+    span: [[96.5, 0.72], [102.5, 0.84]],
+    x: [[96.5, 0.55], [102.5, -0.45]],
+    y: [[96.5, -0.5], [102.5, 0.35]],
+    forward: [[96.5, 0], [102.5, 0.6]],
+  },
   { cx: [[96.5, 0.56], [102.5, 0.5]], cy: [[96.5, 0.26], [102.5, 0.1]], span: [[96.5, 1.1], [102.5, 1.16]] },
   99.5,
 );

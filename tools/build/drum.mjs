@@ -2,7 +2,7 @@
 // và hình chim Lạc cắt ra từ chính hoa văn đó.
 import path from 'node:path';
 import sharp from 'sharp';
-import { bleed, blurChannel, clamp, fromRaw, openCrop, originalFile, rasterizeMask, sampleBilinear, sideBySide } from '../lib/image.mjs';
+import { bleed, blurChannel, clamp, fromRaw, openCrop, originalFile, rasterizePolygon, sampleBilinear, sideBySide } from '../lib/image.mjs';
 import { mediaDir } from '../lib/paths.mjs';
 
 const RASTER = 4096;
@@ -10,6 +10,11 @@ const FIELD_SIZES = [2048, 1024];
 /** Nửa dải khoảng cách được mã hóa, theo điểm ảnh của bản 2048. */
 const FIELD_RANGE = 6;
 const PATINA = 1024;
+const BIRD = { width: 768, height: 384 };
+/** Đường bao một chim Lạc trong hoa văn, đo trên bản 4096. Mỏ hướng về bên trái. */
+const BIRD_OUTLINE = `
+  2036,545 2180,524 2252,514 2300,470 2396,470 2404,410 2438,388 2478,440 2520,448 2626,526 2618,548 2662,602
+  2610,648 2496,574 2424,558 2420,618 2364,620 2362,576 2296,568 2264,580 2180,560 2036,566`;
 
 /** Biến đổi khoảng cách Euclid chính xác theo từng hàng (Felzenszwalb–Huttenlocher). */
 function distanceLine(f, n, d, v, z) {
@@ -108,16 +113,14 @@ async function buildPatina(file) {
   const luma = Uint8Array.from({ length: size }, (_, i) => 0.3 * color[i * 3] + 0.59 * color[i * 3 + 1] + 0.11 * color[i * 3 + 2]);
   const broad = await blurChannel(luma, PATINA, PATINA, 90);
   const even = Uint8Array.from(color, (value, i) => clamp((value * 118) / Math.max(broad[Math.floor(i / 3)], 20), 0, 255));
-  await fromRaw({ data: even, width: PATINA, height: PATINA }).blur(1.4).webp({ quality: 82, effort: 5 }).toFile(path.join(mediaDir, 'trong-gi.webp'));
+  await fromRaw({ data: even, width: PATINA, height: PATINA })
+    .blur(1.4)
+    .webp({ quality: 82, effort: 5 })
+    .toFile(path.join(mediaDir, 'trong-gi.webp'));
 }
 
-const BIRD = { width: 768, height: 384 };
-/** Đường bao một chim Lạc trong hoa văn, đo trên bản 4096. Mỏ hướng về bên trái. */
-const BIRD_OUTLINE =
-  '2036,545 2180,524 2252,514 2300,470 2396,470 2404,410 2438,388 2478,440 2520,448 2626,526 2618,548 2662,602 2610,648 2496,574 2424,558 2420,618 2364,620 2362,576 2296,568 2264,580 2180,560 2036,566';
-
 async function buildBird(pattern) {
-  const mask = await rasterizeMask(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${RASTER} ${RASTER}"><polygon points="${BIRD_OUTLINE}" fill="#fff"/></svg>`, RASTER, RASTER);
+  const mask = await rasterizePolygon(BIRD_OUTLINE, RASTER, RASTER);
   const ink = { data: Uint8Array.from(pattern, (x, i) => (mask[i] > 127 ? 255 - x : 0)), width: RASTER, height: RASTER, channels: 1 };
   const angle = Math.atan2(2349 - RASTER / 2, RASTER / 2 - 545);
   const scale = 660 / (BIRD.width * 0.94);
@@ -138,7 +141,8 @@ async function buildBird(pattern) {
   const alpha = Uint8Array.from(solid, (x, i) => Math.max(x, lines[i]));
   const color = new Uint8Array(width * height * 3);
   for (let i = 0; i < lines.length; i += 1) color.fill(lines[i], i * 3, i * 3 + 3);
-  await fromRaw(sideBySide(await bleed(color, alpha, width, height), alpha, width, height)).webp({ quality: 90, effort: 5 }).toFile(path.join(mediaDir, 'chim-lac.webp'));
+  const clean = await bleed(color, alpha, width, height);
+  await fromRaw(sideBySide(clean, alpha, width, height)).webp({ quality: 90, effort: 5 }).toFile(path.join(mediaDir, 'chim-lac.webp'));
 }
 
 export async function buildDrum() {

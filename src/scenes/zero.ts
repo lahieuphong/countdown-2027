@@ -72,7 +72,8 @@ Dot comet(vec4 r, float t) {
   float s = r.x, th = mix(-.9, 1.5, s);
   vec3 at = vec3(cos(th) * mix(1.9, .86, s), sin(th) * mix(1.4, 1.02, s), .2);
   at += (vec3(hash11(r.y * 91.), hash11(r.z * 57.), 0.) - vec3(.5, .5, 0.)) * (.03 + age * .28) - vec3(0., age * age * .16, 0.);
-  return Dot(uCenter + at * uScale, uScale * mix(.004, .012, r.z * r.z), vec4(mix(vec3(1.3, .5, .74), vec3(1.3, 1.1, 1.08), r.y) * exp(-age * 3.2) * 1.5 * alive, 0.));
+  vec3 color = mix(vec3(1.3, .5, .74), vec3(1.3, 1.1, 1.08), r.y) * exp(-age * 3.2) * 1.5 * alive;
+  return Dot(uCenter + at * uScale, uScale * mix(.004, .012, r.z * r.z), vec4(color, 0.));
 }
 Dot particle(float t) {
   vec4 r = aSeed;

@@ -23,6 +23,15 @@ export class Random {
     return items[Math.floor(this.next() * items.length)] as T;
   }
 
+  /** Trộn thứ tự ngay trong mảng. */
+  shuffle<T>(items: T[]): T[] {
+    for (let i = items.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(this.next() * (i + 1));
+      [items[i], items[j]] = [items[j] as T, items[i] as T];
+    }
+    return items;
+  }
+
   /** Bốn số ngẫu nhiên cho mỗi hạt. */
   seeds(count: number): Float32Array {
     return Float32Array.from({ length: count * 4 }, () => this.next());

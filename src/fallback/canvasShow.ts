@@ -7,7 +7,7 @@ import { createView, type View } from '../engine/view';
 import { sampleDigits, type DigitPoint } from '../fx/digitPoints';
 import { anchorFor } from '../scenes/anchors';
 import { easeOutCubic, smoothRamp } from '../timeline/easing';
-import { MIDNIGHT_SEC, sceneIndexAt, SCENES, type SceneSpec } from '../timeline/timeline';
+import { DURATION_SEC, MIDNIGHT_SEC, sceneIndexAt, SCENES, type SceneSpec } from '../timeline/timeline';
 import { drumFace } from './drumFace';
 
 const FADE_SEC = 0.5;
@@ -252,8 +252,7 @@ export class CanvasShow implements Show {
 function planBursts(): readonly Burst[] {
   const random = new Random(84);
   const bursts: Burst[] = [];
-  const end = (SCENES.at(-1) as SceneSpec).endSec;
-  for (let at: number = MIDNIGHT_SEC; at < end; at += at < 118 ? 0.42 : 1.3) {
+  for (let at: number = MIDNIGHT_SEC; at < DURATION_SEC; at += at < 118 ? 0.42 : 1.3) {
     bursts.push({ at, x: random.range(0.1, 0.9), y: random.range(0.08, 0.38), radius: random.range(0.12, 0.26), color: random.pick(SHELL_COLORS) });
   }
   return bursts;
