@@ -9,7 +9,7 @@
 | CD-04 | Đủ 21 cảnh | Xong, cảnh bản đồ dùng trống đồng thay thế | `src/scenes/` | |
 | CD-05 | Ánh sáng, pháo hoa, giao diện, màn hình dọc và siêu rộng | Xong | `src/fx/fireworks.ts`, `src/app/ui.ts`, `src/style.css` | |
 | CD-06 | Hiệu năng và kiểm thử | Xong, chưa thử trên điện thoại thật | `tests/`, [QA.md](QA.md) | `pnpm test`, `pnpm test:e2e` |
-| CD-07 | Rà soát, tài liệu, bàn giao | Xong | [README.md](../README.md), [QA.md](QA.md) | `pnpm build`, `pnpm check:dist` |
+| CD-07 | Rà soát, tài liệu, bàn giao, phát hành | Xong | [README.md](../README.md), [QA.md](QA.md), `vercel.json`, `.vercelignore` | `pnpm build`, `pnpm check:dist` |
 
 ## Việc còn lại
 

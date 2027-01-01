@@ -13,6 +13,9 @@ Countdown-2027-Starter.zip
 Countdown-2027-Claude-*.txt
 *.mp4
 
+# Vercel CLI: liên kết dự án của từng máy
+.vercel/
+
 # Kiểm thử
 test-results/
 playwright-report/

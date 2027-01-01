@@ -2,6 +2,8 @@
 
 Thước phim đếm ngược toàn màn hình, dài 134 giây, chạy ngay trong trình duyệt. Phim mở bằng mặt trống đồng, đi qua mười miền đất với các số từ 10 tới 1, bừng sáng ở giây 84 rồi khép lại bằng pháo hoa và lời chúc.
 
+**Xem phim:** <https://countdown-2027-vn.vercel.app>
+
 Cảnh nền là ảnh chụp thật có nguồn và giấy phép rõ ràng, tách lớp để máy quay di chuyển có chiều sâu. Chữ số, pháo hoa, lửa, đèn trời và ánh sáng được vẽ bằng Three.js trên WebGL2. Phim không có âm thanh.
 
 ## Chạy trên máy
@@ -73,6 +75,19 @@ pnpm check:dist   # bản build không lẫn bộ mẫu, tư liệu thô hay kh�
 `test:e2e` dùng Chrome đã cài trên máy. Lần đầu cần cài thêm WebKit bằng `pnpm exec playwright install webkit`.
 
 Kết quả đã chạy, hiệu năng đo được, ảnh chụp và trạng thái 21 cảnh: [docs/QA.md](docs/QA.md).
+
+## Phát hành lên Vercel
+
+Phim chạy ở dự án `countdown-2027` trên Vercel. Phát hành bản mới bằng lệnh sau, chạy ở thư mục gốc:
+
+```sh
+pnpm dlx vercel login      # chỉ cần lần đầu trên mỗi máy
+pnpm dlx vercel deploy --prod --project countdown-2027
+```
+
+Lệnh này gửi mã nguồn lên, Vercel tự cài và build rồi chuyển địa chỉ chính sang bản mới. Đẩy mã lên GitHub không tự phát hành.
+
+Vercel CLI gửi cả thư mục, kể cả tệp mà Git bỏ qua. Vì vậy [.vercelignore](.vercelignore) chặn tất cả và chỉ mở những gì bản build cần. Khi bản build cần thêm tệp hay thư mục mới ở gốc dự án, hãy mở thêm ở đó.
 
 ## Cấu trúc
 

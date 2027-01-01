@@ -1,0 +1,13 @@
+# Chỉ gửi lên Vercel những gì cần để build. Vercel CLI không đọc .gitignore,
+# nên bộ mẫu, video và tệp riêng trong thư mục này phải bị chặn ở đây.
+/*
+!/assets
+!/public
+!/src
+!/tools
+!/index.html
+!/package.json
+!/pnpm-lock.yaml
+!/tsconfig.json
+!/vercel.json
+!/vite.config.ts

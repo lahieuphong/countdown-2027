@@ -4,7 +4,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig(
-  globalIgnores(['dist/', '.cache/', '.qa/', '_starter/', 'reference/', 'test-results/', 'playwright-report/']),
+  globalIgnores(['dist/', '.cache/', '.qa/', '.vercel/', '_starter/', 'reference/', 'test-results/', 'playwright-report/']),
   js.configs.recommended,
   {
     files: ['**/*.ts'],
