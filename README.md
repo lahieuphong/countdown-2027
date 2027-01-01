@@ -67,7 +67,7 @@ Mỗi cảnh có ảnh nền riêng trong [assets/plates.json](assets/plates.jso
 ```sh
 pnpm lint
 pnpm typecheck
-pnpm test         # dòng thời gian, đồng hồ, nét số, khung máy quay, tư liệu
+pnpm test         # dòng thời gian, đồng hồ, nét số, khung máy quay, thiệp cuối, tư liệu
 pnpm test:e2e     # dựng bản build rồi chạy trên Chrome và WebKit
 pnpm check:dist   # bản build không lẫn bộ mẫu, tư liệu thô hay khóa bí mật
 ```
